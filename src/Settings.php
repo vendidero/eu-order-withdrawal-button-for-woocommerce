@@ -157,6 +157,18 @@ class Settings {
 			),
 
 			array(
+				'title'     => _x( 'Late withdrawals', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc_tip'  => _x( 'Choose the number of additional days, after the withdrawal period, to still accept withdrawals. These requests are marked as possibly late and need to be checked manually.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc'      => _x( 'Days', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '<div class="eu-owb-settings-additional-desc">' . _x( 'As the actual delivery date is unknown, the calculated withdrawal period may end before the actual withdrawal period, e.g. in case orders are completed on shipment. Requests received within these additional days are accepted but marked as possibly late so that you can check them manually. Use 0 to reject requests right after the withdrawal period.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '</div>',
+				'css'       => 'max-width: 60px;',
+				'row_class' => 'withdrawal-period',
+				'type'      => 'number',
+				'id'        => 'eu_owb_woocommerce_number_of_days_late_withdrawal',
+				'default'   => '7',
+				'autoload'  => false,
+			),
+
+			array(
 				'title'    => _x( 'Unverified requests', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 				'desc'     => _x( 'Do not adjust order status for unverified requests.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '<div class="eu-owb-settings-additional-desc">' . _x( 'For some requests, the email address differs from the original stored within the order. Make sure these requests do not automatically set the pending withdrawal order status.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '</div>',
 				'id'       => 'eu_owb_woocommerce_separately_store_unverified_withdrawal_requests',

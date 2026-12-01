@@ -121,6 +121,23 @@ tr.wc-settings-row-withdrawal-period td.forminp-number .description {
     background: #c8d7e1;
     color: #003d66;
   }
+  &.withdrawal-late {
+    background: #f8dda7;
+    color: #573b00;
+    margin-top: 4px;
+  }
+}
+
+.eu-owb-withdrawal-late-notice {
+  color: #573b00;
+
+  .dashicons {
+    color: #dba617;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+  }
 }
 
 a.wc-action-button.wc-action-button-reject:after {
@@ -135,8 +152,80 @@ a.wc-action-button.wc-action-button-delete:after {
   display: none;
 }
 
-#eu-owb-order-withdrawals:has(.withdrawals) {
+#eu-owb-order-withdrawals:has(.withdrawals),
+#eu-owb-order-withdrawals:has(.eu-owb-manual-withdrawal) {
   display: block;
+}
+
+#eu-owb-order-withdrawals {
+  .eu-owb-manual-withdrawal {
+    padding: 0 12px 12px;
+
+    .withdrawals + & {
+      border-top: 1px solid #f0f0f1;
+      padding-top: 12px;
+    }
+
+    .eu-owb-manual-withdrawal-start-wrapper {
+      margin: 12px 0 0;
+    }
+
+    .withdrawals + & .eu-owb-manual-withdrawal-start-wrapper {
+      margin-top: 0;
+    }
+
+    p.description {
+      margin-top: 12px;
+    }
+
+    table.eu-owb-manual-withdrawal-items {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+
+      td {
+        padding: 4px 0;
+        vertical-align: middle;
+
+        &.quantity {
+          text-align: right;
+          white-space: nowrap;
+          padding-left: 8px;
+
+          input {
+            width: 56px;
+          }
+
+          .max {
+            color: #757575;
+          }
+        }
+      }
+    }
+
+    p.form-field {
+      margin: 8px 0;
+
+      label {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      textarea {
+        width: 100%;
+      }
+    }
+
+    .eu-owb-manual-withdrawal-date {
+      display: flex;
+      gap: 4px;
+
+      input[type="date"] {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
 }
 
 #eu-owb-order-withdrawals {

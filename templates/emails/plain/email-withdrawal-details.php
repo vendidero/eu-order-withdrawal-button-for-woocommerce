@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Vendidero/OrderWithdrawalButton/Templates
- * @version 2.4.9
+ * @version 2.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -33,6 +33,10 @@ do_action( 'eu_owb_woocommerce_withdrawal_before_order_table', $order, $sent_to_
 <?php
 if ( $sent_to_admin && ( $suspected_order = eu_owb_order_withdrawal_request_get_suspected_order( $withdrawal ) ) ) {
 	echo esc_html( _x( 'Suspected order', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) ) . ': ' . esc_html( sprintf( _x( 'Order #%s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), $suspected_order->get_order_number() ) ) . ' (' . esc_html( $verified_notice ) . ")\n";
+}
+
+if ( $sent_to_admin && ( $late_notice = eu_owb_get_withdrawal_late_notice( $withdrawal ) ) ) {
+	echo esc_html( _x( 'Withdrawal period', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) ) . ': ' . esc_html( $late_notice ) . "\n";
 }
 ?>
 

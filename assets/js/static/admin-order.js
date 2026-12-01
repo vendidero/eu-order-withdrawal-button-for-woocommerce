@@ -13,6 +13,7 @@ window.eu_owb.admin_order = window.eu_owb.admin_order || {};
             self.params = eu_owb_woocommerce_admin_order_params;
 
             $( document ).on( 'click', '.eu-owb-reject-withdrawal-request-start', self.onRejectRequest );
+            $( document ).on( 'click', '.eu-owb-manual-withdrawal-start', self.onStartManualWithdrawal );
             $( document ).on( 'click', '.eu-owb-woocommerce-needs-confirmation', self.onConfirm );
             $( document ).on( 'click', '.eu-owb-order-withdrawal-order-save', self.onSave );
             $( document ).on( 'click', '.eu-owb-order-toggle-order-search', self.onToggleInlineEdit );
@@ -143,6 +144,15 @@ window.eu_owb.admin_order = window.eu_owb.admin_order || {};
             if ( ! confirm( msg ) ) {
                 e.preventDefault();
             }
+        },
+
+        onStartManualWithdrawal: function() {
+            var $wrapper = $( this ).parents( '.eu-owb-manual-withdrawal' );
+
+            $wrapper.find( '.eu-owb-manual-withdrawal-form' ).toggleClass( 'hidden' );
+            $wrapper.find( '.eu-owb-manual-withdrawal-start-wrapper' ).toggleClass( 'hidden' );
+
+            return false;
         },
 
         onRejectRequest: function() {

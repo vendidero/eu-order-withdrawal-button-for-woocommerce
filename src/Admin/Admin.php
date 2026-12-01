@@ -27,6 +27,7 @@ class Admin {
 		add_filter( 'woocommerce_hidden_order_itemmeta', array( __CLASS__, 'register_hidden_itemmeta' ), 10, 2 );
 		add_action( 'woocommerce_after_order_itemmeta', array( __CLASS__, 'display_custom_itemmeta' ), 10, 3 );
 		add_action( 'woocommerce_process_shop_order_meta', array( __CLASS__, 'process_withdrawal_rejection' ), 45 );
+		add_action( 'woocommerce_process_shop_order_meta', array( __CLASS__, 'process_manual_withdrawal' ), 46 );
 		add_filter( 'woocommerce_menu_order_count', array( __CLASS__, 'menu_order_count' ) );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_order_meta_box' ), 35 );
 
@@ -409,8 +410,20 @@ class Admin {
 									?>
 									<li class="withdrawal withdrawal-<?php echo esc_attr( Package::maybe_remove_withdrawal_order_status_prefix( $withdrawal->get_status() ) ); ?>">
 										<div class="withdrawal-content">
-											<p><?php echo wp_kses_post( sprintf( _x( '%1$s received on %2$s @ %3$s by <a href="mailto:%4$s">%5$s</a> %6$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), ( $withdrawal->is_partial() ) ? esc_html_x( 'Partial withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : esc_html_x( 'Full withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_received() ), wc_format_datetime( $withdrawal->get_date_received(), get_option( 'time_format' ) ), esc_attr( $withdrawal->get_email() ), esc_html( $withdrawal->get_formatted_full_name( $withdrawal->get_email() ) ), self::get_withdrawal_email_verified_html( $withdrawal ) ) ); ?></p>
+											<?php if ( eu_owb_withdrawal_is_manual( $withdrawal ) ) : ?>
+												<p><?php echo wp_kses_post( sprintf( _x( '%1$s recorded manually on %2$s @ %3$s for <a href="mailto:%4$s">%5$s</a>', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), ( $withdrawal->is_partial() ) ? esc_html_x( 'Partial withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : esc_html_x( 'Full withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_received() ), wc_format_datetime( $withdrawal->get_date_received(), get_option( 'time_format' ) ), esc_attr( $withdrawal->get_email() ), esc_html( $withdrawal->get_formatted_full_name( $withdrawal->get_email() ) ) ) ); ?></p>
+											<?php else : ?>
+												<p><?php echo wp_kses_post( sprintf( _x( '%1$s received on %2$s @ %3$s by <a href="mailto:%4$s">%5$s</a> %6$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), ( $withdrawal->is_partial() ) ? esc_html_x( 'Partial withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : esc_html_x( 'Full withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_received() ), wc_format_datetime( $withdrawal->get_date_received(), get_option( 'time_format' ) ), esc_attr( $withdrawal->get_email() ), esc_html( $withdrawal->get_formatted_full_name( $withdrawal->get_email() ) ), self::get_withdrawal_email_verified_html( $withdrawal ) ) ); ?></p>
+											<?php endif; ?>
 											<p class="withdrawal-items"><?php echo implode( ', ', $item_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+
+											<?php if ( $late_notice = eu_owb_get_withdrawal_late_notice( $withdrawal ) ) : ?>
+												<p class="eu-owb-withdrawal-late-notice"><span class="dashicons dashicons-warning"></span> <?php echo esc_html( $late_notice ); ?></p>
+											<?php endif; ?>
+
+											<?php if ( eu_owb_withdrawal_is_manual( $withdrawal ) && $withdrawal->get_meta( '_manual_note' ) ) : ?>
+												<?php echo wp_kses_post( wpautop( esc_html( $withdrawal->get_meta( '_manual_note' ) ) ) ); ?>
+											<?php endif; ?>
 
 											<?php if ( $withdrawal->has_status( 'rejected' ) && ! empty( $withdrawal->get_rejection_reason() ) ) : ?>
 												<?php echo wp_kses_post( wpautop( make_clickable( esc_html( $withdrawal->get_rejection_reason() ) ) ) ); ?>
@@ -431,6 +444,8 @@ class Admin {
 							</ul>
 							<?php
 						endif;
+
+						self::output_manual_withdrawal_form( $order );
 					}
 				},
 				$type,
@@ -482,6 +497,136 @@ class Admin {
 		$count += wc_orders_count( 'pending-wdraw' );
 
 		return $count;
+	}
+
+	/**
+	 * @param \WC_Order $order
+	 *
+	 * @return bool
+	 */
+	protected static function order_supports_manual_withdrawal( $order ) {
+		$supports = $order->get_id() > 0 && $order->has_status( eu_owb_get_withdrawable_order_statuses( false ) ) && ! eu_owb_order_has_withdrawal_request( $order ) && ! empty( eu_owb_get_withdrawable_order_items( $order ) );
+
+		return apply_filters( 'eu_owb_woocommerce_order_supports_manual_withdrawal', $supports, $order );
+	}
+
+	/**
+	 * Form to record a (partial) withdrawal manually, e.g. in case the customer withdrew by phone.
+	 *
+	 * @param \WC_Order $order
+	 *
+	 * @return void
+	 */
+	protected static function output_manual_withdrawal_form( $order ) {
+		if ( ! self::order_supports_manual_withdrawal( $order ) ) {
+			return;
+		}
+
+		$now = new \WC_DateTime( 'now', new \DateTimeZone( 'UTC' ) );
+		$now->setTimezone( new \DateTimeZone( wc_timezone_string() ) );
+		?>
+		<div class="eu-owb-manual-withdrawal">
+			<p class="eu-owb-manual-withdrawal-start-wrapper">
+				<a href="#" class="button eu-owb-manual-withdrawal-start"><?php echo esc_html_x( 'Record withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></a>
+			</p>
+			<div class="eu-owb-manual-withdrawal-form hidden">
+				<p class="description"><?php echo esc_html_x( 'Record a withdrawal the customer declared by other means, e.g. by phone or email. No emails are sent to the customer.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></p>
+
+				<table class="eu-owb-manual-withdrawal-items">
+					<?php
+					foreach ( eu_owb_get_withdrawable_order_items( $order ) as $item_id => $item_data ) :
+						$field_id = 'eu_owb_manual_withdrawal_item_' . $item_id;
+						?>
+						<tr>
+							<td><label for="<?php echo esc_attr( $field_id ); ?>"><?php echo wp_kses_post( $item_data['item']->get_name() ); ?></label></td>
+							<td class="quantity"><input type="number" id="<?php echo esc_attr( $field_id ); ?>" name="eu_owb_manual_withdrawal_items[<?php echo esc_attr( $item_id ); ?>]" value="<?php echo esc_attr( $item_data['quantity'] ); ?>" min="0" max="<?php echo esc_attr( $item_data['quantity'] ); ?>" step="1" /> <span class="max">/ <?php echo esc_html( $item_data['quantity'] ); ?></span></td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+
+				<p class="form-field">
+					<label for="eu_owb_manual_withdrawal_date"><?php echo esc_html_x( 'Received on', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></label>
+					<span class="eu-owb-manual-withdrawal-date">
+						<input type="date" id="eu_owb_manual_withdrawal_date" name="eu_owb_manual_withdrawal_date" value="<?php echo esc_attr( $now->date( 'Y-m-d' ) ); ?>" max="<?php echo esc_attr( $now->date( 'Y-m-d' ) ); ?>" />
+						<input type="time" id="eu_owb_manual_withdrawal_time" name="eu_owb_manual_withdrawal_time" value="<?php echo esc_attr( $now->date( 'H:i' ) ); ?>" aria-label="<?php echo esc_attr_x( 'Time', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?>" />
+					</span>
+				</p>
+
+				<p class="form-field">
+					<label for="eu_owb_manual_withdrawal_note"><?php echo esc_html_x( 'Note', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></label>
+					<textarea rows="3" id="eu_owb_manual_withdrawal_note" name="eu_owb_manual_withdrawal_note" placeholder="<?php echo esc_attr_x( 'e.g. Customer withdrew by phone.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?>"></textarea>
+				</p>
+
+				<?php wp_nonce_field( 'eu_owb_record_manual_withdrawal', 'eu_owb_record_manual_withdrawal_nonce' ); ?>
+
+				<p>
+					<button type="submit" class="button button-primary eu-owb-woocommerce-needs-confirmation" name="eu_owb_record_manual_withdrawal" value="1" data-confirm="<?php echo esc_attr_x( 'Are you sure to record the withdrawal?', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?>"><?php echo esc_html_x( 'Record withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></button>
+				</p>
+			</div>
+		</div>
+		<?php
+	}
+
+	public static function process_manual_withdrawal( $order_id ) {
+		if ( ! isset( $_POST['eu_owb_record_manual_withdrawal'], $_POST['eu_owb_record_manual_withdrawal_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['eu_owb_record_manual_withdrawal_nonce'] ) ), 'eu_owb_record_manual_withdrawal' ) ) {
+			return;
+		}
+
+		$order = wc_get_order( $order_id );
+
+		if ( ! $order || ! current_user_can( 'edit_shop_orders' ) ) {
+			return;
+		}
+
+		if ( ! self::order_supports_manual_withdrawal( $order ) ) {
+			\WC_Admin_Meta_Boxes::add_error( _x( 'This order does not contain any items left to withdraw or has a pending withdrawal request.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+			return;
+		}
+
+		$items     = array();
+		$raw_items = isset( $_POST['eu_owb_manual_withdrawal_items'] ) ? (array) wp_unslash( $_POST['eu_owb_manual_withdrawal_items'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		foreach ( $raw_items as $item_id => $quantity ) {
+			$quantity = eu_owb_get_stock_amount( wc_clean( $quantity ) );
+
+			if ( $quantity > 0 ) {
+				$items[ absint( $item_id ) ] = array( 'quantity' => $quantity );
+			}
+		}
+
+		if ( empty( $items ) ) {
+			\WC_Admin_Meta_Boxes::add_error( _x( 'Please choose at least one item to record the withdrawal for.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+			return;
+		}
+
+		$date          = isset( $_POST['eu_owb_manual_withdrawal_date'] ) ? wc_clean( wp_unslash( $_POST['eu_owb_manual_withdrawal_date'] ) ) : '';
+		$time          = isset( $_POST['eu_owb_manual_withdrawal_time'] ) ? wc_clean( wp_unslash( $_POST['eu_owb_manual_withdrawal_time'] ) ) : '';
+		$date_received = time();
+
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+			$time = preg_match( '/^\d{2}:\d{2}$/', $time ) ? $time : '00:00';
+
+			try {
+				$date_received = min( time(), wc_string_to_datetime( "{$date} {$time}:00" )->getTimestamp() );
+			} catch ( \Exception $e ) {
+				$date_received = time();
+			}
+		}
+
+		$result = eu_owb_order_create_manual_withdrawal(
+			$order,
+			array(
+				'items'         => $items,
+				'date_received' => $date_received,
+				'note'          => isset( $_POST['eu_owb_manual_withdrawal_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['eu_owb_manual_withdrawal_note'] ) ) : '',
+				'update_status' => true,
+				'restock'       => true,
+			)
+		);
+
+		if ( ! $result ) {
+			\WC_Admin_Meta_Boxes::add_error( _x( 'The withdrawal could not be recorded.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+		}
 	}
 
 	public static function process_withdrawal_rejection( $order_id ) {
@@ -668,6 +813,10 @@ class Admin {
 			<h3><?php echo ( $request->is_partial() ) ? esc_html_x( 'Partial withdrawal request', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : esc_html_x( 'Full withdrawal request', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></h3>
 
 			<p><?php echo wp_kses_post( sprintf( _x( 'Received on %1$s @ %2$s by <a href="mailto:%3$s">%4$s</a> %5$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $request->get_date_received() ), wc_format_datetime( $request->get_date_received(), get_option( 'time_format' ) ), esc_attr( $request->get_email() ), esc_html( $request->get_formatted_full_name( $request->get_email() ) ), self::get_withdrawal_email_verified_html( $request ) ) ); ?></p>
+
+			<?php if ( $late_notice = eu_owb_get_withdrawal_late_notice( $request ) ) : ?>
+				<p class="eu-owb-withdrawal-late-notice"><span class="dashicons dashicons-warning"></span> <?php echo esc_html( $late_notice ); ?></p>
+			<?php endif; ?>
 
 			<div class="eu-owb-order-withdrawal-request-buttons">
 				<a href="<?php echo esc_url( self::get_edit_withdrawal_url( $request->get_id() ) ); ?>" class="eu-owb-confirm-withdrawal-request button button-primary tips <?php echo esc_attr( $confirmation_needs_confirm ); ?>" data-confirm="<?php echo esc_attr_x( 'Are you sure to confirm the withdrawal request?', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?>" data-tip="<?php echo esc_attr_x( 'Confirms the withdrawal request to the customer.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?>"><?php echo esc_html_x( 'Confirm withdrawal request', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></a>

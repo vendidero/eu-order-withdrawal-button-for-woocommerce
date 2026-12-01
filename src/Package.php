@@ -93,6 +93,37 @@ class Package {
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( __CLASS__, 'register_withdrawal_link' ), 10, 2 );
 
 		add_filter( 'wc_order_types', array( __CLASS__, 'disable_withdrawal_hpos_sync' ), 10, 2 );
+
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'maybe_create_manual_withdrawal' ), 10, 4 );
+	}
+
+	/**
+	 * Record a withdrawal in case the order status has been set to withdrawn manually (e.g. the customer
+	 * withdrew by phone) so that the withdrawal shows up just like a withdrawal submitted via the withdrawal button.
+	 *
+	 * @param integer $order_id
+	 * @param string $old_status
+	 * @param string $new_status
+	 * @param \WC_Order $order
+	 *
+	 * @return void
+	 */
+	public static function maybe_create_manual_withdrawal( $order_id, $old_status, $new_status, $order ) {
+		if ( 'withdrawn' !== $new_status || ! is_a( $order, 'WC_Order' ) ) {
+			return;
+		}
+
+		if ( ! apply_filters( 'eu_owb_woocommerce_create_withdrawal_on_status_change', true, $order, $old_status ) ) {
+			return;
+		}
+
+		eu_owb_order_create_manual_withdrawal(
+			$order,
+			array(
+				'original_status' => $old_status,
+				'internal_note'   => sprintf( _x( 'Withdrawal recorded manually as the order status has been changed from %1$s to %2$s.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_get_order_status_name( $old_status ), wc_get_order_status_name( $new_status ) ),
+			)
+		);
 	}
 
 	/**

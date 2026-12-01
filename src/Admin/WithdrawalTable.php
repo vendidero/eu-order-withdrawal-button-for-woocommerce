@@ -1195,5 +1195,9 @@ class WithdrawalTable extends \WP_List_Table {
 		$status_name = Package::get_withdrawal_status_name( $order->get_status() );
 
 		printf( '<mark class="order-status %s"><span>%s</span></mark>', esc_attr( sanitize_html_class( 'status-' . $order->get_status() ) ), esc_html( $status_name ) );
+
+		if ( $late_notice = eu_owb_get_withdrawal_late_notice( $order ) ) {
+			printf( ' <mark class="order-status withdrawal-late tips" data-tip="%1$s"><span>%2$s</span></mark>', esc_attr( $late_notice ), esc_html_x( 'Possibly late', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+		}
 	}
 }

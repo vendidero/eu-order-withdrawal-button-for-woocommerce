@@ -89,24 +89,11 @@ function eu_owb_order_is_withdrawable( $order, $include_requested = false ) {
 		$is_withdrawable = false;
 	}
 
-	if ( $date_delivered = eu_owb_order_get_date_delivered( $order ) ) {
-		/**
-		 * Calculate day diff in local timezone
-		 */
-		$datetime = new WC_DateTime( 'now', new DateTimeZone( 'UTC' ) );
-
-		if ( get_option( 'timezone_string' ) ) {
-			$datetime->setTimezone( new DateTimeZone( wc_timezone_string() ) );
-		} else {
-			$datetime->set_utc_offset( wc_timezone_offset() );
-		}
-
-		$diff             = $date_delivered->diff( $datetime );
-		$days_to_withdraw = eu_owb_get_number_of_days_to_withdraw();
-
-		if ( 0 !== $days_to_withdraw && $diff->days > $days_to_withdraw ) {
-			$is_withdrawable = false;
-		}
+	/**
+	 * Requests within the late withdrawal period are still accepted (but marked as possibly late).
+	 */
+	if ( 'expired' === eu_owb_order_get_withdrawal_period_status( $order ) ) {
+		$is_withdrawable = false;
 	}
 
 	return apply_filters( 'eu_owb_woocommerce_order_is_withdrawable', $is_withdrawable, $order );
@@ -114,6 +101,138 @@ function eu_owb_order_is_withdrawable( $order, $include_requested = false ) {
 
 function eu_owb_get_number_of_days_to_withdraw() {
 	return apply_filters( 'eu_owb_woocommerce_number_of_days_to_withdraw', absint( \Vendidero\OrderWithdrawalButton\Package::get_setting( 'number_of_days_to_withdraw', 14 ) ) );
+}
+
+/**
+ * Number of additional days after the (calculated) withdrawal period in which
+ * withdrawal requests are still accepted but marked as possibly late. The plugin does not know
+ * the actual delivery date, e.g. in case orders are completed on shipment.
+ *
+ * @return int
+ */
+function eu_owb_get_number_of_days_to_withdraw_late() {
+	return apply_filters( 'eu_owb_woocommerce_number_of_days_to_withdraw_late', absint( \Vendidero\OrderWithdrawalButton\Package::get_setting( 'number_of_days_late_withdrawal', 7 ) ) );
+}
+
+/**
+ * @param WC_DateTime|DateTime|integer|null $date
+ *
+ * @return WC_DateTime
+ */
+function eu_owb_get_local_datetime( $date = null ) {
+	if ( is_null( $date ) ) {
+		$timestamp = time();
+	} elseif ( is_numeric( $date ) ) {
+		$timestamp = (int) $date;
+	} else {
+		$timestamp = $date->getTimestamp();
+	}
+
+	$datetime = new WC_DateTime( "@{$timestamp}", new DateTimeZone( 'UTC' ) );
+
+	if ( get_option( 'timezone_string' ) ) {
+		$datetime->setTimezone( new DateTimeZone( wc_timezone_string() ) );
+	} else {
+		$datetime->set_utc_offset( wc_timezone_offset() );
+	}
+
+	return $datetime;
+}
+
+/**
+ * Returns the state of the (calculated) withdrawal period of an order at a certain date (defaults to now):
+ *
+ * - none: The withdrawal period is unlimited or has not yet started (e.g. order not yet delivered).
+ * - open: Within the withdrawal period.
+ * - late: After the withdrawal period but within the late withdrawal period - requests are accepted but marked as possibly late.
+ * - expired: After the withdrawal period (and the late withdrawal period).
+ *
+ * @param WC_Order|integer $order
+ * @param WC_DateTime|DateTime|integer|null $date
+ *
+ * @return string
+ */
+function eu_owb_order_get_withdrawal_period_status( $order, $date = null ) {
+	if ( ! is_a( $order, 'WC_Order' ) ) {
+		$order = wc_get_order( $order );
+	}
+
+	$status           = 'none';
+	$days_to_withdraw = eu_owb_get_number_of_days_to_withdraw();
+
+	if ( $order && 0 !== $days_to_withdraw && ( $date_delivered = eu_owb_order_get_date_delivered( $order ) ) ) {
+		$diff = $date_delivered->diff( eu_owb_get_local_datetime( $date ) );
+		$days = $diff->invert ? 0 : $diff->days;
+
+		if ( $days > $days_to_withdraw + eu_owb_get_number_of_days_to_withdraw_late() ) {
+			$status = 'expired';
+		} elseif ( $days > $days_to_withdraw ) {
+			$status = 'late';
+		} else {
+			$status = 'open';
+		}
+	}
+
+	return apply_filters( 'eu_owb_woocommerce_order_withdrawal_period_status', $status, $order, $date );
+}
+
+/**
+ * Returns the last day of the (calculated) withdrawal period.
+ *
+ * @param WC_Order|integer $order
+ *
+ * @return WC_DateTime|null
+ */
+function eu_owb_order_get_withdrawal_period_end( $order ) {
+	$days_to_withdraw = eu_owb_get_number_of_days_to_withdraw();
+	$period_end       = null;
+
+	if ( 0 !== $days_to_withdraw && ( $date_delivered = eu_owb_order_get_date_delivered( $order ) ) ) {
+		$period_end = clone $date_delivered;
+		$period_end->modify( "+{$days_to_withdraw} days" );
+	}
+
+	return apply_filters( 'eu_owb_woocommerce_order_withdrawal_period_end', $period_end, $order );
+}
+
+/**
+ * Whether the withdrawal (request) has been received after the (calculated) withdrawal period of its order.
+ * Such requests need to be checked manually, e.g. based on the actual delivery date.
+ *
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $withdrawal
+ *
+ * @return bool
+ */
+function eu_owb_withdrawal_is_late( $withdrawal ) {
+	$is_late = false;
+
+	if ( $order = $withdrawal->get_parent() ) {
+		$date_received = $withdrawal->get_date_received() ? $withdrawal->get_date_received() : null;
+		$is_late       = in_array( eu_owb_order_get_withdrawal_period_status( $order, $date_received ), array( 'late', 'expired' ), true );
+	}
+
+	return apply_filters( 'eu_owb_woocommerce_withdrawal_is_late', $is_late, $withdrawal );
+}
+
+/**
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $withdrawal
+ *
+ * @return string
+ */
+function eu_owb_get_withdrawal_late_notice( $withdrawal ) {
+	$notice = '';
+
+	if ( eu_owb_withdrawal_is_late( $withdrawal ) ) {
+		$period_end = eu_owb_order_get_withdrawal_period_end( $withdrawal->get_parent() );
+
+		if ( $period_end ) {
+			$notice = sprintf( _x( 'Received after the calculated withdrawal period (ended on %s). Please check whether the withdrawal is valid, e.g. based on the actual delivery date.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $period_end ) );
+		} else {
+			$notice = _x( 'Received after the calculated withdrawal period. Please check whether the withdrawal is valid, e.g. based on the actual delivery date.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' );
+		}
+	}
+
+	return apply_filters( 'eu_owb_woocommerce_withdrawal_late_notice', $notice, $withdrawal );
 }
 
 /**
@@ -140,6 +259,10 @@ function eu_owb_order_get_date_delivered( $order ) {
 	 * Allow cancellation requests until next day at 00:00:01.
 	 */
 	if ( $date_delivered ) {
+		/**
+		 * Never modify the order's date object itself (e.g. the completed date).
+		 */
+		$date_delivered = clone $date_delivered;
 		$date_delivered->modify( 'midnight' );
 		$date_delivered->modify( '+1 second' );
 		$date_delivered->modify( '+1 day' );
@@ -1057,6 +1180,10 @@ function eu_owb_create_order_withdrawal_request( $email, $order = false, $items 
 		$order_note .= '.';
 	}
 
+	if ( $late_notice = eu_owb_get_withdrawal_late_notice( $withdrawal ) ) {
+		$order_note .= ' ' . $late_notice;
+	}
+
 	if ( $order ) {
 		if ( empty( $new_order_status ) || $order->has_status( $new_order_status ) ) {
 			$order->add_order_note( $order_note );
@@ -1132,6 +1259,128 @@ function eu_owb_order_confirm_withdrawal_request( $request_or_order ) {
  *
  * @return bool
  */
+/**
+ * Records a (confirmed) withdrawal for an order which has been withdrawn manually, e.g. by
+ * setting the order status to withdrawn after the customer withdrew by phone or (informal) email.
+ * Creates a withdrawal containing all the items left to withdraw. No customer emails are sent.
+ *
+ * @param WC_Order|integer $order
+ * @param array $args
+ *
+ * @return \Vendidero\OrderWithdrawalButton\WithdrawalOrder|false
+ */
+function eu_owb_order_create_manual_withdrawal( $order, $args = array() ) {
+	if ( ! is_a( $order, 'WC_Order' ) ) {
+		$order = wc_get_order( $order );
+	}
+
+	if ( ! $order || is_a( $order, '\Vendidero\OrderWithdrawalButton\WithdrawalOrder' ) ) {
+		return false;
+	}
+
+	$args = wp_parse_args(
+		$args,
+		array(
+			'original_status' => '',
+			'date_received'   => time(),
+			'note'            => '',
+			'internal_note'   => '',
+			'items'           => array(),
+			'update_status'   => false,
+			'restock'         => false,
+		)
+	);
+
+	/**
+	 * Do not interfere with pending withdrawal requests, e.g. while confirming a request.
+	 */
+	if ( eu_owb_order_has_withdrawal_request( $order ) ) {
+		return false;
+	}
+
+	$items = eu_owb_get_withdrawable_order_items( $order );
+
+	if ( empty( $items ) ) {
+		return false;
+	}
+
+	$withdrawal = new \Vendidero\OrderWithdrawalButton\WithdrawalOrder();
+	$withdrawal->set_email( $order->get_billing_email() );
+	$withdrawal->set_first_name( $order->get_billing_first_name() );
+	$withdrawal->set_last_name( $order->get_billing_last_name() );
+	$withdrawal->set_customer_id( $order->get_customer_id() );
+	$withdrawal->set_is_guest( false );
+	$withdrawal->update_parent( $order, (array) $args['items'] );
+
+	if ( empty( $withdrawal->get_items() ) ) {
+		return false;
+	}
+
+	$withdrawal->set_has_verified_email( true );
+	$withdrawal->set_date_received( $args['date_received'] );
+	$withdrawal->set_date_confirmed( time() );
+	$withdrawal->set_status( 'confirmed' );
+	$withdrawal->update_meta_data( '_is_manual', 'yes' );
+
+	if ( ! empty( $args['note'] ) ) {
+		$withdrawal->update_meta_data( '_manual_note', $args['note'] );
+	}
+
+	if ( $user_id = get_current_user_id() ) {
+		$withdrawal->update_meta_data( '_recorded_by', $user_id );
+	}
+
+	if ( ! empty( $args['original_status'] ) ) {
+		$withdrawal->set_original_status( 'wc-' === substr( $args['original_status'], 0, 3 ) ? substr( $args['original_status'], 3 ) : $args['original_status'] );
+	}
+
+	$withdrawal = apply_filters( 'eu_owb_woocommerce_before_create_manual_withdrawal', $withdrawal, $order, $args );
+
+	if ( ! $withdrawal->save() ) {
+		return false;
+	}
+
+	$withdrawal->add_order_note( ! empty( $args['internal_note'] ) ? $args['internal_note'] : _x( 'Withdrawal recorded manually.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+
+	$item_desc = array();
+
+	foreach ( $withdrawal->get_items() as $item ) {
+		$item_desc[] = $item->get_name() . ' &times; ' . $item->get_quantity();
+	}
+
+	$order_note = sprintf( _x( 'A %1$s has been recorded manually: %2$s.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), $withdrawal->is_partial() ? _x( 'Partial withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : _x( 'Full withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), implode( ', ', $item_desc ) );
+
+	if ( ! empty( $args['note'] ) ) {
+		$order_note .= ' ' . esc_html( $args['note'] );
+	}
+
+	if ( $args['restock'] ) {
+		eu_owb_maybe_restock_withdrawal_order_items( $withdrawal );
+	}
+
+	/**
+	 * Mark the order as withdrawn in case no items are left to withdraw (same as confirming a request).
+	 */
+	if ( $args['update_status'] && ! $order->has_status( 'withdrawn' ) && empty( eu_owb_get_withdrawable_order_items( $order ) ) ) {
+		$order->update_status( 'withdrawn', $order_note );
+	} else {
+		$order->add_order_note( $order_note );
+	}
+
+	do_action( 'eu_owb_woocommerce_manual_withdrawal_created', $order, $withdrawal );
+
+	return $withdrawal;
+}
+
+/**
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $withdrawal
+ *
+ * @return bool
+ */
+function eu_owb_withdrawal_is_manual( $withdrawal ) {
+	return wc_string_to_bool( $withdrawal->get_meta( '_is_manual' ) );
+}
+
 function eu_owb_maybe_restock_withdrawal_order_items( $request ) {
 	if ( $order = $request->get_parent() ) {
 		$increase_stock = ! $order->get_date_paid() || in_array( $request->get_original_status(), array( 'wc-pending', 'wc-on-hold' ), true );

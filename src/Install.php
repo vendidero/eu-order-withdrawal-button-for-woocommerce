@@ -39,6 +39,14 @@ class Install {
 			} elseif ( version_compare( $current_version, '2.4.2', '<' ) ) {
 				update_option( 'eu_owb_woocommerce_guest_order_validation', 'none' );
 			}
+
+			/**
+			 * Keep rejecting requests right after the withdrawal period (no late withdrawals)
+			 * after updating from earlier versions to prevent adjusting behaviour.
+			 */
+			if ( version_compare( $current_version, '2.5.0', '<' ) ) {
+				update_option( 'eu_owb_woocommerce_number_of_days_late_withdrawal', 0 );
+			}
 		}
 
 		update_option( 'eu_owb_woocommerce_version', Package::get_version() );
