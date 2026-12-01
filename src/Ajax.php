@@ -152,27 +152,26 @@ class Ajax {
 			wp_die( -1 );
 		}
 
-		$term  = isset( $_GET['term'] ) ? (string) wc_clean( wp_unslash( $_GET['term'] ) ) : '';
-		$limit = 0;
+		$term = isset( $_GET['term'] ) ? (string) wc_clean( wp_unslash( $_GET['term'] ) ) : '';
 
 		if ( empty( $term ) ) {
 			wp_die();
 		}
 
-		if ( Package::is_hpos_enabled() ) {
-			$ids = wc_get_orders( array( 's' => $term ) );
-		} elseif ( ! is_numeric( $term ) ) {
-			$ids = wc_get_orders( array( 's' => $term ) );
-		} else {
-			global $wpdb;
+		/**
+		 * Use the WooCommerce admin order search (supports HPOS + CPT, searches by id, email, name, etc. and
+		 * respects search fields registered by custom order number plugins) and additionally look up
+		 * custom order numbers via the meta query used for customer requests.
+		 */
+		$ids = array_merge(
+			array_map( 'absint', (array) wc_order_search( $term ) ),
+			array_map( 'absint', (array) eu_owb_find_orders( array( 'order_id' => $term ) ) )
+		);
 
-			$ids = $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT DISTINCT p1.ID FROM {$wpdb->posts} p1 WHERE p1.ID LIKE %s AND post_type = 'shop_order'", // @codingStandardsIgnoreLine
-					$wpdb->esc_like( wc_clean( $term ) ) . '%'
-				)
-			);
-		}
+		$ids = array_unique( array_filter( $ids ) );
+		rsort( $ids );
+
+		$ids = array_slice( $ids, 0, absint( apply_filters( 'eu_owb_woocommerce_admin_order_search_limit', 30 ) ) );
 
 		$excluded     = array();
 		$found_orders = array();
@@ -182,12 +181,17 @@ class Ajax {
 		}
 
 		foreach ( $ids as $id ) {
-			if ( $order = wc_get_order( $id ) ) {
+			if ( ( $order = wc_get_order( $id ) ) && is_a( $order, 'WC_Order' ) ) {
 				if ( in_array( absint( $order->get_id() ), $excluded, true ) ) {
 					continue;
 				}
 
-				if ( ! eu_owb_order_is_withdrawable( $order ) || eu_owb_get_withdrawal_request( $order ) ) {
+				/**
+				 * Do not check whether the order is (still) withdrawable here: the withdrawal period
+				 * might have expired after the (timely) request has been received. Only skip orders
+				 * which already have an open withdrawal request linked.
+				 */
+				if ( eu_owb_get_withdrawal_request( $order ) ) {
 					continue;
 				}
 

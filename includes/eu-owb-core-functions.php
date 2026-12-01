@@ -1470,6 +1470,27 @@ function eu_owb_get_order_id_from_string( $order_id_str ) {
 }
 
 /**
+ * Compares two email addresses. Email addresses are compared case-insensitively
+ * (and ignoring surrounding whitespace) as customers do not reliably reproduce the
+ * casing used during checkout (e.g. auto-capitalization on mobile devices).
+ *
+ * @param string $email_a
+ * @param string $email_b
+ *
+ * @return boolean
+ */
+function eu_owb_emails_match( $email_a, $email_b ) {
+	$email_a = trim( (string) $email_a );
+	$email_b = trim( (string) $email_b );
+
+	if ( '' === $email_a || '' === $email_b ) {
+		return false;
+	}
+
+	return 0 === strcasecmp( $email_a, $email_b );
+}
+
+/**
  * @param string $email
  * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $original_request
  *
@@ -1483,7 +1504,7 @@ function eu_owb_email_can_override_withdrawal_request( $email, $original_request
 		$email_matches_order = eu_owb_custom_email_matches_order_email( $parent, $email );
 	}
 
-	$can_override = $original_request_mail === $email || $email_matches_order;
+	$can_override = eu_owb_emails_match( $original_request_mail, $email ) || $email_matches_order;
 
 	return apply_filters( 'eu_owb_woocommerce_email_can_override_withdrawal_request', $can_override, $email, $original_request );
 }
@@ -1499,14 +1520,14 @@ function eu_owb_custom_email_matches_order_email( $order, $email ) {
 
 	$matches = false;
 
-	if ( $email === $order->get_billing_email() ) {
+	if ( eu_owb_emails_match( $email, $order->get_billing_email() ) ) {
 		$matches = true;
 	} elseif ( $order->get_customer_id() > 0 ) {
 		try {
 			if ( $customer = new WC_Customer( $order->get_customer_id() ) ) {
-				if ( $customer->get_billing_email() === $email ) {
+				if ( eu_owb_emails_match( $customer->get_billing_email(), $email ) ) {
 					$matches = true;
-				} elseif ( $customer->get_email() === $email ) {
+				} elseif ( eu_owb_emails_match( $customer->get_email(), $email ) ) {
 					$matches = true;
 				}
 			}
