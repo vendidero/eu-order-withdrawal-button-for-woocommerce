@@ -33,17 +33,21 @@ class Privacy {
 	}
 
 	public static function erase( $email_address, $page = 1 ) {
-		$response    = array(
+		$response      = array(
 			'items_removed'  => false,
 			'items_retained' => false,
 			'messages'       => array(),
 			'done'           => true,
 		);
-		$withdrawals = self::query( $email_address, $page );
+		$withdrawals   = self::query( $email_address, $page );
+		$cancellations = self::query( $email_address, $page, 'shop_order_cancel' );
 
-		if ( 0 < count( $withdrawals ) ) {
-			foreach ( $withdrawals as $withdrawal ) {
-				if ( apply_filters( 'eu_owb_woocommerce_privacy_erase_withdrawal_personal_data', false, $withdrawal ) ) {
+		if ( 0 < count( $withdrawals ) || 0 < count( $cancellations ) ) {
+			foreach ( array_merge( $withdrawals, $cancellations ) as $withdrawal ) {
+				$is_cancellation = is_a( $withdrawal, '\Vendidero\OrderWithdrawalButton\CancellationOrder' );
+				$erase           = $is_cancellation ? apply_filters( 'eu_owb_woocommerce_privacy_erase_cancellation_personal_data', false, $withdrawal ) : apply_filters( 'eu_owb_woocommerce_privacy_erase_withdrawal_personal_data', false, $withdrawal );
+
+				if ( $erase ) {
 					$anonymized_data = array();
 					$props_to_remove = array(
 						'customer_ip_address'    => 'ip',
@@ -56,7 +60,18 @@ class Privacy {
 						'customer_id'            => 'numeric_id',
 					);
 
+					if ( $is_cancellation ) {
+						unset( $props_to_remove['additional_information'] );
+						$props_to_remove['cancellation_reason']     = 'text';
+						$props_to_remove['contract_identification'] = 'text';
+						$props_to_remove['rejection_reason']        = 'text';
+					}
+
 					foreach ( $props_to_remove as $prop => $data_type ) {
+						if ( ! is_callable( array( $withdrawal, "get_$prop" ) ) ) {
+							continue;
+						}
+
 						// Get the current value in edit context.
 						$value = $withdrawal->{"get_$prop"}( 'edit' );
 
@@ -85,7 +100,7 @@ class Privacy {
 				}
 			}
 
-			$response['done'] = 10 > count( $withdrawals );
+			$response['done'] = 10 > count( $withdrawals ) && 10 > count( $cancellations );
 		} else {
 			$response['done'] = true;
 		}
@@ -93,12 +108,12 @@ class Privacy {
 		return $response;
 	}
 
-	protected static function query( $email_address, $page = 1 ) {
+	protected static function query( $email_address, $page = 1, $type = 'shop_order_withdraw' ) {
 		$page        = max( 1, (int) $page );
 		$order_query = array(
-			'type'     => 'shop_order_withdraw',
+			'type'     => $type,
 			'limit'    => 10,
-			'status'   => array_keys( Package::get_withdrawal_statuses() ),
+			'status'   => 'shop_order_cancel' === $type ? array_keys( \Vendidero\OrderWithdrawalButton\Cancellation::get_statuses() ) : array_keys( Package::get_withdrawal_statuses() ),
 			'page'     => $page,
 			'customer' => array( $email_address ),
 		);
@@ -129,6 +144,41 @@ class Privacy {
 			'items'                   => _x( 'Items', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 			'status'                  => _x( 'Status', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 		);
+
+		$cancellations = self::query( $email_address, $page, 'shop_order_cancel' );
+
+		foreach ( $cancellations as $cancellation ) {
+			$personal_data = array();
+
+			foreach ( eu_owb_get_contract_cancellation_summary( $cancellation ) as $row ) {
+				if ( ! empty( $row['value'] ) ) {
+					$personal_data[] = array(
+						'name'  => $row['label'],
+						'value' => $row['value'],
+					);
+				}
+			}
+
+			foreach ( array(
+				'customer_ip_address' => _x( 'IP Address', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'customer_user_agent' => _x( 'User Agent', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+			) as $prop => $name ) {
+				if ( $value = $cancellation->{"get_$prop"}() ) {
+					$personal_data[] = array(
+						'name'  => $name,
+						'value' => $value,
+					);
+				}
+			}
+
+			$response['data'][] = array(
+				'group_id'          => 'eu_owb_woocommerce_cancellations',
+				'group_label'       => _x( 'Cancellations', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'group_description' => _x( 'User&#8217;s contract cancellations data.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'item_id'           => 'cancellation-' . $cancellation->get_id(),
+				'data'              => $personal_data,
+			);
+		}
 
 		if ( 0 < count( $withdrawals ) ) {
 			foreach ( $withdrawals as $withdrawal ) {
@@ -176,9 +226,9 @@ class Privacy {
 				);
 			}
 
-			$response['done'] = 10 > count( $withdrawals );
+			$response['done'] = 10 > count( $withdrawals ) && 10 > count( $cancellations );
 		} else {
-			$response['done'] = true;
+			$response['done'] = 10 > count( $cancellations );
 		}
 
 		return $response;

@@ -184,6 +184,20 @@ class Install {
 		}
 	}
 
+	public static function maybe_create_cancellation_page() {
+		if ( ! function_exists( 'wc_create_page' ) ) {
+			include_once WC()->plugin_path() . '/includes/admin/wc-admin-functions.php';
+		}
+
+		$page_id = wc_create_page( esc_sql( _x( 'cancel-contract', 'owb-page-slug', 'eu-order-withdrawal-button-for-woocommerce' ) ), 'woocommerce_cancel_contract_page_id', _x( 'Cancel contracts', 'owb-page-title', 'eu-order-withdrawal-button-for-woocommerce' ), '', 0, 'draft' );
+
+		if ( $page_id ) {
+			self::update_page_content( $page_id, '[eu_owb_contract_cancellation_form]', false );
+		}
+
+		return $page_id;
+	}
+
 	public static function update_page_content( $page_id, $content, $append = true ) {
 		$page = get_post( $page_id );
 
@@ -212,8 +226,8 @@ class Install {
 	public static function deactivate() {}
 
 	protected static function create_default_options() {
-		foreach ( Settings::get_sections() as $section ) {
-			foreach ( Settings::get_settings( $section ) as $setting ) {
+		foreach ( array( Settings::get_settings(), Settings::get_cancellation_settings() ) as $section_settings ) {
+			foreach ( $section_settings as $setting ) {
 				$setting = wp_parse_args(
 					$setting,
 					array(

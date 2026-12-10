@@ -36,3 +36,88 @@ form.order-withdrawal-request {
     }
   }
 }
+form.contract-cancellation {
+  .contract-cancellation-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.5em;
+
+    legend {
+      font-weight: 600;
+      margin-bottom: .5em;
+      padding: 0;
+    }
+  }
+
+  .form-row {
+    &.hidden {
+      display: none !important;
+    }
+
+    .optional {
+      display: none;
+    }
+
+    &.form-row-radio {
+      label.contract-cancellation-radio {
+        display: block;
+        margin: 0 0 .5em;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      input[type="radio"] {
+        margin-right: .5em;
+      }
+    }
+  }
+
+  .form-row-submit {
+    margin-top: 10px;
+  }
+
+  .form-row-email-repeat, #contract-cancellation-email-repeat_field {
+    position: absolute !important;
+    overflow: hidden !important;
+    display: inline !important;
+    height: 1px !important;
+    width: 1px !important;
+    z-index: -1000 !important;
+    padding: 0 !important;
+
+    input {
+      visibility: hidden;
+    }
+  }
+}
+
+.contract-cancellation-summary {
+  .contract-cancellation-summary-table {
+    th {
+      width: 35%;
+      text-align: left;
+    }
+  }
+}
+
+@media print {
+  body.eu-owb-print-cancellation * {
+    visibility: hidden;
+  }
+
+  body.eu-owb-print-cancellation .contract-cancellation-summary,
+  body.eu-owb-print-cancellation .contract-cancellation-summary * {
+    visibility: visible;
+  }
+
+  body.eu-owb-print-cancellation .contract-cancellation-summary {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .contract-cancellation-summary .no-print {
+    display: none !important;
+  }
+}

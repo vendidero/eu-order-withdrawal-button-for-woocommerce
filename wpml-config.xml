@@ -17,5 +17,20 @@
             <key name="heading" />
             <key name="additional_content" />
         </key>
+        <key name="woocommerce_customer_contract_cancellation_received_settings">
+            <key name="subject" />
+            <key name="heading" />
+            <key name="additional_content" />
+        </key>
+        <key name="woocommerce_customer_contract_cancellation_confirmed_settings">
+            <key name="subject" />
+            <key name="heading" />
+            <key name="additional_content" />
+        </key>
+        <key name="woocommerce_customer_contract_cancellation_rejected_settings">
+            <key name="subject" />
+            <key name="heading" />
+            <key name="additional_content" />
+        </key>
     </admin-texts>
 </wpml-config>

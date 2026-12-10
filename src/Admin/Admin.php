@@ -34,6 +34,22 @@ class Admin {
 		add_action( 'woocommerce_system_status_report', array( __CLASS__, 'status_report' ) );
 
 		add_action( 'admin_post_eu_owb_woocommerce_create_withdrawal_page', array( __CLASS__, 'create_withdrawal_page' ) );
+		add_action( 'admin_post_eu_owb_woocommerce_create_cancellation_page', array( '\Vendidero\OrderWithdrawalButton\Admin\CancellationAdmin', 'create_page' ) );
+		add_action( 'add_option_eu_owb_woocommerce_enable_cancellations', array( __CLASS__, 'on_enable_cancellations' ), 10, 2 );
+		add_action( 'update_option_eu_owb_woocommerce_enable_cancellations', array( __CLASS__, 'on_enable_cancellations' ), 10, 2 );
+	}
+
+	/**
+	 * Create the cancellation page (as draft) the first time the cancellation button is enabled.
+	 */
+	public static function on_enable_cancellations( $old_value, $value ) {
+		if ( 'yes' === $value ) {
+			$page_id = wc_get_page_id( 'cancel_contract' );
+
+			if ( $page_id <= 0 || ! get_post( $page_id ) ) {
+				Install::maybe_create_cancellation_page();
+			}
+		}
 	}
 
 	public static function create_withdrawal_page() {
@@ -490,6 +506,35 @@ class Admin {
 			wp_enqueue_script( 'eu-owb-woocommerce-admin-order' );
 		} elseif ( 'woocommerce_page_wc-settings' === $screen_id ) {
 			wp_enqueue_style( 'eu-owb-woocommerce-admin-styles' );
+
+			/**
+			 * Show dependent settings (data-show_if_{option}) only if the option is checked. Germanized handles this on its own.
+			 */
+			if ( ! Package::is_integration() ) {
+				wp_add_inline_script(
+					'jquery',
+					"jQuery( function( $ ) {
+						var toggle = function() {
+							$( 'input, select, textarea' ).each( function() {
+								var \$field = $( this );
+
+								$.each( this.attributes, function( i, attr ) {
+									if ( 0 === attr.name.indexOf( 'data-show_if_' ) ) {
+										var \$parent = $( '#' + attr.name.replace( 'data-show_if_', '' ) );
+
+										if ( \$parent.length ) {
+											\$field.closest( 'tr' ).toggle( \$parent.is( ':checked' ) );
+										}
+									}
+								} );
+							} );
+						};
+
+						$( document ).on( 'change', 'input[type=checkbox]', toggle );
+						toggle();
+					} );"
+				);
+			}
 		}
 	}
 
@@ -842,14 +887,30 @@ class Admin {
 	public static function register_settings( $settings, $section_id ) {
 		if ( ! Package::is_integration() && 'owb' === $section_id ) {
 			$settings = Settings::get_settings();
+		} elseif ( 'owb_cancellation' === $section_id && self::show_cancellation_settings_section() ) {
+			$settings = Settings::get_cancellation_settings();
 		}
 
 		return $settings;
 	}
 
+	/**
+	 * The cancellation settings are shown within the advanced settings tab unless
+	 * an integration (e.g. Germanized) renders them on its own.
+	 *
+	 * @return bool
+	 */
+	public static function show_cancellation_settings_section() {
+		return ! Settings::cancellation_settings_are_integrated();
+	}
+
 	public static function register_sections( $sections ) {
 		if ( ! Package::is_integration() ) {
 			$sections['owb'] = _x( 'Withdrawals', 'owb-setting-section', 'eu-order-withdrawal-button-for-woocommerce' );
+		}
+
+		if ( self::show_cancellation_settings_section() ) {
+			$sections['owb_cancellation'] = _x( 'Contract termination', 'owb-setting-section', 'eu-order-withdrawal-button-for-woocommerce' );
 		}
 
 		return $sections;

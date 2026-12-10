@@ -326,7 +326,8 @@ class Package {
 		$compatibilities = apply_filters(
 			'eu_owb_woocommerce_compatibilities',
 			array(
-				'wpml' => '\Vendidero\OrderWithdrawalButton\Compatibility\WPML',
+				'wpml'          => '\Vendidero\OrderWithdrawalButton\Compatibility\WPML',
+				'subscriptions' => '\Vendidero\OrderWithdrawalButton\Compatibility\Subscriptions',
 			)
 		);
 
@@ -608,6 +609,25 @@ class Package {
 			$withdrawal->set_rejection_reason( _x( 'An example rejection reason.', 'owb-email-preview', 'eu-order-withdrawal-button-for-woocommerce' ) );
 
 			$email_instance->withdrawal = $withdrawal;
+		} elseif ( is_a( $email_instance, 'EU_OWB_Email_Contract_Cancellation' ) ) {
+			$cancellation = new CancellationOrder();
+			$cancellation->set_id( 12345 );
+			$cancellation->set_contract_identification( _x( 'Subscription #1234', 'owb-email-preview', 'eu-order-withdrawal-button-for-woocommerce' ) );
+			$cancellation->set_has_verified_email( true );
+			$cancellation->set_date_received( time() );
+			$cancellation->set_first_name( _x( 'John', 'owb-email-preview', 'eu-order-withdrawal-button-for-woocommerce' ) );
+			$cancellation->set_last_name( _x( 'Doe', 'owb-email-preview', 'eu-order-withdrawal-button-for-woocommerce' ) );
+			$cancellation->set_email( 'test@test.com' );
+			$cancellation->set_date_effective( strtotime( '+1 month' ) );
+			$cancellation->set_status( 'EU_OWB_Email_Customer_Contract_Cancellation_Rejected' === get_class( $email_instance ) ? 'rejected' : 'confirmed' );
+			$cancellation->set_rejection_reason( _x( 'An example rejection reason.', 'owb-email-preview', 'eu-order-withdrawal-button-for-woocommerce' ) );
+
+			$email_instance->cancellation = $cancellation;
+			$email_instance->object       = $cancellation;
+
+			if ( is_callable( array( $email_instance, 'setup_placeholders' ) ) ) {
+				$email_instance->setup_placeholders( $cancellation );
+			}
 		}
 
 		return $email_instance;
@@ -819,11 +839,19 @@ class Package {
 	}
 
 	public static function maybe_embed() {
-		if ( 'yes' === self::get_setting( 'enable_embed', 'yes' ) && eu_owb_has_public_withdrawal_page() ) {
+		if ( self::embed_withdrawal_button() || self::embed_cancellation_button() ) {
 			$footer_hook = self::get_theme_footer_hook();
 
 			add_action( $footer_hook['hook'], array( __CLASS__, 'print_button' ), (int) $footer_hook['priority'] );
 		}
+	}
+
+	protected static function embed_withdrawal_button() {
+		return 'yes' === self::get_setting( 'enable_embed', 'yes' ) && eu_owb_has_public_withdrawal_page();
+	}
+
+	protected static function embed_cancellation_button() {
+		return Cancellation::is_enabled() && 'yes' === self::get_setting( 'cancellation_enable_embed', 'yes' ) && eu_owb_has_public_contract_cancellation_page();
 	}
 
 	public static function is_shop_request() {
@@ -831,8 +859,21 @@ class Package {
 	}
 
 	public static function print_button() {
-		if ( self::is_shop_request() || 'yes' === self::get_setting( 'embed_everywhere', 'no' ) ) {
-			echo wp_kses_post( self::order_withdrawal_button() );
+		$buttons = array();
+
+		if ( self::embed_withdrawal_button() && ( self::is_shop_request() || 'yes' === self::get_setting( 'embed_everywhere', 'no' ) ) ) {
+			$buttons[] = self::order_withdrawal_button( array( 'include_wrapper' => false ) );
+		}
+
+		/**
+		 * The cancellation button needs to be permanently available - display it everywhere by default.
+		 */
+		if ( self::embed_cancellation_button() && ( self::is_shop_request() || 'yes' === self::get_setting( 'cancellation_embed_everywhere', 'yes' ) ) ) {
+			$buttons[] = Cancellation::cancellation_button( array( 'include_wrapper' => false ) );
+		}
+
+		if ( ! empty( $buttons ) ) {
+			echo wp_kses_post( '<p class="eu-owb-order-withdraw-from-contract-button align-center has-text-align-center">' . implode( ' ', $buttons ) . '</p>' );
 		}
 	}
 
@@ -1375,6 +1416,8 @@ class Package {
 		Privacy::init();
 
 		include_once self::get_path() . '/includes/eu-owb-core-functions.php';
+
+		Cancellation::init();
 	}
 
 	/**
@@ -1415,6 +1458,9 @@ class Package {
 			if ( 'forms/order-withdrawal-request.php' === $template_name ) {
 				wp_enqueue_style( 'eu-owb-woocommerce-form' );
 				wp_enqueue_script( 'eu-owb-woocommerce' );
+			} elseif ( 'forms/contract-cancellation.php' === $template_name ) {
+				wp_enqueue_style( 'eu-owb-woocommerce-form' );
+				wp_enqueue_script( 'eu-owb-woocommerce-cancellation' );
 			}
 
 			if ( ! $theme_template ) {

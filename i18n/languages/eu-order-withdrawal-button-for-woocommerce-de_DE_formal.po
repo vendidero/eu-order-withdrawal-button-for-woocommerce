@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plugins - EU Order Withdrawal Button for WooCommerce - "
 "Stable (latest release)\n"
-"POT-Creation-Date: 2026-12-01 16:41+0100\n"
-"PO-Revision-Date: 2026-12-01 15:42:35+0000\n"
+"POT-Creation-Date: 2026-12-10 13:01+0100\n"
+"PO-Revision-Date: 2026-12-10 12:01:54+0000\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -28,6 +28,7 @@ msgstr ""
 "Richtlinie 2023/2673:"
 
 #: includes/admin/views/html-privacy-policy.php:10
+#: includes/admin/views/html-privacy-policy.php:23
 msgctxt "owb"
 msgid "Customer name and email address."
 msgstr "Name und E-Mail-Adresse des Kunden."
@@ -38,6 +39,7 @@ msgid "Order reference."
 msgstr "Referenz zur Bestellung."
 
 #: includes/admin/views/html-privacy-policy.php:12
+#: includes/admin/views/html-privacy-policy.php:25
 msgctxt "owb"
 msgid "IP address and browser User-Agent string used to submit the request."
 msgstr ""
@@ -45,6 +47,7 @@ msgstr ""
 "wurde."
 
 #: includes/admin/views/html-privacy-policy.php:13
+#: includes/admin/views/html-privacy-policy.php:26
 msgctxt "owb"
 msgid "Date and time of the submission."
 msgstr "Datum und Uhrzeit der Übermittlung."
@@ -54,13 +57,95 @@ msgctxt "owb"
 msgid "Additional information in case provided."
 msgstr "Zusätzliche Informationen, falls angegeben."
 
+#: includes/admin/views/html-privacy-policy.php:20
+msgctxt "owb"
+msgid ""
+"When you cancel a contract through our cancellation form, we collect and "
+"store the following personal data for the sole purpose of processing your "
+"cancellation and confirming its receipt as required by law:"
+msgstr ""
+"Wenn Sie über unser Kündigungsformular einen Vertrag kündigen, erheben und "
+"speichern wir die folgenden personenbezogenen Daten ausschließlich zum "
+"Zweck der Bearbeitung Ihrer Kündigung und der gesetzlich vorgeschriebenen "
+"Bestätigung ihres Eingangs:"
+
+#: includes/admin/views/html-privacy-policy.php:24
+msgctxt "owb"
+msgid ""
+"Contract reference, type of cancellation, the reason for extraordinary "
+"cancellations and the requested point in time."
+msgstr ""
+"Referenz zum Vertrag, Art der Kündigung, der Grund bei außerordentlichen "
+"Kündigungen und der gewünschte Zeitpunkt."
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-confirmed.php:18
+msgctxt "owb"
+msgid "Contract termination confirmed"
+msgstr "Kündigung bestätigt"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-confirmed.php:19
+msgctxt "owb"
+msgid ""
+"Informs the customer about the date the contract ends after the contract "
+"termination has been processed manually."
+msgstr ""
+"Informiert den Kunden über das Vertragsende, nachdem die Kündigung manuell "
+"bearbeitet wurde."
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-confirmed.php:27
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-confirmed.php:31
+msgctxt "owb"
+msgid "Your cancellation has been processed"
+msgstr "Ihre Kündigung wurde bearbeitet"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-received.php:18
+msgctxt "owb"
+msgid "Contract termination received"
+msgstr "Kündigung eingegangen"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-received.php:19
+msgctxt "owb"
+msgid ""
+"Confirms the receipt of the contract termination to the customer "
+"immediately including the date the contract ends, in case known."
+msgstr ""
+"Bestätigt dem Kunden unverzüglich den Eingang der Kündigung inkl. "
+"Vertragsende, sofern bekannt."
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-received.php:27
+msgctxt "owb"
+msgid "Confirmation of your cancellation"
+msgstr "Bestätigung Ihrer Kündigung"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-received.php:31
+msgctxt "owb"
+msgid "We received your cancellation"
+msgstr "Wir haben Ihre Kündigung erhalten"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-rejected.php:18
+msgctxt "owb"
+msgid "Contract termination rejected"
+msgstr "Kündigung abgelehnt"
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-rejected.php:19
+msgctxt "owb"
+msgid ""
+"Informs the customer that their contract termination has been rejected."
+msgstr "Informiert den Kunden darüber, dass die Kündigung abgelehnt wurde."
+
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-rejected.php:27
+#: includes/emails/class-eu-owb-email-customer-contract-cancellation-rejected.php:31
+msgctxt "owb"
+msgid "Your cancellation has been rejected"
+msgstr "Ihre Kündigung wurde abgelehnt"
+
 #: includes/emails/class-eu-owb-email-customer-withdrawal-request-confirmed.php:44
 msgctxt "owb"
 msgid "Withdrawal request confirmed"
 msgstr "Widerruf bestätigt"
 
 #: includes/emails/class-eu-owb-email-customer-withdrawal-request-confirmed.php:45
-#: src/Admin/Admin.php:822
+#: src/Admin/Admin.php:867
 msgctxt "owb"
 msgid "Confirms the withdrawal request to the customer."
 msgstr "Bestätigt den Widerruf an den Kunden."
@@ -205,6 +290,7 @@ msgid "Withdrawal request deleted: {order_number}"
 msgstr "Widerrufsantrag gelöscht: {order_number}"
 
 #: includes/emails/class-eu-owb-email-deleted-withdrawal-request.php:202
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:52
 #: includes/emails/class-eu-owb-email-new-withdrawal-request.php:290
 msgctxt "owb"
 msgid "Recipient(s)"
@@ -212,12 +298,38 @@ msgstr "Empfänger"
 
 #. translators: %s: WP admin email
 #: includes/emails/class-eu-owb-email-deleted-withdrawal-request.php:205
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:55
 #: includes/emails/class-eu-owb-email-new-withdrawal-request.php:293
 #, php-format
 msgctxt "owb"
 msgid "Enter recipients (comma separated) for this email. Defaults to %s."
 msgstr ""
 "Fügen Sie Empfänger (kommasepariert) für diese E-Mail ein. Standard: %s."
+
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:18
+msgctxt "owb"
+msgid "New contract termination"
+msgstr "Neue Kündigung"
+
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:19
+msgctxt "owb"
+msgid ""
+"New contract termination emails are sent to chosen recipient(s) when a "
+"customer terminates a contract via the contract termination button."
+msgstr ""
+"Benachrichtigungen über eine neue Kündigung werden an diese Empfänger "
+"verschickt, sobald ein Kunde einen Vertrag über den Kündigungsbutton "
+"kündigt."
+
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:29
+msgctxt "owb"
+msgid "[{site_title}]: New cancellation of {contract_identification}"
+msgstr "[{site_title}]: Neue Kündigung zu {contract_identification}"
+
+#: includes/emails/class-eu-owb-email-new-contract-cancellation.php:33
+msgctxt "owb"
+msgid "New cancellation: {contract_identification}"
+msgstr "Neue Kündigung: {contract_identification}"
 
 #: includes/emails/class-eu-owb-email-new-withdrawal-request.php:44
 msgctxt "owb"
@@ -262,6 +374,203 @@ msgstr "Betreff (aktualisiert)"
 msgctxt "owb"
 msgid "Updated withdrawal email heading"
 msgstr "E-Mail-Überschrift (aktualisiert)"
+
+#: includes/eu-owb-cancellation-functions.php:154
+#, php-format
+msgctxt "owb-cancellation-date"
+msgid "As of %s"
+msgstr "Zum %s"
+
+#: includes/eu-owb-cancellation-functions.php:157
+#: templates/forms/contract-cancellation.php:98
+msgctxt "owb-cancellation-date"
+msgid "At the earliest possible date"
+msgstr "Zum nächstmöglichen Zeitpunkt"
+
+#: includes/eu-owb-cancellation-functions.php:166
+msgctxt "owb"
+msgid "Extraordinary cancellation"
+msgstr "Außerordentliche Kündigung"
+
+#: includes/eu-owb-cancellation-functions.php:166
+#: templates/forms/contract-cancellation.php:36
+msgctxt "owb"
+msgid "Ordinary cancellation"
+msgstr "Ordentliche Kündigung"
+
+#: includes/eu-owb-cancellation-functions.php:248
+msgctxt "owb"
+msgid "Error while saving the cancellation."
+msgstr "Fehler beim Speichern der Kündigung."
+
+#: includes/eu-owb-cancellation-functions.php:256
+#, php-format
+msgctxt "owb"
+msgid ""
+"A new cancellation has been submitted to this contract (cancellation "
+"#%1$s, %2$s): %3$s."
+msgstr ""
+"Eine neue Kündigung zu diesem Vertrag ist eingegangen (Kündigung #%1$s, "
+"%2$s): %3$s."
+
+#: includes/eu-owb-cancellation-functions.php:273
+#: includes/eu-owb-cancellation-functions.php:349
+#, php-format
+msgctxt "owb"
+msgid "The cancellation could not be processed automatically: %s"
+msgstr "Die Kündigung konnte nicht automatisch bearbeitet werden: %s"
+
+#: includes/eu-owb-cancellation-functions.php:326
+#: templates/forms/contract-cancellation-email-confirmation.php:26
+msgctxt "owb"
+msgid ""
+"This link is invalid. Please use the link from the latest email we have "
+"sent to you."
+msgstr ""
+"Dieser Link ist ungültig. Bitte nutzen Sie den Link aus der letzten E-"
+"Mail, die wir Ihnen geschickt haben."
+
+#: includes/eu-owb-cancellation-functions.php:330
+msgctxt "owb"
+msgid "Your cancellation has already been processed."
+msgstr "Ihre Kündigung wurde bereits bearbeitet."
+
+#: includes/eu-owb-cancellation-functions.php:337
+msgctxt "owb"
+msgid "The customer confirmed the email address."
+msgstr "Der Kunde hat die E-Mail-Adresse bestätigt."
+
+#: includes/eu-owb-cancellation-functions.php:368
+#: includes/eu-owb-cancellation-functions.php:463
+msgctxt "owb"
+msgid "This cancellation has already been processed."
+msgstr "Diese Kündigung wurde bereits bearbeitet."
+
+#: includes/eu-owb-cancellation-functions.php:394
+#, php-format
+msgctxt "owb"
+msgid "Confirmed manually: %s"
+msgstr "Manuell bestätigt: %s"
+
+#: includes/eu-owb-cancellation-functions.php:403
+msgctxt "owb"
+msgid "Please choose the date the contract ends."
+msgstr "Bitte wählen Sie das Datum, an dem der Vertrag endet."
+
+#: includes/eu-owb-cancellation-functions.php:411
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%1$s has been confirmed. The contract ends on %2$s."
+msgstr "Kündigung #%1$s wurde bestätigt. Der Vertrag endet am %2$s."
+
+#: includes/eu-owb-cancellation-functions.php:431
+#: includes/eu-owb-cancellation-functions.php:459
+#: src/Admin/CancellationAdmin.php:468
+msgctxt "owb"
+msgid "Cancellation not found."
+msgstr "Kündigung nicht gefunden."
+
+#: includes/eu-owb-cancellation-functions.php:471
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%1$s has been rejected: %2$s"
+msgstr "Kündigung #%1$s wurde abgelehnt: %2$s"
+
+#: includes/eu-owb-cancellation-functions.php:471
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%s has been rejected."
+msgstr "Kündigung #%s wurde abgelehnt."
+
+#: includes/eu-owb-cancellation-functions.php:511
+msgctxt "owb"
+msgid "Reference"
+msgstr "Referenz"
+
+#: includes/eu-owb-cancellation-functions.php:512
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%s"
+msgstr "Kündigung #%s"
+
+#: includes/eu-owb-cancellation-functions.php:515 src/Admin/Admin.php:593
+#: templates/emails/email-withdrawal-details.php:43
+#: templates/emails/plain/email-withdrawal-details.php:31
+msgctxt "owb"
+msgid "Received on"
+msgstr "Erhalten am"
+
+#: includes/eu-owb-cancellation-functions.php:516
+#: templates/emails/email-withdrawal-details.php:43
+#: templates/emails/plain/email-withdrawal-details.php:31
+#, php-format
+msgctxt "owb-datetime"
+msgid "%1$s at %2$s"
+msgstr "%1$s um %2$s"
+
+#: includes/eu-owb-cancellation-functions.php:519
+#: src/Admin/CancellationTable.php:38
+#: templates/forms/contract-cancellation.php:59
+msgctxt "owb"
+msgid "Contract"
+msgstr "Vertrag"
+
+#: includes/eu-owb-cancellation-functions.php:527
+#: templates/forms/contract-cancellation.php:31
+msgctxt "owb"
+msgid "Type of cancellation"
+msgstr "Art der Kündigung"
+
+#: includes/eu-owb-cancellation-functions.php:534 src/Admin/Admin.php:214
+#: src/Admin/Admin.php:872 src/Admin/CancellationAdmin.php:172
+#: src/Admin/CancellationTable.php:41 src/Admin/WithdrawalTable.php:948
+msgctxt "owb"
+msgid "Reason"
+msgstr "Grund"
+
+#: includes/eu-owb-cancellation-functions.php:540
+#: src/Admin/CancellationTable.php:40
+#: templates/forms/contract-cancellation.php:93
+msgctxt "owb"
+msgid "Point in time"
+msgstr "Zeitpunkt"
+
+#: includes/eu-owb-cancellation-functions.php:546
+#: src/Admin/CancellationAdmin.php:168
+msgctxt "owb"
+msgid "Contract ends on"
+msgstr "Vertrag endet am"
+
+#: includes/eu-owb-cancellation-functions.php:552
+#: src/Admin/WithdrawalTable.php:1011
+msgctxt "owb"
+msgid "Name"
+msgstr "Name"
+
+#: includes/eu-owb-cancellation-functions.php:556 src/Admin/Privacy.php:139
+#: src/Admin/WithdrawalTable.php:1016
+#: templates/emails/email-withdrawal-details.php:44
+#: templates/emails/plain/email-withdrawal-details.php:32
+#: templates/forms/contract-cancellation.php:159
+#: templates/forms/order-withdrawal-request.php:56
+#: templates/forms/order-withdrawal-request.php:212
+msgctxt "owb"
+msgid "Email"
+msgstr "E-Mail"
+
+#: includes/eu-owb-cancellation-functions.php:561
+#: templates/emails/email-withdrawal-details.php:27
+#: templates/emails/plain/email-withdrawal-details.php:21
+msgctxt "owb"
+msgid "verified"
+msgstr "verifiziert"
+
+#: includes/eu-owb-cancellation-functions.php:561
+#: templates/emails/email-withdrawal-details.php:27
+#: templates/emails/plain/email-withdrawal-details.php:21
+msgctxt "owb"
+msgid "unknown"
+msgstr "unverifiziert"
 
 #: includes/eu-owb-core-functions.php:229
 #, php-format
@@ -308,12 +617,12 @@ msgctxt "owb"
 msgid "A new %1$s has been submitted to this order"
 msgstr "Ein neuer %1$s wurde zu dieser Bestellung angelegt"
 
-#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:813
+#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:858
 msgctxt "owb"
 msgid "Partial withdrawal request"
 msgstr "Teilwiderruf"
 
-#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:813
+#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:858
 msgctxt "owb"
 msgid "Full withdrawal request"
 msgstr "Vollständiger Widerruf"
@@ -334,14 +643,14 @@ msgctxt "owb"
 msgid "A %1$s has been recorded manually: %2$s."
 msgstr "Ein %1$s wurde manuell erfasst: %2$s."
 
-#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:414
-#: src/Admin/Admin.php:416
+#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:430
+#: src/Admin/Admin.php:432
 msgctxt "owb"
 msgid "Partial withdrawal"
 msgstr "Teilwiderruf"
 
-#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:414
-#: src/Admin/Admin.php:416
+#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:430
+#: src/Admin/Admin.php:432
 msgctxt "owb"
 msgid "Full withdrawal"
 msgstr "Vollständiger Widerruf"
@@ -362,38 +671,38 @@ msgctxt "owb"
 msgid "A withdrawal request has been rejected: %1$s"
 msgstr "Ein Widerrufsantrag wurde abgelehnt: %1$s"
 
-#: src/Admin/Admin.php:67
+#: src/Admin/Admin.php:83 src/Admin/CancellationAdmin.php:621
 msgctxt "owb"
 msgid "Invisible to visitors"
 msgstr "Nicht sichtbar für Besucher"
 
-#: src/Admin/Admin.php:69
+#: src/Admin/Admin.php:85 src/Admin/CancellationAdmin.php:617
 msgctxt "owb"
 msgid "Shortcode is missing"
 msgstr "Shortcode fehlt"
 
-#: src/Admin/Admin.php:72
+#: src/Admin/Admin.php:88 src/Admin/CancellationAdmin.php:614
 msgctxt "owb"
 msgid "Page is missing"
 msgstr "Seite fehlt"
 
-#: src/Admin/Admin.php:97 src/Admin/Privacy.php:19 src/Admin/Privacy.php:28
-#: src/Admin/Privacy.php:197
+#: src/Admin/Admin.php:113 src/Admin/Privacy.php:19 src/Admin/Privacy.php:28
+#: src/Admin/Privacy.php:247
 msgctxt "owb"
 msgid "EU Order Withdrawal Button for WooCommerce"
 msgstr "EU Widerrufsbutton für WooCommerce"
 
-#: src/Admin/Admin.php:102
+#: src/Admin/Admin.php:118
 msgctxt "owb"
 msgid "Database Version"
 msgstr "Datenbank-Version"
 
-#: src/Admin/Admin.php:107
+#: src/Admin/Admin.php:123
 msgctxt "owb"
 msgid "Overrides"
 msgstr "Überschreibungen"
 
-#: src/Admin/Admin.php:114
+#: src/Admin/Admin.php:130
 #, php-format
 msgctxt "owb"
 msgid ""
@@ -402,30 +711,24 @@ msgstr ""
 "Version %1$s ist veraltet. Die aktuelle Version lautet %2$s und ist "
 "verfügbar unter: %3$s"
 
-#: src/Admin/Admin.php:125
+#: src/Admin/Admin.php:141
 msgctxt "owb"
 msgid "Outdated templates"
 msgstr "Veraltete Templates"
 
-#: src/Admin/Admin.php:198 src/Admin/Admin.php:827
-#: src/Admin/WithdrawalTable.php:948
-msgctxt "owb"
-msgid "Reason"
-msgstr "Grund"
-
-#: src/Admin/Admin.php:379 src/Admin/Admin.php:893 src/Admin/Privacy.php:172
-#: src/Package.php:717 src/Package.php:853 src/Settings.php:21
+#: src/Admin/Admin.php:395 src/Admin/Admin.php:954 src/Admin/Privacy.php:222
+#: src/Package.php:737 src/Package.php:894 src/Settings.php:21
 msgctxt "owb"
 msgid "Withdrawals"
 msgstr "Widerrufe"
 
-#: src/Admin/Admin.php:408
+#: src/Admin/Admin.php:424
 #, php-format
 msgctxt "owb-item-quantity"
 msgid "%1$s x %2$s"
 msgstr "%1$s x %2$s"
 
-#: src/Admin/Admin.php:414
+#: src/Admin/Admin.php:430
 #, php-format
 msgctxt "owb"
 msgid ""
@@ -433,36 +736,36 @@ msgid ""
 msgstr ""
 "%1$s manuell erfasst am %2$s @ %3$s für <a href=\"mailto:%4$s\">%5$s</a>"
 
-#: src/Admin/Admin.php:416
+#: src/Admin/Admin.php:432 src/Admin/CancellationAdmin.php:564
 #, php-format
 msgctxt "owb"
 msgid "%1$s received on %2$s @ %3$s by <a href=\"mailto:%4$s\">%5$s</a> %6$s"
 msgstr ""
 "%1$s eingegangen am %2$s @ %3$s von <a href=\"mailto:%4$s\">%5$s</a> %6$s"
 
-#: src/Admin/Admin.php:435
+#: src/Admin/Admin.php:451 src/Admin/CancellationAdmin.php:586
 #, php-format
 msgctxt "owb"
 msgid "Confirmed %1$s at %2$s"
 msgstr "Bestätigt am %1$s um %2$s"
 
-#: src/Admin/Admin.php:437
+#: src/Admin/Admin.php:453 src/Admin/CancellationAdmin.php:588
 #, php-format
 msgctxt "owb"
 msgid "Rejected %1$s at %2$s"
 msgstr "Abgelehnt am %1$s um %2$s"
 
-#: src/Admin/Admin.php:440
+#: src/Admin/Admin.php:456
 msgctxt "owb"
 msgid "Delete withdrawal"
 msgstr "Widerruf löschen"
 
-#: src/Admin/Admin.php:530 src/Admin/Admin.php:563
+#: src/Admin/Admin.php:575 src/Admin/Admin.php:608
 msgctxt "owb"
 msgid "Record withdrawal"
 msgstr "Widerruf erfassen"
 
-#: src/Admin/Admin.php:533
+#: src/Admin/Admin.php:578
 msgctxt "owb"
 msgid ""
 "Record a withdrawal the customer declared by other means, e.g. by phone or "
@@ -471,33 +774,27 @@ msgstr ""
 "Erfassen Sie einen Widerruf, den der Kunde auf anderem Weg erklärt hat, "
 "z.B. telefonisch oder per E-Mail. Der Kunde erhält keine E-Mails."
 
-#: src/Admin/Admin.php:548 templates/emails/email-withdrawal-details.php:43
-#: templates/emails/plain/email-withdrawal-details.php:31
-msgctxt "owb"
-msgid "Received on"
-msgstr "Erhalten am"
-
-#: src/Admin/Admin.php:551
+#: src/Admin/Admin.php:596
 msgctxt "owb"
 msgid "Time"
 msgstr "Uhrzeit"
 
-#: src/Admin/Admin.php:556
+#: src/Admin/Admin.php:601
 msgctxt "owb"
 msgid "Note"
 msgstr "Notiz"
 
-#: src/Admin/Admin.php:557
+#: src/Admin/Admin.php:602
 msgctxt "owb"
 msgid "e.g. Customer withdrew by phone."
 msgstr "z.B. Kunde hat telefonisch widerrufen."
 
-#: src/Admin/Admin.php:563
+#: src/Admin/Admin.php:608
 msgctxt "owb"
 msgid "Are you sure to record the withdrawal?"
 msgstr "Sind Sie sicher, dass Sie den Widerruf erfassen möchten?"
 
-#: src/Admin/Admin.php:582
+#: src/Admin/Admin.php:627
 msgctxt "owb"
 msgid ""
 "This order does not contain any items left to withdraw or has a pending "
@@ -506,190 +803,446 @@ msgstr ""
 "Diese Bestellung enthält keine Artikel mehr, die widerrufen werden können, "
 "oder es liegt bereits ein offener Widerruf vor."
 
-#: src/Admin/Admin.php:598
+#: src/Admin/Admin.php:643
 msgctxt "owb"
 msgid "Please choose at least one item to record the withdrawal for."
 msgstr ""
 "Bitte wählen Sie mindestens einen Artikel aus, für den der Widerruf "
 "erfasst werden soll."
 
-#: src/Admin/Admin.php:628
+#: src/Admin/Admin.php:673
 msgctxt "owb"
 msgid "The withdrawal could not be recorded."
 msgstr "Der Widerruf konnte nicht erfasst werden."
 
-#: src/Admin/Admin.php:674 src/Package.php:183
+#: src/Admin/Admin.php:719 src/Package.php:183
 #, php-format
 msgctxt "owb"
 msgid "Withdrawn %1$sx"
 msgstr "%1$sx widerrufen"
 
-#: src/Admin/Admin.php:680
+#: src/Admin/Admin.php:725
 #, php-format
 msgctxt "owb"
 msgid "Requested %1$sx"
 msgstr "%1$sx beantragt"
 
-#: src/Admin/Admin.php:705
+#: src/Admin/Admin.php:750
 msgctxt "owb"
 msgid "Email address matches"
 msgstr "E-Mail-Adresse stimmt überein"
 
-#: src/Admin/Admin.php:705
+#: src/Admin/Admin.php:750
 msgctxt "owb"
 msgid "E-mail address unknown"
 msgstr "E-Mail-Adresse unbekannt"
 
-#: src/Admin/Admin.php:709
+#: src/Admin/Admin.php:754
 msgctxt "owb"
 msgid "Confirm withdrawal requests"
 msgstr "Widerrufsanträge bestätigen"
 
-#: src/Admin/Admin.php:710
+#: src/Admin/Admin.php:755
 msgctxt "owb"
 msgid "Reject withdrawal requests"
 msgstr "Widerrufsanträge löschen"
 
-#: src/Admin/Admin.php:711
+#: src/Admin/Admin.php:756
 msgctxt "owb"
 msgid "Delete withdrawal requests"
 msgstr "Widerrufsanträge löschen"
 
-#: src/Admin/Admin.php:779 src/Admin/Admin.php:822
+#: src/Admin/Admin.php:824 src/Admin/Admin.php:867
 #: src/Admin/WithdrawalTable.php:920
 msgctxt "owb"
 msgid "Confirm withdrawal request"
 msgstr "Widerruf bestätigen"
 
-#: src/Admin/Admin.php:785 src/Admin/Admin.php:835
+#: src/Admin/Admin.php:830 src/Admin/Admin.php:880
 #: src/Admin/WithdrawalTable.php:927
 msgctxt "owb"
 msgid "Reject withdrawal request"
 msgstr "Widerruf ablehnen"
 
-#: src/Admin/Admin.php:791 src/Admin/WithdrawalTable.php:933
+#: src/Admin/Admin.php:836 src/Admin/WithdrawalTable.php:933
 msgctxt "owb"
 msgid "Delete withdrawal request"
 msgstr "Widerrufsantrag löschen"
 
-#: src/Admin/Admin.php:815
+#: src/Admin/Admin.php:860 src/Admin/CancellationAdmin.php:226
 #, php-format
 msgctxt "owb"
 msgid "Received on %1$s @ %2$s by <a href=\"mailto:%3$s\">%4$s</a> %5$s"
 msgstr "Eingegangen am %1$s @ %2$s von <a href=\"mailto:%3$s\">%4$s</a> %5$s"
 
-#: src/Admin/Admin.php:822
+#: src/Admin/Admin.php:867
 msgctxt "owb"
 msgid "Are you sure to confirm the withdrawal request?"
 msgstr "Sind Sie sicher, dass Sie den Widerruf bestätigen möchten?"
 
-#: src/Admin/Admin.php:823
+#: src/Admin/Admin.php:868
 msgctxt "owb"
 msgid ""
 "Reject the withdrawal request by providing a reason for the rejection."
 msgstr "Lehnen Sie den Widerruf unter Angabe eines Grundes ab."
 
-#: src/Admin/Admin.php:823
+#: src/Admin/Admin.php:868
 msgctxt "owb"
 msgid "Reject request"
 msgstr "Antrag ablehnen"
 
-#: src/Admin/Admin.php:828
+#: src/Admin/Admin.php:873
 msgctxt "owb"
 msgid "Describe why you've rejected the withdrawal request."
 msgstr "Erläutern Sie, warum Sie den Widerruf ablehnen."
 
-#: src/Admin/Admin.php:835
+#: src/Admin/Admin.php:880
 msgctxt "owb"
 msgid "Are you sure to reject the withdrawal request?"
 msgstr "Sind Sie sicher, dass Sie den Widerruf ablehnen möchten?"
 
-#: src/Admin/Admin.php:852
+#: src/Admin/Admin.php:909
 msgctxt "owb-setting-section"
 msgid "Withdrawals"
 msgstr "Widerrufsbutton"
 
-#: src/Admin/Privacy.php:76
+#: src/Admin/Admin.php:913
+msgctxt "owb-setting-section"
+msgid "Contract termination"
+msgstr "Kündigungen"
+
+#: src/Admin/CancellationAdmin.php:57 src/CancellationOrder.php:150
+#: src/Compatibility/Subscriptions.php:50
+#, php-format
+msgctxt "owb"
+msgid "Subscription #%s"
+msgstr "Abonnement #%s"
+
+#: src/Admin/CancellationAdmin.php:57 src/Admin/WithdrawalTable.php:818
+#: src/Admin/WithdrawalTable.php:824 src/Ajax.php:199
+#: src/CancellationOrder.php:152 src/WithdrawalOrder.php:115
+#: templates/emails/email-withdrawal-details.php:46
+#: templates/emails/plain/email-withdrawal-details.php:35
+#, php-format
+msgctxt "owb"
+msgid "Order #%s"
+msgstr "Bestellung #%s"
+
+#: src/Admin/CancellationAdmin.php:162
+msgctxt "owb"
+msgid "Confirm and notify customer"
+msgstr "Bestätigen und Kunden benachrichtigen"
+
+#: src/Admin/CancellationAdmin.php:168
+msgctxt "owb"
+msgid ""
+"Contract ends on (optional, defaults to the end of the prepaid term or the "
+"later date requested)"
+msgstr ""
+"Vertragsende (optional, standardmäßig zum Ende der bezahlten Laufzeit oder "
+"zum gewünschten späteren Datum)"
+
+#: src/Admin/CancellationAdmin.php:171
+msgctxt "owb"
+msgid ""
+"Leave the date empty to end the subscription at the end of the prepaid "
+"term (or the later date requested)."
+msgstr ""
+"Lassen Sie das Datum leer, um das Abonnement zum Ende der bezahlten "
+"Laufzeit (oder zum gewünschten späteren Datum) zu beenden."
+
+#: src/Admin/CancellationAdmin.php:172 src/Admin/CancellationAdmin.php:187
+msgctxt "owb"
+msgid "Reject and notify customer"
+msgstr "Ablehnen und Kunden benachrichtigen"
+
+#: src/Admin/CancellationAdmin.php:176 src/Admin/CancellationAdmin.php:188
+#: src/Admin/CancellationTable.php:169 src/Admin/WithdrawalTable.php:573
+msgctxt "owb"
+msgid "Move to Trash"
+msgstr "In den Papierkorb legen"
+
+#: src/Admin/CancellationAdmin.php:195
+msgctxt "owb"
+msgid "Confirm cancellation"
+msgstr "Kündigung bestätigen"
+
+#: src/Admin/CancellationAdmin.php:196
+msgctxt "owb"
+msgid "Reject cancellation"
+msgstr "Kündigung ablehnen"
+
+#: src/Admin/CancellationAdmin.php:230
+msgctxt "owb"
+msgid ""
+"Awaiting email confirmation: The cancellation will be processed "
+"automatically as soon as the customer confirms the email address."
+msgstr ""
+"Wartet auf E-Mail-Bestätigung: Die Kündigung wird automatisch bearbeitet, "
+"sobald der Kunde die E-Mail-Adresse bestätigt."
+
+#: src/Admin/CancellationAdmin.php:390 src/Admin/CancellationAdmin.php:419
+#: src/Admin/CancellationAdmin.php:516 src/Admin/CancellationAdmin.php:538
+#: src/Admin/Privacy.php:176 src/Cancellation.php:158 src/Settings.php:32
+msgctxt "owb"
+msgid "Cancellations"
+msgstr "Kündigungen"
+
+#: src/Admin/CancellationAdmin.php:427
+msgctxt "owb"
+msgid "Search cancellations"
+msgstr "Kündigungen durchsuchen"
+
+#. translators: %s: number of cancellations
+#: src/Admin/CancellationAdmin.php:444
+#, php-format
+msgctxt "owb"
+msgid "%s cancellation updated."
+msgid_plural "%s cancellations updated."
+msgstr[0] "%s Kündigung aktualisiert."
+msgstr[1] "%s Kündigungen aktualisiert."
+
+#. translators: %s: number of cancellations
+#: src/Admin/CancellationAdmin.php:450
+#, php-format
+msgctxt "owb"
+msgid ""
+"%s cancellation could not be confirmed automatically, e.g. because the "
+"date the contract ends is unknown. Please confirm it individually and "
+"choose the date the contract ends."
+msgid_plural ""
+"%s cancellations could not be confirmed automatically, e.g. because the "
+"date the contract ends is unknown. Please confirm them individually and "
+"choose the date the contract ends."
+msgstr[0] ""
+"%s Kündigung konnte nicht automatisch bestätigt werden, z.B. weil das "
+"Vertragsende unbekannt ist. Bitte bestätigen Sie sie einzeln und wählen "
+"Sie das Vertragsende."
+msgstr[1] ""
+"%s Kündigungen konnten nicht automatisch bestätigt werden, z.B. weil das "
+"Vertragsende unbekannt ist. Bitte bestätigen Sie sie einzeln und wählen "
+"Sie jeweils das Vertragsende."
+
+#: src/Admin/CancellationAdmin.php:460
+msgctxt "owb"
+msgid "Sorry, you are not allowed to do that."
+msgstr "Leider haben Sie dafür keine Berechtigung."
+
+#: src/Admin/CancellationAdmin.php:484
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%s has been deleted."
+msgstr "Kündigung #%s wurde gelöscht."
+
+#: src/Admin/CancellationAdmin.php:490
+msgctxt "owb"
+msgid "Contract not found."
+msgstr "Vertrag nicht gefunden."
+
+#: src/Admin/CancellationAdmin.php:494
+#, php-format
+msgctxt "owb"
+msgid "Contract #%s assigned manually."
+msgstr "Vertrag #%s manuell zugeordnet."
+
+#: src/Admin/CancellationAdmin.php:495
+#, php-format
+msgctxt "owb"
+msgid "Cancellation #%s has been assigned to this contract."
+msgstr "Kündigung #%s wurde diesem Vertrag zugeordnet."
+
+#: src/Admin/CancellationAdmin.php:498
+msgctxt "owb"
+msgid "Invalid action."
+msgstr "Ungültige Aktion."
+
+#: src/Admin/CancellationAdmin.php:568 src/Admin/CancellationTable.php:334
+#, php-format
+msgctxt "owb"
+msgid "Ends on %s"
+msgstr "Endet am %s"
+
+#: src/Admin/CancellationAdmin.php:591
+msgctxt "owb"
+msgid "Delete cancellation"
+msgstr "Kündigung löschen"
+
+#: src/Admin/CancellationTable.php:37
+msgctxt "owb"
+msgid "Cancellation"
+msgstr "Kündigung"
+
+#: src/Admin/CancellationTable.php:39 src/Admin/WithdrawalTable.php:327
+#: templates/forms/contract-cancellation.php:108
+msgctxt "owb"
+msgid "Date"
+msgstr "Datum"
+
+#: src/Admin/CancellationTable.php:42 src/Admin/WithdrawalTable.php:328
+msgctxt "owb"
+msgid "Address"
+msgstr "Adresse"
+
+#: src/Admin/CancellationTable.php:43 src/Admin/Privacy.php:145
+#: src/Admin/WithdrawalTable.php:329
+msgctxt "owb"
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/CancellationTable.php:44 src/Admin/WithdrawalTable.php:331
+msgctxt "owb"
+msgid "Actions"
+msgstr "Aktionen"
+
+#: src/Admin/CancellationTable.php:142 src/Admin/WithdrawalTable.php:708
+msgctxt "owb"
+msgid "All"
+msgstr "Alle"
+
+#: src/Admin/CancellationTable.php:162 src/Admin/WithdrawalTable.php:566
+msgctxt "owb"
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: src/Admin/CancellationTable.php:163 src/Admin/WithdrawalTable.php:567
+msgctxt "owb"
+msgid "Delete permanently"
+msgstr "Unwiderruflich löschen"
+
+#: src/Admin/CancellationTable.php:168
+msgctxt "owb"
+msgid "Confirm (contracts with known end date only)"
+msgstr "Bestätigen (nur Verträge mit bekanntem Vertragsende)"
+
+#: src/Admin/CancellationTable.php:231
+msgctxt "owb"
+msgid "No cancellations found."
+msgstr "Keine Kündigungen gefunden."
+
+#: src/Admin/CancellationTable.php:254
+#, php-format
+msgctxt "owb"
+msgid "Extraordinary %s"
+msgstr "Außerordentlich %s"
+
+#: src/Admin/CancellationTable.php:254
+#, php-format
+msgctxt "owb"
+msgid "Ordinary %s"
+msgstr "Ordentlich %s"
+
+#: src/Admin/CancellationTable.php:279
+msgctxt "owb"
+msgid "Assign contract"
+msgstr "Vertrag zuordnen"
+
+#: src/Admin/CancellationTable.php:288
+#, php-format
+msgctxt "owb"
+msgid "Suspected contract: #%s (email does not match)"
+msgstr "Vermuteter Vertrag: #%s (E-Mail-Adresse stimmt nicht überein)"
+
+#: src/Admin/CancellationTable.php:296
+msgctxt "owb"
+msgid "Search for a subscription or order"
+msgstr "Nach einem Abonnement oder einer Bestellung suchen"
+
+#: src/Admin/CancellationTable.php:303
+msgctxt "owb"
+msgid "Assign"
+msgstr "Zuordnen"
+
+#. translators: %s: human-readable time difference
+#: src/Admin/CancellationTable.php:321 src/Admin/WithdrawalTable.php:974
+#, php-format
+msgctxt "owb-human-readable-time-diff"
+msgid "%s ago"
+msgstr "vor %s"
+
+#: src/Admin/CancellationTable.php:362
+msgctxt "owb"
+msgid "Awaiting email confirmation"
+msgstr "Wartet auf E-Mail-Bestätigung"
+
+#: src/Admin/CancellationTable.php:364
+msgctxt "owb"
+msgid "Email confirmed"
+msgstr "E-Mail bestätigt"
+
+#: src/Admin/Privacy.php:91
 msgctxt "owb"
 msgid "Personal data removed."
 msgstr "Persönliche Daten entfernt."
 
 #. Translators: %s Order number.
-#: src/Admin/Privacy.php:79
+#: src/Admin/Privacy.php:94
 #, php-format
 msgctxt "owb"
 msgid "Removed personal data from withdrawal %s."
 msgstr "Persönliche Daten aus Widerruf %s entfernt."
 
 #. Translators: %s Order number.
-#: src/Admin/Privacy.php:83
+#: src/Admin/Privacy.php:98
 #, php-format
 msgctxt "owb"
 msgid "Personal data within withdrawal %s has been retained."
 msgstr "Persönliche Daten zum Widerruf %s bleiben erhalten."
 
-#: src/Admin/Privacy.php:121 src/Admin/WithdrawalTable.php:1024
-#: src/Settings.php:115 templates/emails/email-withdrawal-details.php:42
+#: src/Admin/Privacy.php:136 src/Admin/WithdrawalTable.php:1024
+#: src/Settings.php:126 templates/emails/email-withdrawal-details.php:42
 #: templates/emails/plain/email-withdrawal-details.php:30
 msgctxt "owb"
 msgid "Contract Identification"
 msgstr "Identifizierung des Vertrags"
 
-#: src/Admin/Privacy.php:122 src/Settings.php:113
+#: src/Admin/Privacy.php:137 src/Settings.php:124
+#: templates/forms/contract-cancellation.php:126
 #: templates/forms/order-withdrawal-request.php:87
 #: templates/forms/order-withdrawal-request.php:243
 msgctxt "owb"
 msgid "First name"
 msgstr "Vorname"
 
-#: src/Admin/Privacy.php:123 src/Settings.php:114
+#: src/Admin/Privacy.php:138 src/Settings.php:125
+#: templates/forms/contract-cancellation.php:141
 #: templates/forms/order-withdrawal-request.php:107
 #: templates/forms/order-withdrawal-request.php:263
 msgctxt "owb"
 msgid "Last name"
 msgstr "Nachname"
 
-#: src/Admin/Privacy.php:124 src/Admin/WithdrawalTable.php:1016
-#: templates/emails/email-withdrawal-details.php:44
-#: templates/emails/plain/email-withdrawal-details.php:32
-#: templates/forms/order-withdrawal-request.php:56
-#: templates/forms/order-withdrawal-request.php:212
-msgctxt "owb"
-msgid "Email"
-msgstr "E-Mail"
-
-#: src/Admin/Privacy.php:125
+#: src/Admin/Privacy.php:140
 msgctxt "owb"
 msgid "Date received"
 msgstr "Eingangsdatum"
 
-#: src/Admin/Privacy.php:126 src/Settings.php:116 src/Settings.php:127
+#: src/Admin/Privacy.php:141 src/Settings.php:127 src/Settings.php:138
 #: templates/forms/order-withdrawal-request.php:130
 msgctxt "owb"
 msgid "Additional information"
 msgstr "Zusätzliche Informationen"
 
-#: src/Admin/Privacy.php:127
+#: src/Admin/Privacy.php:142 src/Admin/Privacy.php:163
 msgctxt "owb"
 msgid "IP Address"
 msgstr "IP-Adresse"
 
-#: src/Admin/Privacy.php:128
+#: src/Admin/Privacy.php:143 src/Admin/Privacy.php:164
 msgctxt "owb"
 msgid "User Agent"
 msgstr "User Agent"
 
-#: src/Admin/Privacy.php:129
+#: src/Admin/Privacy.php:144
 msgctxt "owb"
 msgid "Items"
 msgstr "Positionen"
 
-#: src/Admin/Privacy.php:130 src/Admin/WithdrawalTable.php:329
+#: src/Admin/Privacy.php:177
 msgctxt "owb"
-msgid "Status"
-msgstr "Status"
+msgid "User&#8217;s contract cancellations data."
+msgstr "Kündigungen des Benutzers."
 
-#: src/Admin/Privacy.php:173
+#: src/Admin/Privacy.php:223
 msgctxt "owb"
 msgid "User&#8217;s withdrawals data."
 msgstr "Widerrufe des Benutzers."
@@ -757,35 +1310,10 @@ msgctxt "owb"
 msgid "Order/Contract"
 msgstr "Bestellung/Vertrag"
 
-#: src/Admin/WithdrawalTable.php:327
-msgctxt "owb"
-msgid "Date"
-msgstr "Datum"
-
-#: src/Admin/WithdrawalTable.php:328
-msgctxt "owb"
-msgid "Address"
-msgstr "Adresse"
-
 #: src/Admin/WithdrawalTable.php:330
 msgctxt "owb"
 msgid "Customer note"
 msgstr "Kundennotiz"
-
-#: src/Admin/WithdrawalTable.php:331
-msgctxt "owb"
-msgid "Actions"
-msgstr "Aktionen"
-
-#: src/Admin/WithdrawalTable.php:566
-msgctxt "owb"
-msgid "Restore"
-msgstr "Wiederherstellen"
-
-#: src/Admin/WithdrawalTable.php:567
-msgctxt "owb"
-msgid "Delete permanently"
-msgstr "Unwiderruflich löschen"
 
 #: src/Admin/WithdrawalTable.php:571
 msgctxt "owb"
@@ -797,16 +1325,6 @@ msgctxt "owb"
 msgid "Reject"
 msgstr "Ablehnen"
 
-#: src/Admin/WithdrawalTable.php:573
-msgctxt "owb"
-msgid "Move to Trash"
-msgstr "In den Papierkorb legen"
-
-#: src/Admin/WithdrawalTable.php:708
-msgctxt "owb"
-msgid "All"
-msgstr "Alle"
-
 #: src/Admin/WithdrawalTable.php:799
 msgctxt "owb"
 msgid "Preview"
@@ -816,15 +1334,6 @@ msgstr "Vorschau"
 msgctxt "owb"
 msgid "Search for an order"
 msgstr "Nach einer Bestellung suchen"
-
-#: src/Admin/WithdrawalTable.php:818 src/Admin/WithdrawalTable.php:824
-#: src/Ajax.php:199 src/WithdrawalOrder.php:115
-#: templates/emails/email-withdrawal-details.php:46
-#: templates/emails/plain/email-withdrawal-details.php:35
-#, php-format
-msgctxt "owb"
-msgid "Order #%s"
-msgstr "Bestellung #%s"
 
 #: src/Admin/WithdrawalTable.php:864
 #, php-format
@@ -837,13 +1346,6 @@ msgstr "Teilweise %s"
 msgctxt "owb"
 msgid "Full %s"
 msgstr "Vollständig %s"
-
-#. translators: %s: human-readable time difference
-#: src/Admin/WithdrawalTable.php:974
-#, php-format
-msgctxt "owb-human-readable-time-diff"
-msgid "%s ago"
-msgstr "vor %s"
 
 #. translators: %s: withdrawal ID
 #: src/Admin/WithdrawalTable.php:998
@@ -861,11 +1363,6 @@ msgstr "Fenster schließen"
 msgctxt "owb"
 msgid "Contact Details"
 msgstr "Kontaktdetails"
-
-#: src/Admin/WithdrawalTable.php:1011
-msgctxt "owb"
-msgid "Name"
-msgstr "Name"
 
 #: src/Admin/WithdrawalTable.php:1021
 msgctxt "owb"
@@ -912,10 +1409,11 @@ msgctxt "owb"
 msgid "Quantity"
 msgstr "Anzahl"
 
-#: src/Admin/WithdrawalTable.php:1200
-msgctxt "owb"
-msgid "Possibly late"
-msgstr "Möglicherweise verspätet"
+#: src/Admin/WithdrawalTable.php:1203
+#, php-format
+msgctxt "owb-withdrawal-status"
+msgid "%s (possibly late)"
+msgstr "%s (möglicherweise verspätet)"
 
 #: src/Ajax.php:276
 msgctxt "owb"
@@ -931,7 +1429,7 @@ msgstr ""
 "Vielen Dank. Wir haben Ihren Widerruf erhalten. Sie bekommen in Kürze eine "
 "E-Mail mit Ihren Daten als Bestätigung."
 
-#: src/Ajax.php:347
+#: src/Ajax.php:347 src/Cancellation.php:549
 msgctxt "owb"
 msgid ""
 "Please wait a little longer before submitting. We’re running a quick "
@@ -940,17 +1438,17 @@ msgstr ""
 "Bitte warten Sie noch etwas, bevor Sie das Formular abschicken – es läuft "
 "gerade eine kurze Sicherheitsprüfung."
 
-#: src/Ajax.php:352
+#: src/Ajax.php:352 src/Cancellation.php:562
 msgctxt "owb"
 msgid "Please enter your first name."
 msgstr "Bitte geben Sie Ihren Vornamen an."
 
-#: src/Ajax.php:356
+#: src/Ajax.php:356 src/Cancellation.php:566
 msgctxt "owb"
 msgid "Please enter your last name."
 msgstr "Bitte geben Sie Ihren Nachnamen an."
 
-#: src/Ajax.php:360
+#: src/Ajax.php:360 src/Cancellation.php:570
 msgctxt "owb"
 msgid "Please check your email address."
 msgstr "Bitte überprüfen Sie Ihre E-Mail-Adresse."
@@ -982,7 +1480,7 @@ msgstr ""
 "Einer oder mehrere der von Ihnen ausgewählten Artikel können nicht "
 "widerrufen werden. Bitte versuchen Sie es erneut."
 
-#: src/Ajax.php:441
+#: src/Ajax.php:441 src/Cancellation.php:558
 msgctxt "owb"
 msgid "Please provide information to identify the contract."
 msgstr "Bitte geben Sie Details zur Identifizierung des Vertrags an."
@@ -1019,26 +1517,203 @@ msgstr ""
 "Sie haben zu viele unverifizierte Widerrufsanträge abgeschickt. <a "
 "href=\"%s\">Kontaktieren Sie den Support</a>, um Hilfe zu erhalten."
 
-#: src/DataStores/WithdrawalOrder.php:142
-#: src/DataStores/WithdrawalOrderCPT.php:95 src/WithdrawalOrder.php:1006
+#: src/Cancellation.php:81
+msgctxt "owb-cancellation-status"
+msgid "Received"
+msgstr "Eingegangen"
+
+#: src/Cancellation.php:82
+msgctxt "owb-cancellation-status"
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+#: src/Cancellation.php:83
+msgctxt "owb-cancellation-status"
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: src/Cancellation.php:102
+msgctxt "owb-cancellation-status"
+msgid "Trash"
+msgstr "Papierkorb"
+
+#. translators: %s: number of cancellations
+#: src/Cancellation.php:208
+#, php-format
+msgid "%s cancellation"
+msgid_plural "%s cancellations"
+msgstr[0] "%s Kündigung"
+msgstr[1] "%s Kündigungen"
+
+#: src/Cancellation.php:272
+msgctxt "owb"
+msgid "Terminate the contract here"
+msgstr "Verträge hier kündigen"
+
+#: src/Cancellation.php:281
+msgctxt "owb"
+msgid "Confirm the contract termination"
+msgstr "Jetzt kündigen"
+
+#: src/Cancellation.php:445
+#, php-format
+msgctxt "owb"
+msgid ""
+"Sorry, we've detected a technical issue while submitting your "
+"cancellation. Please try again - if the issue persists, please <a "
+"href=\"%s\">contact support</a> for help."
+msgstr ""
+"Leider gab es ein technisches Problem beim Übermitteln Ihrer Kündigung. "
+"Bitte versuchen Sie es erneut. Falls Sie weiterhin Probleme haben, <a "
+"href=\"%s\">kontaktieren</a> Sie bitte unseren Support."
+
+#: src/Cancellation.php:554
+msgctxt "owb"
+msgid "Please provide a reason for the extraordinary cancellation."
+msgstr "Bitte geben Sie einen Grund für die außerordentliche Kündigung an."
+
+#: src/Cancellation.php:579
+msgctxt "owb"
+msgid ""
+"Please choose a date in the future or cancel at the earliest possible date."
+msgstr ""
+"Bitte wählen Sie ein Datum in der Zukunft oder kündigen Sie zum "
+"nächstmöglichen Zeitpunkt."
+
+#: src/Cancellation.php:581
+#, php-format
+msgctxt "owb"
+msgid "Please choose a date until %s."
+msgstr "Bitte wählen Sie ein Datum bis zum %s."
+
+#: src/Cancellation.php:614
+#, php-format
+msgctxt "owb"
+msgid ""
+"You have already cancelled this contract on %1$s (cancellation #%2$s). "
+"Please contact us in case you have any questions."
+msgstr ""
+"Sie haben diesen Vertrag bereits am %1$s gekündigt (Kündigung #%2$s). "
+"Bitte kontaktieren Sie uns, falls Sie Fragen haben."
+
+#: src/Cancellation.php:622
+#, php-format
+msgctxt "owb"
+msgid ""
+"You've submitted too many cancellations. <a href=\"%s\">Contact support</"
+"a> for help."
+msgstr ""
+"Sie haben zu viele Kündigungen abgeschickt. <a href=\"%s\">Kontaktieren "
+"Sie den Support</a>, um Hilfe zu erhalten."
+
+#. translators: 1: last name 2: last name
+#: src/CancellationOrder.php:261 src/WithdrawalOrder.php:302
+#, php-format
+msgctxt "owb-full-name"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: src/CancellationOrder.php:264 src/WithdrawalOrder.php:290
+msgctxt "owb-full-name-placeholder"
+msgid "Not specified"
+msgstr "Nicht angegeben"
+
+#: src/CancellationOrder.php:564 src/CancellationOrder.php:565
+#: src/WithdrawalOrder.php:797 src/WithdrawalOrder.php:798
+msgctxt "owb"
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: src/CancellationOrder.php:633 src/DataStores/CancellationOrder.php:57
+#: src/DataStores/CancellationOrderCPT.php:73
+#, php-format
+msgctxt "owb"
+msgid "Cancellation status changed from %1$s to %2$s."
+msgstr "Status der Kündigung geändert von %1$s zu %2$s."
+
+#: src/CancellationOrder.php:635
+#, php-format
+msgctxt "owb"
+msgid "Cancellation status set to %s."
+msgstr "Status der Kündigung geändert zu %s."
+
+#: src/Compatibility/Subscriptions.php:135
+#, php-format
+msgctxt "owb"
+msgid "Subscription cancelled due to cancellation #%s."
+msgstr "Abonnement aufgrund der Kündigung #%s gekündigt."
+
+#: src/Compatibility/Subscriptions.php:144
+#, php-format
+msgctxt "owb"
+msgid ""
+"The subscription has already ended (status: %s). Please choose the date "
+"the contract ended."
+msgstr ""
+"Das Abonnement ist bereits beendet (Status: %s). Bitte wählen Sie das "
+"Datum, zu dem der Vertrag endete."
+
+#: src/Compatibility/Subscriptions.php:150
+#, php-format
+msgctxt "owb"
+msgid ""
+"The subscription cannot be cancelled automatically (status: %s). Please "
+"cancel the subscription manually and choose the date the contract ends."
+msgstr ""
+"Das Abonnement kann nicht automatisch gekündigt werden (Status: %s). Bitte "
+"kündigen Sie das Abonnement manuell und wählen Sie das Vertragsende."
+
+#: src/Compatibility/Subscriptions.php:167
+#, php-format
+msgctxt "owb"
+msgid ""
+"The subscription is already pending cancellation and ends on %s. Please "
+"check the later date requested and choose the date the contract ends."
+msgstr ""
+"Das Abonnement ist bereits zur Kündigung vorgemerkt und endet am %s. Bitte "
+"prüfen Sie das gewünschte spätere Datum und wählen Sie das Vertragsende."
+
+#: src/Compatibility/Subscriptions.php:175
+#, php-format
+msgctxt "owb"
+msgid "The subscription ends on %1$s due to cancellation #%2$s."
+msgstr "Das Abonnement endet am %1$s aufgrund der Kündigung #%2$s."
+
+#: src/Compatibility/Subscriptions.php:213
+msgctxt "owb"
+msgid "Cancel contract"
+msgstr "Vertrag kündigen"
+
+#. translators: %s: Order date
+#: src/DataStores/CancellationOrder.php:65
+#: src/DataStores/CancellationOrderCPT.php:81
+#, php-format
+msgctxt "owb"
+msgid "Cancellation &ndash; %s"
+msgstr "Kündigung &ndash; %s"
+
+#: src/DataStores/CancellationOrder.php:66
+#: src/DataStores/CancellationOrderCPT.php:82
+#: src/DataStores/WithdrawalOrder.php:425
+#: src/DataStores/WithdrawalOrderCPT.php:376
+msgctxt "owb-order-date-format"
+msgid "M d, Y @ h:i A"
+msgstr "d. M Y \\u\\m H:i \\U\\h\\r"
+
+#: src/DataStores/WithdrawalOrder.php:141
+#: src/DataStores/WithdrawalOrderCPT.php:67 src/WithdrawalOrder.php:1006
 #, php-format
 msgctxt "owb"
 msgid "Withdrawal status changed from %1$s to %2$s."
 msgstr "Status des Widerrufs geändert von %1$s zu %2$s."
 
 #. translators: %s: Order date
-#: src/DataStores/WithdrawalOrder.php:340
-#: src/DataStores/WithdrawalOrderCPT.php:305
+#: src/DataStores/WithdrawalOrder.php:424
+#: src/DataStores/WithdrawalOrderCPT.php:375
 #, php-format
 msgctxt "owb"
 msgid "Withdrawal &ndash; %s"
 msgstr "Widerruf &ndash; %s"
-
-#: src/DataStores/WithdrawalOrder.php:341
-#: src/DataStores/WithdrawalOrderCPT.php:306
-msgctxt "owb-order-date-format"
-msgid "M d, Y @ h:i A"
-msgstr "d. M Y \\u\\m H:i \\U\\h\\r"
 
 #: src/Install.php:174
 msgctxt "owb-page-slug"
@@ -1049,6 +1724,16 @@ msgstr "vertrag-widerrufen"
 msgctxt "owb-page-title"
 msgid "Withdraw from contract"
 msgstr "Vertrag widerrufen"
+
+#: src/Install.php:192
+msgctxt "owb-page-slug"
+msgid "cancel-contract"
+msgstr "vertraege-kuendigen"
+
+#: src/Install.php:192
+msgctxt "owb-page-title"
+msgid "Cancel contracts"
+msgstr "Verträge kündigen"
 
 #: src/Package.php:124
 #, php-format
@@ -1065,7 +1750,7 @@ msgctxt "owb"
 msgid "Withdraw"
 msgstr "Widerrufen"
 
-#: src/Package.php:183 src/Package.php:1087 src/Package.php:1138
+#: src/Package.php:183 src/Package.php:1128 src/Package.php:1179
 msgctxt "owb"
 msgid "Withdrawn"
 msgstr "Widerrufen"
@@ -1081,37 +1766,42 @@ msgctxt "owb"
 msgid "Withdrawal requested %1$sx"
 msgstr "%1$sx Widerruf beantragt"
 
-#: src/Package.php:604
+#: src/Package.php:605 src/Package.php:618
 msgctxt "owb-email-preview"
 msgid "John"
 msgstr "Max"
 
-#: src/Package.php:605
+#: src/Package.php:606 src/Package.php:619
 msgctxt "owb-email-preview"
 msgid "Doe"
 msgstr "Mustermann"
 
-#: src/Package.php:608
+#: src/Package.php:609 src/Package.php:623
 msgctxt "owb-email-preview"
 msgid "An example rejection reason."
 msgstr "Ein Beispiel-Ablehnungsgrund."
 
-#: src/Package.php:636 src/Package.php:1099
+#: src/Package.php:615
+msgctxt "owb-email-preview"
+msgid "Subscription #1234"
+msgstr "Abonnement #1234"
+
+#: src/Package.php:656 src/Package.php:1140
 msgctxt "owb"
 msgid "Requested"
 msgstr "Angefragt"
 
-#: src/Package.php:637 src/Package.php:1111
+#: src/Package.php:657 src/Package.php:1152
 msgctxt "owb"
 msgid "Confirmed"
 msgstr "Bestätigt"
 
-#: src/Package.php:638 src/Package.php:1123
+#: src/Package.php:658 src/Package.php:1164
 msgctxt "owb"
 msgid "Rejected"
 msgstr "Abgelehnt"
 
-#: src/Package.php:801
+#: src/Package.php:821
 #, php-format
 msgctxt "owb"
 msgid ""
@@ -1123,17 +1813,17 @@ msgstr ""
 "Bitte versuchen Sie es erneut. Falls Sie weiterhin Probleme haben, <a "
 "href=\"%s\">kontaktieren</a> Sie bitte unseren Support."
 
-#: src/Package.php:852
+#: src/Package.php:893
 msgctxt "owb"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Package.php:1075 src/Package.php:1137
+#: src/Package.php:1116 src/Package.php:1178
 msgctxt "owb"
 msgid "Pending withdrawal"
 msgstr "Widerruf ausstehend"
 
-#: src/Package.php:1080
+#: src/Package.php:1121
 #, php-format
 msgctxt "owb"
 msgid "Pending withdrawal (%s)"
@@ -1141,7 +1831,7 @@ msgid_plural "Pending withdrawals (%s)"
 msgstr[0] "Widerruf ausstehend (%s)"
 msgstr[1] "Widerruf ausstehend (%s)"
 
-#: src/Package.php:1092
+#: src/Package.php:1133
 #, php-format
 msgctxt "owb"
 msgid "Withdrawn (%s)"
@@ -1149,7 +1839,7 @@ msgid_plural "Withdrawn (%s)"
 msgstr[0] "Widerrufen (%s)"
 msgstr[1] "Widerrufen (%s)"
 
-#: src/Package.php:1104
+#: src/Package.php:1145
 #, php-format
 msgctxt "owb"
 msgid "Requested (%s)"
@@ -1157,7 +1847,7 @@ msgid_plural "Requested (%s)"
 msgstr[0] "Angefragt (%s)"
 msgstr[1] "Angefragt (%s)"
 
-#: src/Package.php:1116
+#: src/Package.php:1157
 #, php-format
 msgctxt "owb"
 msgid "Confirmed (%s)"
@@ -1165,7 +1855,7 @@ msgid_plural "Confirmed (%s)"
 msgstr[0] "Bestätigt (%s)"
 msgstr[1] "Bestätigt (%s)"
 
-#: src/Package.php:1128
+#: src/Package.php:1169
 #, php-format
 msgctxt "owb"
 msgid "Rejected (%s)"
@@ -1189,35 +1879,47 @@ msgstr ""
 "widerrufsbutton-rechtssicher-in-woocommerce-umsetzen\" "
 "target=\"_blank\">Mehr erfahren</a>"
 
-#: src/Settings.php:46
+#: src/Settings.php:32
+msgctxt "owb"
+msgid ""
+"Offer an online contract termination function for contracts with "
+"continuing obligations (e.g. subscriptions), as required e.g. by § 312k "
+"BGB in Germany. Customers terminate without logging in and receive a "
+"confirmation by email immediately."
+msgstr ""
+"Bieten Sie eine Online-Kündigungsfunktion für Dauerschuldverhältnisse "
+"(z.B. Abonnements) an, wie sie z.B. § 312k BGB in Deutschland vorschreibt. "
+"Kunden kündigen ohne Login und erhalten sofort eine Bestätigung per E-Mail."
+
+#: src/Settings.php:57
 msgctxt "owb"
 msgid "Withdrawal page"
 msgstr "Widerrufsseite"
 
-#: src/Settings.php:50
+#: src/Settings.php:61
 msgctxt "owb"
 msgid "This page should contain your withdrawal form shortcode."
 msgstr ""
 "Diese Seite sollte den Shortcode zum Einbinden des Widerrufsformulars "
 "enthalten."
 
-#: src/Settings.php:57
+#: src/Settings.php:68 src/Settings.php:258
 msgctxt "owb"
 msgid "Valid"
 msgstr "Valide"
 
-#: src/Settings.php:57
+#: src/Settings.php:68 src/Settings.php:258
 #, php-format
 msgctxt "owb"
 msgid "Invalid: %1$s"
 msgstr "Problem gefunden: %1$s"
 
-#: src/Settings.php:61
+#: src/Settings.php:72 src/Settings.php:265
 msgctxt "owb"
 msgid "Embed in footer"
 msgstr "Im Footer einbetten"
 
-#: src/Settings.php:62
+#: src/Settings.php:73
 msgctxt "owb"
 msgid ""
 "Embed the withdrawal button directly in the footer. Disable this option if "
@@ -1226,24 +1928,24 @@ msgstr ""
 "Fügen Sie den Button direkt in den Footer ein. Deaktivieren Sie diese "
 "Option, wenn Sie den Button manuell in Ihre Seite einbinden."
 
-#: src/Settings.php:70
+#: src/Settings.php:81 src/Settings.php:277
 msgctxt "owb"
 msgid "Display everywhere"
 msgstr "Überall anzeigen"
 
-#: src/Settings.php:71
+#: src/Settings.php:82
 msgctxt "owb"
 msgid "Display the button on every page, not just on shop-related pages."
 msgstr ""
 "Zeigen Sie den Button auf jeder Seite an, nicht nur auf Shop-spezifischen "
 "Seiten."
 
-#: src/Settings.php:82
+#: src/Settings.php:93
 msgctxt "owb"
 msgid "Guest validation"
 msgstr "Gastvalidierung"
 
-#: src/Settings.php:83
+#: src/Settings.php:94
 msgctxt "owb"
 msgid ""
 "Choose how to validate guest withdrawal requests. Spam protection via a "
@@ -1253,7 +1955,7 @@ msgstr ""
 "Spam-Schutzmaßnahmen über ein integriertes Honeypot-Feld sowie IP-"
 "Beschränkungen werden angewendet."
 
-#: src/Settings.php:83
+#: src/Settings.php:94
 msgctxt "owb"
 msgid ""
 "Please note: As to current legal interpretation a validation lock would "
@@ -1269,33 +1971,33 @@ msgstr ""
 "Schutzzweck von § 356a BGB steht. Bitte holen Sie vor der Nutzung "
 "rechtlichen Rat ein."
 
-#: src/Settings.php:89
+#: src/Settings.php:100
 msgctxt "owb"
 msgid "Enforce that the order number entered exists."
 msgstr "Bestellnummer muss existieren."
 
-#: src/Settings.php:90
+#: src/Settings.php:101
 msgctxt "owb"
 msgid ""
 "Order must exist and email must match the one from the original order."
 msgstr "Bestellung existiert und E-Mail-Adresse stimmt überein."
 
-#: src/Settings.php:91
+#: src/Settings.php:102
 msgctxt "owb"
 msgid "Either order number or email address must exist."
 msgstr "Entweder Bestellung oder E-Mail-Adresse muss existieren."
 
-#: src/Settings.php:92
+#: src/Settings.php:103
 msgctxt "owb"
 msgid "Do not validate"
 msgstr "Nicht validieren"
 
-#: src/Settings.php:97
+#: src/Settings.php:108
 msgctxt "owb"
 msgid "Partial withdrawals"
 msgstr "Teilwiderrufe"
 
-#: src/Settings.php:98
+#: src/Settings.php:109
 msgctxt "owb"
 msgid ""
 "Allow customers and verified guests to select which order items to "
@@ -1304,18 +2006,18 @@ msgstr ""
 "Erlauben Sie Kunden und verifizierten Gästen, einzelne Positionen zum "
 "Widerruf auszuwählen."
 
-#: src/Settings.php:106
+#: src/Settings.php:117
 msgctxt "owb"
 msgid "Mandatory fields"
 msgstr "Pflichtfelder"
 
-#: src/Settings.php:108
+#: src/Settings.php:119
 msgctxt "owb"
 msgid ""
 "Select fields that should be mandatory while submitting a new withdrawal"
 msgstr "Wählen Sie Felder aus, die im Widerrufsformular verpflichtend sind"
 
-#: src/Settings.php:128
+#: src/Settings.php:139
 msgctxt "owb"
 msgid ""
 "Allow guests to enter additional information in a separate text field."
@@ -1323,24 +2025,24 @@ msgstr ""
 "Ermöglichen Sie Gastkunden, zusätzliche Informationen in einem separaten "
 "Textfeld anzugeben."
 
-#: src/Settings.php:136
+#: src/Settings.php:147
 msgctxt "owb"
 msgid "Non-refundable"
 msgstr "Nicht widerrufbar"
 
-#: src/Settings.php:137
+#: src/Settings.php:148
 msgctxt "owb"
 msgid "Choose certain product types to exclude from being withdrawn."
 msgstr ""
 "Wählen Sie bestimmte Produkttypen aus, für die kein Widerruf möglich ist."
 
-#: src/Settings.php:148 templates/emails/email-withdrawal-details.php:49
+#: src/Settings.php:159 templates/emails/email-withdrawal-details.php:49
 #: templates/emails/plain/email-withdrawal-details.php:39
 msgctxt "owb"
 msgid "Withdrawal period"
 msgstr "Widerrufsfrist"
 
-#: src/Settings.php:149
+#: src/Settings.php:160
 msgctxt "owb"
 msgid ""
 "Choose the number of days, starting with the orders' completed date, to "
@@ -1349,12 +2051,12 @@ msgstr ""
 "Wählen Sie die Anzahl der Tage ab dem Abschlussdatum der Bestellung, in "
 "denen Widerrufe entgegengenommen werden."
 
-#: src/Settings.php:150 src/Settings.php:162
+#: src/Settings.php:161 src/Settings.php:173
 msgctxt "owb"
 msgid "Days"
 msgstr "Tage"
 
-#: src/Settings.php:150
+#: src/Settings.php:161
 msgctxt "owb"
 msgid ""
 "Keep in mind that the withdrawal period does not begin until the customer "
@@ -1366,12 +2068,12 @@ msgstr ""
 "abhängig von Ihrem Versandprozess hinzu. Verwenden Sie 0, um Widerrufe "
 "ohne zeitliche Begrenzung entgegenzunehmen."
 
-#: src/Settings.php:160
+#: src/Settings.php:171
 msgctxt "owb"
 msgid "Late withdrawals"
 msgstr "Verspätete Widerrufe"
 
-#: src/Settings.php:161
+#: src/Settings.php:172
 msgctxt "owb"
 msgid ""
 "Choose the number of additional days, after the withdrawal period, to "
@@ -1382,7 +2084,7 @@ msgstr ""
 "denen Widerrufe weiterhin entgegengenommen werden. Diese werden als "
 "möglicherweise verspätet markiert und müssen manuell geprüft werden."
 
-#: src/Settings.php:162
+#: src/Settings.php:173
 msgctxt "owb"
 msgid ""
 "As the actual delivery date is unknown, the calculated withdrawal period "
@@ -1399,19 +2101,19 @@ msgstr ""
 "Verwenden Sie 0, um Widerrufe direkt nach Ablauf der Widerrufsfrist "
 "abzulehnen."
 
-#: src/Settings.php:172
+#: src/Settings.php:183
 msgctxt "owb"
 msgid "Unverified requests"
 msgstr "Unverifizierte Anträge"
 
-#: src/Settings.php:173
+#: src/Settings.php:184
 msgctxt "owb"
 msgid "Do not adjust order status for unverified requests."
 msgstr ""
 "Passen Sie den Bestellstatus für unverifizierte Anträge nicht automatisch "
 "an."
 
-#: src/Settings.php:173
+#: src/Settings.php:184
 msgctxt "owb"
 msgid ""
 "For some requests, the email address differs from the original stored "
@@ -1422,12 +2124,12 @@ msgstr ""
 "Bestellung angegebenen E-Mail-Adresse ab. Stellen Sie sicher, dass diese "
 "Anträge nicht automatisch den Status „Widerruf ausstehend“ erhalten."
 
-#: src/Settings.php:181
+#: src/Settings.php:192
 msgctxt "owb"
 msgid "Contact email"
 msgstr "Kontakt-E-Mail"
 
-#: src/Settings.php:182
+#: src/Settings.php:193
 msgctxt "owb"
 msgid ""
 "Please provide an email address where customers can contact you if they "
@@ -1436,12 +2138,12 @@ msgstr ""
 "Bitte hinterlegen Sie eine E-Mail-Adresse, damit Kunden Sie bei Problemen "
 "kontaktieren können."
 
-#: src/Settings.php:192
+#: src/Settings.php:203 src/Settings.php:289
 msgctxt "owb"
 msgid "My account page"
 msgstr "Mein-Konto-Seite"
 
-#: src/Settings.php:193
+#: src/Settings.php:204
 msgctxt "owb"
 msgid ""
 "On the my account page, add a link to create a new withdrawal request for "
@@ -1450,12 +2152,63 @@ msgstr ""
 "Fügen Sie einen Link zum Widerrufen, falls verfügbar, in den Aktionen auf "
 "der Mein-Konto-Seite zur Bestellung hinzu."
 
-#: src/Settings.php:213
+#: src/Settings.php:238
+msgctxt "owb"
+msgid "Enable"
+msgstr "Aktivieren"
+
+#: src/Settings.php:239
+msgctxt "owb"
+msgid "Enable the contract termination button, e.g. for subscriptions."
+msgstr "Aktivieren Sie den Kündigungsbutton für Verträge, z.B. Abonnements."
+
+#: src/Settings.php:247
+msgctxt "owb"
+msgid "Contract termination page"
+msgstr "Kündigungsseite"
+
+#: src/Settings.php:251
+msgctxt "owb"
+msgid "This page should contain your contract termination form shortcode."
+msgstr ""
+"Diese Seite sollte den Shortcode zum Einbinden des Kündigungsformulars "
+"enthalten."
+
+#: src/Settings.php:266
+msgctxt "owb"
+msgid ""
+"Embed the contract termination button directly in the footer. Disable this "
+"option if you plan to embed the button manually."
+msgstr ""
+"Fügen Sie den Kündigungsbutton direkt in den Footer ein. Deaktivieren Sie "
+"diese Option, wenn Sie den Button manuell einbinden."
+
+#: src/Settings.php:278
+msgctxt "owb"
+msgid ""
+"Display the contract termination button on every page, not just on shop-"
+"related pages. The contract termination button needs to be permanently "
+"available."
+msgstr ""
+"Zeigen Sie den Kündigungsbutton auf jeder Seite an, nicht nur auf Shop-"
+"spezifischen Seiten. Der Kündigungsbutton muss ständig verfügbar sein."
+
+#: src/Settings.php:290
+msgctxt "owb"
+msgid ""
+"Add a link to the contract termination form to the subscriptions within "
+"the customer account. Replaces the cancel button of WooCommerce "
+"Subscriptions."
+msgstr ""
+"Fügen Sie den Abonnements im Kundenkonto einen Link zum Kündigungsformular "
+"hinzu. Ersetzt den Kündigen-Button von WooCommerce Subscriptions."
+
+#: src/Settings.php:311
 msgctxt "owb"
 msgid "Virtual Product"
 msgstr "Virtuelles Produkt"
 
-#: src/Settings.php:214
+#: src/Settings.php:312
 msgctxt "owb"
 msgid "Downloadable Product"
 msgstr "Herunterladbares Produkt"
@@ -1478,11 +2231,6 @@ msgctxt "owb"
 msgid "Added item %s."
 msgstr "Position %s hinzugefügt."
 
-#: src/WithdrawalOrder.php:290
-msgctxt "owb-full-name-placeholder"
-msgid "Not specified"
-msgstr "Nicht angegeben"
-
 #. translators: 1: first name
 #: src/WithdrawalOrder.php:296
 #, php-format
@@ -1497,22 +2245,10 @@ msgctxt "owb-last-name"
 msgid "%1$s"
 msgstr "%1$s"
 
-#. translators: 1: last name 2: last name
-#: src/WithdrawalOrder.php:302
-#, php-format
-msgctxt "owb-full-name"
-msgid "%1$s %2$s"
-msgstr "%1$s %2$s"
-
 #: src/WithdrawalOrder.php:419
 msgctxt "owb-order-number"
 msgid "Not specified"
 msgstr "Nicht angegeben"
-
-#: src/WithdrawalOrder.php:797 src/WithdrawalOrder.php:798
-msgctxt "owb"
-msgid "WooCommerce"
-msgstr "WooCommerce"
 
 #: src/WithdrawalOrder.php:977
 #, php-format
@@ -1533,6 +2269,42 @@ msgctxt "owb"
 msgid "A withdrawal request has been deleted:"
 msgstr "Ein Widerruf wurde gelöscht:"
 
+#: templates/emails/admin-new-contract-cancellation.php:25
+#: templates/emails/plain/admin-new-contract-cancellation.php:25
+msgctxt "owb"
+msgid "You’ve received a new cancellation:"
+msgstr "Sie haben eine neue Kündigung erhalten:"
+
+#: templates/emails/admin-new-contract-cancellation.php:29
+#: templates/emails/plain/admin-new-contract-cancellation.php:29
+#, php-format
+msgctxt "owb"
+msgid ""
+"The cancellation has been processed automatically. The contract ends on %s."
+msgstr "Die Kündigung wurde automatisch bearbeitet. Der Vertrag endet am %s."
+
+#: templates/emails/admin-new-contract-cancellation.php:31
+#: templates/emails/plain/admin-new-contract-cancellation.php:31
+msgctxt "owb"
+msgid ""
+"The customer has been asked to confirm the email address. The cancellation "
+"will be processed automatically after confirmation—you may process it "
+"manually at any time."
+msgstr ""
+"Der Kunde wurde gebeten, die E-Mail-Adresse zu bestätigen. Die Kündigung "
+"wird nach der Bestätigung automatisch bearbeitet – Sie können sie "
+"jederzeit auch manuell bearbeiten."
+
+#: templates/emails/admin-new-contract-cancellation.php:33
+#: templates/emails/plain/admin-new-contract-cancellation.php:33
+msgctxt "owb"
+msgid ""
+"Please process the cancellation and confirm the date the contract ends to "
+"the customer."
+msgstr ""
+"Bitte bearbeiten Sie die Kündigung und bestätigen Sie dem Kunden das "
+"Vertragsende."
+
 #: templates/emails/admin-new-withdrawal-request.php:27
 #: templates/emails/plain/admin-new-withdrawal-request.php:25
 msgctxt "owb"
@@ -1545,10 +2317,23 @@ msgctxt "owb"
 msgid "You’ve received a new withdrawal request:"
 msgstr "Sie haben einen neuen Widerruf erhalten:"
 
+#: templates/emails/customer-contract-cancellation-confirmed.php:25
+#: templates/emails/plain/customer-contract-cancellation-confirmed.php:25
+#, php-format
+msgctxt "owb"
+msgid "We have processed your cancellation. Your contract ends on %s."
+msgstr "Wir haben Ihre Kündigung bearbeitet. Ihr Vertrag endet am %s."
+
 #. translators: %s: Customer full name
+#: templates/emails/customer-contract-cancellation-confirmed.php:39
+#: templates/emails/customer-contract-cancellation-received.php:48
+#: templates/emails/customer-contract-cancellation-rejected.php:43
 #: templates/emails/customer-withdrawal-request-confirmed.php:33
 #: templates/emails/customer-withdrawal-request-received.php:34
 #: templates/emails/customer-withdrawal-request-rejected.php:33
+#: templates/emails/plain/customer-contract-cancellation-confirmed.php:34
+#: templates/emails/plain/customer-contract-cancellation-received.php:43
+#: templates/emails/plain/customer-contract-cancellation-rejected.php:38
 #: templates/emails/plain/customer-withdrawal-request-confirmed.php:29
 #: templates/emails/plain/customer-withdrawal-request-received.php:30
 #: templates/emails/plain/customer-withdrawal-request-rejected.php:29
@@ -1557,15 +2342,64 @@ msgctxt "owb"
 msgid "Hi %s,"
 msgstr "Hallo %s,"
 
+#: templates/emails/customer-contract-cancellation-confirmed.php:41
+#: templates/emails/customer-contract-cancellation-received.php:50
+#: templates/emails/customer-contract-cancellation-rejected.php:45
 #: templates/emails/customer-withdrawal-request-confirmed.php:35
 #: templates/emails/customer-withdrawal-request-received.php:36
 #: templates/emails/customer-withdrawal-request-rejected.php:35
+#: templates/emails/plain/customer-contract-cancellation-confirmed.php:36
+#: templates/emails/plain/customer-contract-cancellation-received.php:45
+#: templates/emails/plain/customer-contract-cancellation-rejected.php:40
 #: templates/emails/plain/customer-withdrawal-request-confirmed.php:31
 #: templates/emails/plain/customer-withdrawal-request-received.php:32
 #: templates/emails/plain/customer-withdrawal-request-rejected.php:31
 msgctxt "owb"
 msgid "Hi,"
 msgstr "Hi,"
+
+#: templates/emails/customer-contract-cancellation-received.php:26
+#: templates/emails/plain/customer-contract-cancellation-received.php:26
+#, php-format
+msgctxt "owb"
+msgid "We hereby confirm that we received your cancellation on %1$s at %2$s."
+msgstr "Hiermit bestätigen wir den Eingang Ihrer Kündigung am %1$s um %2$s."
+
+#: templates/emails/customer-contract-cancellation-received.php:30
+#: templates/emails/plain/customer-contract-cancellation-received.php:30
+#, php-format
+msgctxt "owb"
+msgid "Your contract ends on %s."
+msgstr "Ihr Vertrag endet am %s."
+
+#: templates/emails/customer-contract-cancellation-received.php:32
+#: templates/emails/plain/customer-contract-cancellation-received.php:32
+#, php-format
+msgctxt "owb"
+msgid ""
+"You requested to end your contract as of %s. We will check your "
+"cancellation and confirm the date your contract ends separately."
+msgstr ""
+"Sie haben die Kündigung zum %s gewünscht. Wir prüfen Ihre Kündigung und "
+"bestätigen Ihnen das Vertragsende gesondert."
+
+#: templates/emails/customer-contract-cancellation-received.php:34
+#: templates/emails/plain/customer-contract-cancellation-received.php:34
+msgctxt "owb"
+msgid ""
+"Your contract ends at the earliest possible date. We will check your "
+"cancellation and confirm the exact date your contract ends separately."
+msgstr ""
+"Ihr Vertrag endet zum nächstmöglichen Zeitpunkt. Wir prüfen Ihre Kündigung "
+"und bestätigen Ihnen das genaue Vertragsende gesondert."
+
+#: templates/emails/customer-contract-cancellation-rejected.php:25
+#: templates/emails/plain/customer-contract-cancellation-rejected.php:25
+msgctxt "owb"
+msgid "We regret to inform you that we could not accept your cancellation."
+msgstr ""
+"Wir bedauern, Ihnen mitteilen zu müssen, dass wir Ihre Kündigung nicht "
+"annehmen konnten."
 
 #: templates/emails/customer-withdrawal-request-confirmed.php:40
 #: templates/emails/plain/customer-withdrawal-request-confirmed.php:34
@@ -1596,30 +2430,55 @@ msgid ""
 msgstr ""
 "Wir bedauern, Ihnen mitteilen zu müssen, dass Ihr Widerruf abgelehnt wurde."
 
-#: templates/emails/email-withdrawal-details.php:27
-#: templates/emails/plain/email-withdrawal-details.php:21
+#: templates/emails/email-contract-cancellation-confirmation-link.php:24
+#: templates/forms/contract-cancellation-email-confirmation.php:55
 msgctxt "owb"
-msgid "verified"
-msgstr "verifiziert"
+msgid "Confirm email address"
+msgstr "E-Mail-Adresse bestätigen"
 
-#: templates/emails/email-withdrawal-details.php:27
-#: templates/emails/plain/email-withdrawal-details.php:21
+#: templates/emails/email-contract-cancellation-confirmation-link.php:26
+#: templates/emails/plain/email-contract-cancellation-confirmation-link.php:22
 msgctxt "owb"
-msgid "unknown"
-msgstr "unverifiziert"
+msgid "Have your cancellation processed right away"
+msgstr "Kündigung sofort bearbeiten lassen"
+
+#: templates/emails/email-contract-cancellation-confirmation-link.php:29
+#: templates/emails/plain/email-contract-cancellation-confirmation-link.php:23
+msgctxt "owb"
+msgid ""
+"Your cancellation is effective already. Confirm your email address to have "
+"it processed right away—otherwise we will check your cancellation and "
+"confirm the date your contract ends separately."
+msgstr ""
+"Ihre Kündigung ist bereits wirksam. Bestätigen Sie Ihre E-Mail-Adresse, "
+"damit wir sie sofort bearbeiten können – andernfalls prüfen wir Ihre "
+"Kündigung und bestätigen Ihnen das Vertragsende gesondert."
+
+#: templates/emails/email-contract-cancellation-details.php:25
+#: templates/emails/plain/email-contract-cancellation-details.php:24
+msgctxt "owb"
+msgid "Cancellation details"
+msgstr "Details zur Kündigung"
+
+#: templates/emails/email-contract-cancellation-details.php:25
+#: templates/emails/plain/email-contract-cancellation-details.php:24
+#: templates/forms/contract-cancellation-email-confirmation.php:39
+#: templates/forms/contract-cancellation-summary.php:28
+msgctxt "owb"
+msgid "Your cancellation"
+msgstr "Ihre Kündigung"
+
+#: templates/emails/email-contract-cancellation-details.php:34
+#: templates/emails/plain/email-contract-cancellation-details.php:31
+msgctxt "owb"
+msgid "View cancellation"
+msgstr "Kündigung ansehen"
 
 #: templates/emails/email-withdrawal-details.php:38
 #: templates/emails/plain/email-withdrawal-details.php:26
 msgctxt "owb"
 msgid "Withdrawal summary"
 msgstr "Widerrufsübersicht"
-
-#: templates/emails/email-withdrawal-details.php:43
-#: templates/emails/plain/email-withdrawal-details.php:31
-#, php-format
-msgctxt "owb-datetime"
-msgid "%1$s at %2$s"
-msgstr "%1$s um %2$s"
 
 #: templates/emails/email-withdrawal-details.php:46
 #: templates/emails/plain/email-withdrawal-details.php:35
@@ -1699,6 +2558,12 @@ msgstr ""
 "nutzen Sie den unten stehenden Link, um eine zu Ihrer E-Mail-Adresse "
 "passende Bestellung auszuwählen."
 
+#: templates/emails/plain/email-contract-cancellation-confirmation-link.php:24
+#, php-format
+msgctxt "owb"
+msgid "Confirm email address: %s"
+msgstr "E-Mail-Adresse bestätigen: %s"
+
 #. translators: %s: Order link.
 #: templates/emails/plain/email-withdrawal-details.php:88
 #, php-format
@@ -1717,6 +2582,103 @@ msgstr "Widerrufsantrag bearbeiten: %s"
 msgctxt "owb"
 msgid "Choose items to withdraw now: %s"
 msgstr "Wählen Sie Artikel aus, die Sie widerrufen möchten: %s"
+
+#: templates/forms/contract-cancellation-email-confirmation.php:30
+msgctxt "owb"
+msgid ""
+"Your cancellation has been received. Please confirm your email address to "
+"have it processed right away. Otherwise we will check your cancellation "
+"and confirm the date your contract ends separately."
+msgstr ""
+"Ihre Kündigung ist eingegangen. Bitte bestätigen Sie Ihre E-Mail-Adresse, "
+"damit wir sie sofort bearbeiten können. Andernfalls prüfen wir Ihre "
+"Kündigung und bestätigen Ihnen das Vertragsende gesondert."
+
+#: templates/forms/contract-cancellation-email-confirmation.php:32
+#, php-format
+msgctxt "owb"
+msgid ""
+"Your cancellation has been processed. Your contract ends on %1$s. We have "
+"sent a confirmation to %2$s."
+msgstr ""
+"Ihre Kündigung wurde bearbeitet. Ihr Vertrag endet am %1$s. Wir haben eine "
+"Bestätigung an %2$s geschickt."
+
+#: templates/forms/contract-cancellation-email-confirmation.php:34
+msgctxt "owb"
+msgid ""
+"Thank you for confirming your email address. We will check your "
+"cancellation and confirm the date your contract ends separately."
+msgstr ""
+"Danke für die Bestätigung Ihrer E-Mail-Adresse. Wir prüfen Ihre Kündigung "
+"und bestätigen Ihnen das Vertragsende gesondert."
+
+#: templates/forms/contract-cancellation-email-confirmation.php:36
+msgctxt "owb"
+msgid ""
+"Your cancellation has already been processed. Please check your emails for "
+"details."
+msgstr ""
+"Ihre Kündigung wurde bereits bearbeitet. Details finden Sie in unseren E-"
+"Mails an Sie."
+
+#: templates/forms/contract-cancellation-email-confirmation.php:59
+#: templates/forms/contract-cancellation-summary.php:42
+msgctxt "owb"
+msgid "Save or print cancellation"
+msgstr "Kündigung speichern oder drucken"
+
+#: templates/forms/contract-cancellation-summary.php:25
+#, php-format
+msgctxt "owb"
+msgid ""
+"Thank you. We received your cancellation on %1$s at %2$s. We have sent a "
+"confirmation to %3$s."
+msgstr ""
+"Vielen Dank. Wir haben Ihre Kündigung am %1$s um %2$s erhalten. Eine "
+"Bestätigung haben wir an %3$s gesendet."
+
+#: templates/forms/contract-cancellation.php:37
+msgctxt "owb"
+msgid "Extraordinary cancellation (e.g. for good cause)"
+msgstr "Außerordentliche Kündigung (z.B. aus wichtigem Grund)"
+
+#: templates/forms/contract-cancellation.php:46
+msgctxt "owb"
+msgid "Reason for the extraordinary cancellation"
+msgstr "Grund für die außerordentliche Kündigung"
+
+#: templates/forms/contract-cancellation.php:66
+msgctxt "owb"
+msgid "Which contract do you want to cancel?"
+msgstr "Welchen Vertrag möchten Sie kündigen?"
+
+#: templates/forms/contract-cancellation.php:71
+msgctxt "owb"
+msgid "Other contract"
+msgstr "Anderer Vertrag"
+
+#: templates/forms/contract-cancellation.php:79
+msgctxt "owb"
+msgid "Contract identification, e.g. subscription number"
+msgstr "Identifizierung des Vertrags, z.B. Abonummer"
+
+#: templates/forms/contract-cancellation.php:99
+msgctxt "owb-cancellation-date"
+msgid "As of a certain date"
+msgstr "Zu einem bestimmten Datum"
+
+#: templates/forms/contract-cancellation.php:121
+msgctxt "owb"
+msgid "Your details"
+msgstr "Ihre Angaben"
+
+#: templates/forms/contract-cancellation.php:171
+#: templates/forms/order-withdrawal-request.php:71
+#: templates/forms/order-withdrawal-request.php:227
+msgctxt "owb"
+msgid "Email (repeat)"
+msgstr "E-Mail (wiederholen)"
 
 #. translators: 1: order number 2: order date
 #: templates/forms/order-withdrawal-request-item-select.php:30
@@ -1744,12 +2706,6 @@ msgstr "Nicht widerrufbar"
 msgctxt "owb"
 msgid "Contract Identification, e.g. order number"
 msgstr "Identifizierung des Vertrags, z.B. Bestellnummer"
-
-#: templates/forms/order-withdrawal-request.php:71
-#: templates/forms/order-withdrawal-request.php:227
-msgctxt "owb"
-msgid "Email (repeat)"
-msgstr "E-Mail (wiederholen)"
 
 #: templates/forms/order-withdrawal-request.php:158
 msgctxt "owb"

@@ -21,6 +21,17 @@ class Settings {
 		return _x( 'Configure your EU-compliant order withdrawal button. <a target="_blank" href="https://vendidero.com/implementing-legally-compliant-eu-order-withdrawal-button-in-woocommerce">Learn more</a>', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . ' <a class="page-title-action" href="' . esc_url( \Vendidero\OrderWithdrawalButton\Package::get_withdrawals_url() ) . '">' . _x( 'Withdrawals', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '</a>';
 	}
 
+	/**
+	 * Description of the contract termination settings, e.g. used as section description within Germanized.
+	 *
+	 * @param bool $include_list_link Whether to append a link to the cancellations list.
+	 *
+	 * @return string
+	 */
+	public static function get_cancellation_description( $include_list_link = true ) {
+		return _x( 'Offer an online contract termination function for contracts with continuing obligations (e.g. subscriptions), as required e.g. by § 312k BGB in Germany. Customers terminate without logging in and receive a confirmation by email immediately.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . ( $include_list_link && Cancellation::is_active() ? ' <a class="page-title-action" href="' . esc_url( Cancellation::get_admin_url() ) . '">' . _x( 'Cancellations', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) . '</a>' : '' );
+	}
+
 	public static function get_help_url() {
 		return 'https://vendidero.com/implementing-legally-compliant-eu-order-withdrawal-button-in-woocommerce';
 	}
@@ -206,6 +217,93 @@ class Settings {
 		return $settings;
 	}
 
+	/**
+	 * Settings for the online contract cancellation function (e.g. § 312k BGB).
+	 *
+	 * @return array
+	 */
+	public static function get_cancellation_settings() {
+		$page_status = \Vendidero\OrderWithdrawalButton\Admin\CancellationAdmin::get_page_status();
+		$toggle      = self::cancellation_settings_are_integrated() ? 'gzd_toggle' : 'checkbox';
+
+		return array(
+			array(
+				'title' => '',
+				'type'  => 'title',
+				'id'    => 'owb_cancellation_options',
+				'desc'  => self::cancellation_settings_are_integrated() ? '' : self::get_cancellation_description(),
+			),
+
+			array(
+				'title'    => _x( 'Enable', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc'     => _x( 'Enable the contract termination button, e.g. for subscriptions.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'id'       => 'eu_owb_woocommerce_enable_cancellations',
+				'type'     => $toggle,
+				'default'  => 'no',
+				'autoload' => true,
+			),
+
+			array(
+				'title'             => _x( 'Contract termination page', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'id'                => 'woocommerce_cancel_contract_page_id',
+				'type'              => 'single_select_page_with_search',
+				'class'             => 'wc-page-search',
+				'desc_tip'          => _x( 'This page should contain your contract termination form shortcode.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'args'              => array(
+					'exclude' => array(),
+				),
+				'default'           => '',
+				'css'               => 'min-width:300px;',
+				'autoload'          => false,
+				'desc'              => '<a href="' . esc_url( $page_status['edit_url'] ) . '" class="withdrawal-page-status withdrawal-page-' . esc_attr( $page_status['status'] ) . '">' . ( 'valid' === $page_status['status'] ? esc_html_x( 'Valid', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) : sprintf( esc_html_x( 'Invalid: %1$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), esc_html( $page_status['invalid_reason'] ) ) ) . '</a>',
+				'custom_attributes' => array(
+					'data-show_if_eu_owb_woocommerce_enable_cancellations' => '',
+				),
+			),
+
+			array(
+				'title'             => _x( 'Embed in footer', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc'              => _x( 'Embed the contract termination button directly in the footer. Disable this option if you plan to embed the button manually.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'id'                => 'eu_owb_woocommerce_cancellation_enable_embed',
+				'type'              => $toggle,
+				'default'           => 'yes',
+				'autoload'          => true,
+				'custom_attributes' => array(
+					'data-show_if_eu_owb_woocommerce_enable_cancellations' => '',
+				),
+			),
+
+			array(
+				'title'             => _x( 'Display everywhere', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc'              => _x( 'Display the contract termination button on every page, not just on shop-related pages. The contract termination button needs to be permanently available.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'id'                => 'eu_owb_woocommerce_cancellation_embed_everywhere',
+				'type'              => $toggle,
+				'default'           => 'yes',
+				'autoload'          => true,
+				'custom_attributes' => array(
+					'data-show_if_eu_owb_woocommerce_enable_cancellations' => '',
+				),
+			),
+
+			array(
+				'title'             => _x( 'My account page', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'desc'              => _x( 'Add a link to the contract termination form to the subscriptions within the customer account. Replaces the cancel button of WooCommerce Subscriptions.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'id'                => 'eu_owb_woocommerce_cancellation_myaccount_link',
+				'type'              => $toggle,
+				'default'           => 'no',
+				'autoload'          => false,
+				'custom_attributes' => array(
+					'data-show_if_eu_owb_woocommerce_enable_cancellations' => '',
+				),
+			),
+
+			array(
+				'type' => 'sectionend',
+				'id'   => 'owb_cancellation_options',
+			),
+		);
+	}
+
 	protected static function get_product_type_options() {
 		$product_types        = wc_get_product_types();
 		$product_type_options = array_merge(
@@ -223,6 +321,19 @@ class Settings {
 	}
 
 	public static function after_save() {
+	}
+
+	/**
+	 * Germanized shows the cancellation settings within its general tab (next to the withdrawal button settings).
+	 *
+	 * @return bool
+	 */
+	public static function cancellation_settings_are_integrated() {
+		return Package::is_integration() && apply_filters( 'eu_owb_woocommerce_cancellation_settings_integrated', false );
+	}
+
+	public static function get_cancellation_settings_url() {
+		return self::cancellation_settings_are_integrated() ? admin_url( 'admin.php?page=wc-settings&tab=germanized-general&section=cancellation_button' ) : admin_url( 'admin.php?page=wc-settings&tab=advanced&section=owb_cancellation' );
 	}
 
 	public static function get_settings_url() {

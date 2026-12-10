@@ -23,9 +23,12 @@ class WPML implements Compatibility {
 		add_action( 'eu_owb_woocommerce_restore_email_locale', array( __CLASS__, 'restore_email_locale' ), 10, 1 );
 		add_action( 'eu_owb_woocommerce_return_request_form_before_submit', array( __CLASS__, 'lang_field' ), 10, 1 );
 		add_filter( 'eu_owb_woocommerce_order_withdrawal_request_additional_meta', array( __CLASS__, 'store_lang' ), 10, 1 );
+		add_action( 'eu_owb_woocommerce_contract_cancellation_form_before_submit', array( __CLASS__, 'lang_field' ), 10 );
+		add_filter( 'eu_owb_woocommerce_contract_cancellation_data', array( __CLASS__, 'store_cancellation_lang' ), 10, 1 );
 
 		$woo_pages = array(
 			'withdraw_from_contract_page_id',
+			'cancel_contract_page_id',
 		);
 
 		foreach ( $woo_pages as $page ) {
@@ -42,6 +45,17 @@ class WPML implements Compatibility {
 		}
 
 		return $meta;
+	}
+
+	public static function store_cancellation_lang( $data ) {
+		$lang = isset( $_POST['lang'] ) ? wc_clean( wp_unslash( $_POST['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+		if ( ! empty( $lang ) ) {
+			$data['meta']                  = isset( $data['meta'] ) ? (array) $data['meta'] : array();
+			$data['meta']['wpml_language'] = $lang;
+		}
+
+		return $data;
 	}
 
 	public static function lang_field() {
@@ -70,6 +84,9 @@ class WPML implements Compatibility {
 			'EU_OWB_Email_Customer_Withdrawal_Request_Confirmed' => 'customer_withdrawal_request_confirmed',
 			'EU_OWB_Email_Customer_Withdrawal_Request_Rejected'  => 'customer_withdrawal_request_rejected',
 			'EU_OWB_Email_Customer_Withdrawal_Request_Received'  => 'customer_withdrawal_request_received',
+			'EU_OWB_Email_Customer_Contract_Cancellation_Received' => 'customer_contract_cancellation_received',
+			'EU_OWB_Email_Customer_Contract_Cancellation_Confirmed' => 'customer_contract_cancellation_confirmed',
+			'EU_OWB_Email_Customer_Contract_Cancellation_Rejected' => 'customer_contract_cancellation_rejected',
 		);
 	}
 
@@ -125,7 +142,7 @@ class WPML implements Compatibility {
 					}
 				}
 			} elseif ( $object ) {
-				if ( is_a( $object, '\Vendidero\OrderWithdrawalButton\WithdrawalOrder' ) ) {
+				if ( is_a( $object, '\Vendidero\OrderWithdrawalButton\WithdrawalOrder' ) || is_a( $object, '\Vendidero\OrderWithdrawalButton\CancellationOrder' ) ) {
 					$lang = $object->get_meta( '_wpml_language' );
 
 					if ( $object->get_customer_id() > 0 ) {

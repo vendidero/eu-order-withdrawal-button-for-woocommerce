@@ -9,6 +9,85 @@ defined( 'ABSPATH' ) || exit;
 class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \WC_Object_Data_Store_Interface {
 
 	/**
+	 * The order type handled by this data store.
+	 *
+	 * @return string
+	 */
+	protected function get_request_order_type() {
+		return 'shop_order_withdraw';
+	}
+
+	/**
+	 * Prefix used for hooks, e.g. eu_owb_woocommerce_new_{prefix}_order.
+	 *
+	 * @return string
+	 */
+	protected function get_hook_prefix() {
+		return 'withdrawal';
+	}
+
+	/**
+	 * Object cache key (suffixed with the parent id) storing the parent's child requests.
+	 *
+	 * @return string
+	 */
+	protected function get_parent_cache_key() {
+		return 'withdrawals';
+	}
+
+	/**
+	 * Meta keys (stored as yes/no).
+	 *
+	 * @return string[]
+	 */
+	protected function get_bool_meta_keys() {
+		return array( '_is_partial', '_has_verified_email', '_is_update', '_is_guest' );
+	}
+
+	/**
+	 * Meta keys (stored as timestamps).
+	 *
+	 * @return string[]
+	 */
+	protected function get_date_meta_keys() {
+		return array( '_date_confirmed', '_date_rejected' );
+	}
+
+	/**
+	 * @return string
+	 */
+	protected function get_default_post_status() {
+		return 'wc-owb-requested';
+	}
+
+	/**
+	 * @return string
+	 */
+	protected function get_status_change_note( $status_from, $status_to ) {
+		return sprintf( _x( 'Withdrawal status changed from %1$s to %2$s.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), Package::get_withdrawal_status_name( $status_from ), Package::get_withdrawal_status_name( $status_to ) );
+	}
+
+	/**
+	 * Set default props before creating a new object.
+	 *
+	 * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $withdrawal
+	 *
+	 * @return void
+	 */
+	protected function before_create( &$withdrawal ) {
+		if ( ! $withdrawal->get_withdrawal_number( 'edit' ) ) {
+			$withdrawal->set_withdrawal_number( md5( uniqid( '', true ) ) );
+		}
+	}
+
+	/**
+	 * @return string[]
+	 */
+	protected function get_order_props() {
+		return Package::get_withdrawal_order_props( true );
+	}
+
+	/**
 	 * Data stored in meta keys, but not considered "meta" for an order.
 	 *
 	 * @since 3.0.0
@@ -70,31 +149,31 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 		}
 
 		if ( $args['force_delete'] ) {
-			do_action( 'eu_owb_woocommerce_before_delete_withdrawal', $id, $withdrawal );
+			do_action( "eu_owb_woocommerce_before_delete_{$this->get_hook_prefix()}", $id, $withdrawal );
 
 			wp_delete_post( $id );
 
 			$parent_order_id = $withdrawal->get_parent_id();
 
 			if ( $parent_order_id > 0 ) {
-				$withdrawal_cache_key = \WC_Cache_Helper::get_cache_prefix( 'orders' ) . 'withdrawals' . $parent_order_id;
+				$withdrawal_cache_key = \WC_Cache_Helper::get_cache_prefix( 'orders' ) . $this->get_parent_cache_key() . $parent_order_id;
 				wp_cache_delete( $withdrawal_cache_key, 'orders' );
 			}
 
 			$withdrawal->set_id( 0 );
 
-			do_action( 'eu_owb_woocommerce_withdrawal_order_deleted', $withdrawal );
+			do_action( "eu_owb_woocommerce_{$this->get_hook_prefix()}_order_deleted", $withdrawal );
 		} else {
-			do_action( 'eu_owb_woocommerce_before_trash_withdrawal', $id, $withdrawal );
+			do_action( "eu_owb_woocommerce_before_trash_{$this->get_hook_prefix()}", $id, $withdrawal );
 
 			$status_from = $withdrawal->get_status( 'edit' );
 			$status_to   = 'trash';
 
 			wp_trash_post( $id );
 			$withdrawal->set_status( 'trash' );
-			$withdrawal->add_order_note( sprintf( _x( 'Withdrawal status changed from %1$s to %2$s.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), Package::get_withdrawal_status_name( $status_from ), Package::get_withdrawal_status_name( $status_to ) ), 0, true );
+			$withdrawal->add_order_note( $this->get_status_change_note( $status_from, $status_to ), 0, true );
 
-			do_action( 'eu_owb_woocommerce_withdrawal_order_trashed', $id );
+			do_action( "eu_owb_woocommerce_{$this->get_hook_prefix()}_order_trashed", $id );
 		}
 	}
 
@@ -104,7 +183,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 		$parent_order_id = $order->get_parent_id();
 
 		if ( $parent_order_id > 0 ) {
-			$withdrawal_cache_key = \WC_Cache_Helper::get_cache_prefix( 'orders' ) . 'withdrawals' . $parent_order_id;
+			$withdrawal_cache_key = \WC_Cache_Helper::get_cache_prefix( 'orders' ) . $this->get_parent_cache_key() . $parent_order_id;
 			wp_cache_delete( $withdrawal_cache_key, 'orders' );
 		}
 	}
@@ -120,7 +199,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 		parent::read_order_data( $withdrawal, $post_object );
 		$id        = $withdrawal->get_id();
 		$post_meta = get_post_meta( $id );
-		$props     = Package::get_withdrawal_order_props( true );
+		$props     = $this->get_order_props();
 
 		$withdrawal->set_customer_note( $post_object->post_excerpt );
 
@@ -155,9 +234,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 	 * @throws \WC_Data_Exception
 	 */
 	public function create( &$withdrawal ) {
-		if ( ! $withdrawal->get_withdrawal_number( 'edit' ) ) {
-			$withdrawal->set_withdrawal_number( md5( uniqid( '', true ) ) );
-		}
+		$this->before_create( $withdrawal );
 
 		if ( '' === $withdrawal->get_order_key() ) {
 			$withdrawal->set_order_key( wc_generate_order_key() );
@@ -171,7 +248,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 
 		parent::create( $withdrawal );
 
-		do_action( 'eu_owb_woocommerce_new_withdrawal_order', $withdrawal->get_id(), $withdrawal );
+		do_action( "eu_owb_woocommerce_new_{$this->get_hook_prefix()}_order", $withdrawal->get_id(), $withdrawal );
 	}
 
 	/**
@@ -195,7 +272,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 
 		parent::update( $withdrawal );
 
-		do_action( 'eu_owb_woocommerce_withdrawal_order_updated', $withdrawal->get_id(), $withdrawal );
+		do_action( "eu_owb_woocommerce_{$this->get_hook_prefix()}_order_updated", $withdrawal->get_id(), $withdrawal );
 	}
 
 	/**
@@ -262,23 +339,16 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 		parent::update_post_meta( $withdrawal );
 
 		$updated_props     = array();
-		$meta_key_to_props = Package::get_withdrawal_order_props( true );
+		$meta_key_to_props = $this->get_order_props();
 
 		$props_to_update = $this->get_props_to_update( $withdrawal, $meta_key_to_props );
 		foreach ( $props_to_update as $meta_key => $prop ) {
 			$value = $withdrawal->{"get_$prop"}( 'edit' );
 
-			switch ( $meta_key ) {
-				case '_is_partial':
-				case '_has_verified_email':
-				case '_is_update':
-				case '_is_guest':
-					$value = wc_bool_to_string( $value );
-					break;
-				case '_date_confirmed':
-				case '_date_rejected':
-					$value = $value ? $value->getTimestamp() : null;
-					break;
+			if ( in_array( $meta_key, $this->get_bool_meta_keys(), true ) ) {
+				$value = wc_bool_to_string( $value );
+			} elseif ( in_array( $meta_key, $this->get_date_meta_keys(), true ) ) {
+				$value = $value ? $value->getTimestamp() : null;
 			}
 
 			update_post_meta( $withdrawal->get_id(), $meta_key, $value );
@@ -320,7 +390,7 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 		$status = parent::get_post_status( $withdrawal );
 
 		if ( ! $withdrawal->get_status( 'edit' ) ) {
-			$status = 'wc-owb-requested';
+			$status = $this->get_default_post_status();
 		}
 
 		return $status;
@@ -359,6 +429,6 @@ class WithdrawalOrderCPT extends \Abstract_WC_Order_Data_Store_CPT implements \W
 	public function get_order_count( $status ) {
 		global $wpdb;
 
-		return absint( $wpdb->get_var( $wpdb->prepare( "SELECT COUNT( * ) FROM {$wpdb->posts} WHERE post_type = 'shop_order_withdraw' AND post_status = %s", $status ) ) );
+		return absint( $wpdb->get_var( $wpdb->prepare( "SELECT COUNT( * ) FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s", $this->get_request_order_type(), $status ) ) );
 	}
 }

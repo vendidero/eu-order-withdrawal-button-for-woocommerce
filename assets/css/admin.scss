@@ -124,7 +124,8 @@ tr.wc-settings-row-withdrawal-period td.forminp-number .description {
   &.withdrawal-late {
     background: #f8dda7;
     color: #573b00;
-    margin-top: 4px;
+    max-width: none;
+    white-space: normal;
   }
 }
 
@@ -153,7 +154,8 @@ a.wc-action-button.wc-action-button-delete:after {
 }
 
 #eu-owb-order-withdrawals:has(.withdrawals),
-#eu-owb-order-withdrawals:has(.eu-owb-manual-withdrawal) {
+#eu-owb-order-withdrawals:has(.eu-owb-manual-withdrawal),
+#eu-owb-contract-cancellations {
   display: block;
 }
 
@@ -228,7 +230,8 @@ a.wc-action-button.wc-action-button-delete:after {
   }
 }
 
-#eu-owb-order-withdrawals {
+#eu-owb-order-withdrawals,
+#eu-owb-contract-cancellations {
   .inside {
     margin: 0;
     padding: 0;
@@ -384,7 +387,7 @@ a.wc-action-button.wc-action-button-delete:after {
         flex-wrap: nowrap;
         justify-content: flex-start;
 
-        .eu-owb-order-withdrawal-order-save {
+        .eu-owb-order-withdrawal-order-save, .eu-owb-cancellation-assign {
           margin-top: 0;
         }
       }
@@ -398,7 +401,7 @@ a.wc-action-button.wc-action-button-delete:after {
         vertical-align: middle;
       }
 
-      .eu-owb-order-withdrawal-order-save {
+      .eu-owb-order-withdrawal-order-save, .eu-owb-cancellation-assign {
         position: relative;
         margin-left: 10px;
         margin-top: 10px;
@@ -451,5 +454,158 @@ a.wc-action-button.wc-action-button-delete:after {
         line-height: inherit;
       }
     }
+  }
+}
+/**
+ * Contract cancellations
+ */
+.order-status {
+  &.status-ocb-received,
+  &.status-ocb-type-extraordinary {
+    background: #f8dda7;
+    color: #573b00;
+  }
+  &.status-ocb-confirmed {
+    background: #c6e1c6;
+    color: #13550f;
+  }
+  &.status-ocb-rejected {
+    background: #eba3a3;
+    color: #570000;
+  }
+  &.status-ocb-type-ordinary {
+    background: #c8d7e1;
+    color: #003d66;
+  }
+}
+
+.eu-owb-order-contract-cancellation {
+  .eu-owb-order-withdrawal-request-buttons {
+    input[type="date"] {
+      max-width: 160px;
+    }
+  }
+
+  .eu-owb-ocb-reject-start {
+    color: #a00;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .eu-owb-ocb-inline {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    textarea {
+      width: 100%;
+    }
+
+    &.hidden {
+      display: none !important;
+    }
+  }
+}
+
+.eu-owb-cancellation-error {
+  color: #a00;
+  margin: 6px 0 0;
+}
+
+.eu-owb-cancellations {
+  table.wp-list-table {
+    .column-cancellation {
+      width: 20ch;
+
+      mark.order-status {
+        max-width: 100%;
+      }
+    }
+
+    .column-order_number {
+      width: 20%;
+    }
+
+    .column-order_address {
+      width: 18%;
+
+      .eu-owb-cancellation-name,
+      .eu-owb-cancellation-email {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .column-requested {
+      width: 16ch;
+    }
+
+    .column-reason {
+      width: 14%;
+      color: #50575e;
+    }
+
+    .eu-owb-order-inline-edit-wrapper {
+      .select2-container {
+        width: 240px !important;
+      }
+    }
+
+    .column-wc_actions {
+      width: 170px;
+      text-align: right;
+    }
+
+    td {
+      .description {
+        display: block;
+        color: #999;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+
+      .eu-owb-woocommerce-verified-status {
+        margin-left: 3px;
+        line-height: inherit;
+      }
+    }
+
+    .eu-owb-ocb-actions-compact {
+      p {
+        margin: 0;
+      }
+
+      .eu-owb-ocb-inline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        margin-top: 8px;
+
+        input[type="date"],
+        textarea {
+          width: 100%;
+        }
+
+        textarea {
+          min-height: 48px;
+        }
+
+        .eu-owb-cancellation-date-hint {
+          width: 100%;
+          text-align: left;
+          margin-top: 0;
+        }
+
+        &.hidden {
+          display: none !important;
+        }
+      }
+    }
+
   }
 }
