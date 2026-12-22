@@ -289,6 +289,14 @@ a.wc-action-button.wc-action-button-delete:after {
           border-color: #cdd7ca transparent;
         }
       }
+
+      &.withdrawal-retracted .withdrawal-content {
+        background: #e5e5e5;
+
+        &::after {
+          border-color: #e5e5e5 transparent;
+        }
+      }
     }
   }
 }

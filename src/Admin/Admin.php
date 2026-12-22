@@ -297,7 +297,7 @@ class Admin {
 	 */
 	public static function get_withdrawal_count( $target_status = '' ) {
 		$order_type    = 'shop_order_withdraw';
-		$core_statuses = array( 'wc-owb-requested', 'wc-owb-confirmed', 'wc-owb-rejected' );
+		$core_statuses = array_keys( Package::get_withdrawal_statuses() );
 		$needs_reset   = false;
 		$counts        = array();
 
@@ -396,7 +396,7 @@ class Admin {
 
 					if ( $theorder ) {
 						$order       = $theorder;
-						$withdrawals = eu_owb_get_order_withdrawals( $order, array( 'status' => array( 'confirmed', 'rejected' ) ) );
+						$withdrawals = eu_owb_get_order_withdrawals( $order, array( 'status' => array( 'confirmed', 'rejected', 'retracted' ) ) );
 
 						if ( ! empty( $withdrawals ) ) :
 							?>
@@ -435,6 +435,16 @@ class Admin {
 												<abbr class="confirmed-date" title=""><?php echo esc_html( sprintf( _x( 'Confirmed %1$s at %2$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_confirmed() ), wc_format_datetime( $withdrawal->get_date_confirmed(), get_option( 'time_format' ) ) ) ); ?></abbr>
 											<?php elseif ( $withdrawal->has_status( 'confirmed' ) && $withdrawal->get_date_rejected() ) : ?>
 												<abbr class="rejected-date" title=""><?php echo esc_html( sprintf( _x( 'Rejected %1$s at %2$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_rejected() ), wc_format_datetime( $withdrawal->get_date_rejected(), get_option( 'time_format' ) ) ) ); ?></abbr>
+											<?php elseif ( $withdrawal->has_status( 'retracted' ) ) : ?>
+												<abbr class="retracted-date" title="">
+													<?php
+													if ( $withdrawal->get_date_retracted() ) {
+														echo esc_html( sprintf( _x( 'Retracted by the customer %1$s at %2$s', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ), wc_format_datetime( $withdrawal->get_date_retracted() ), wc_format_datetime( $withdrawal->get_date_retracted(), get_option( 'time_format' ) ) ) );
+													} else {
+														echo esc_html_x( 'Retracted by the customer', 'owb', 'eu-order-withdrawal-button-for-woocommerce' );
+													}
+													?>
+												</abbr>
 											<?php endif; ?>
 
 											<a href="<?php echo esc_url( self::get_edit_withdrawal_url( $withdrawal->get_id(), 'delete' ) ); ?>" class="delete_withdrawal" role="button"><?php echo esc_html_x( 'Delete withdrawal', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></a>

@@ -91,6 +91,8 @@ class Package {
 
 		add_action( 'woocommerce_order_details_before_order_table', array( __CLASS__, 'register_withdrawal_item_labels' ) );
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( __CLASS__, 'register_withdrawal_link' ), 10, 2 );
+		add_filter( 'woocommerce_my_account_my_orders_actions', array( __CLASS__, 'register_keep_order_link' ), 10, 2 );
+		add_action( 'template_redirect', array( __CLASS__, 'maybe_retract_withdrawal_request' ) );
 
 		add_filter( 'wc_order_types', array( __CLASS__, 'disable_withdrawal_hpos_sync' ), 10, 2 );
 
@@ -589,6 +591,7 @@ class Package {
 		$returns = array(
 			'EU_OWB_Email_New_Withdrawal_Request',
 			'EU_OWB_Email_Deleted_Withdrawal_Request',
+			'EU_OWB_Email_Retracted_Withdrawal_Request',
 			'EU_OWB_Email_Customer_Withdrawal_Request_Rejected',
 			'EU_OWB_Email_Customer_Withdrawal_Request_Received',
 			'EU_OWB_Email_Customer_Withdrawal_Request_Confirmed',
@@ -636,6 +639,7 @@ class Package {
 			'wc-owb-requested' => _x( 'Requested', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 			'wc-owb-confirmed' => _x( 'Confirmed', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 			'wc-owb-rejected'  => _x( 'Rejected', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+			'wc-owb-retracted' => _x( 'Retracted', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 		);
 	}
 
@@ -915,6 +919,7 @@ class Package {
 		$emails['EU_OWB_Email_Customer_Withdrawal_Request_Rejected']  = include self::get_path() . '/includes/emails/class-eu-owb-email-customer-withdrawal-request-rejected.php';
 		$emails['EU_OWB_Email_New_Withdrawal_Request']                = include self::get_path() . '/includes/emails/class-eu-owb-email-new-withdrawal-request.php';
 		$emails['EU_OWB_Email_Deleted_Withdrawal_Request']            = include self::get_path() . '/includes/emails/class-eu-owb-email-deleted-withdrawal-request.php';
+		$emails['EU_OWB_Email_Retracted_Withdrawal_Request']          = include self::get_path() . '/includes/emails/class-eu-owb-email-retracted-withdrawal-request.php';
 
 		return $emails;
 	}
@@ -922,6 +927,7 @@ class Package {
 	public static function email_hooks() {
 		add_action( 'eu_owb_woocommerce_withdrawal_request_details', array( __CLASS__, 'withdrawal_email_edit_link' ), 10, 5 );
 		add_action( 'eu_owb_woocommerce_withdrawal_request_details', array( __CLASS__, 'withdrawal_email_details' ), 20, 5 );
+		add_action( 'eu_owb_woocommerce_withdrawal_request_details', array( __CLASS__, 'withdrawal_email_keep_order_link' ), 30, 5 );
 	}
 
 	public static function email_styles( $styles ) {
@@ -1128,6 +1134,18 @@ class Package {
 				'label_count'               => _nx_noop( 'Rejected (%s)', 'Rejected (%s)', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
 			)
 		);
+
+		register_post_status(
+			'wc-owb-retracted',
+			array(
+				'label'                     => _x( 'Retracted', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'public'                    => false,
+				'exclude_from_search'       => true,
+				'show_in_admin_all_list'    => false,
+				'show_in_admin_status_list' => false,
+				'label_count'               => _nx_noop( 'Retracted (%s)', 'Retracted (%s)', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+			)
+		);
 	}
 
 	public static function register_order_statuses( $statuses ) {
@@ -1185,6 +1203,10 @@ class Package {
 	}
 
 	public static function order_withdrawal_request_form( $args = array() ) {
+		if ( isset( $_GET['keep_order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return self::keep_order_form();
+		}
+
 		$order_key             = isset( $_GET['order_key'] ) && is_string( $_GET['order_key'] ) ? sanitize_text_field( wp_unslash( $_GET['order_key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$order_id              = isset( $_GET['order_id'] ) ? absint( wp_unslash( $_GET['order_id'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$manually_select_items = isset( $_GET['manually_select_items'] ) ? wc_string_to_bool( wc_clean( wp_unslash( $_GET['manually_select_items'] ) ) ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -1245,6 +1267,170 @@ class Package {
 		$html .= wc_get_template_html( 'forms/order-withdrawal-request.php', $args );
 
 		return $html;
+	}
+
+	/**
+	 * Returns the withdrawal request referenced by the current (keep order) request in case the current
+	 * request is allowed to retract it.
+	 *
+	 * 1. The withdrawal key (sent to the customer by email only) matches.
+	 * 2. The user is logged in and may view the order the withdrawal request belongs to. Requires a valid nonce on submit.
+	 *
+	 * @param bool $is_submit
+	 *
+	 * @return WithdrawalOrder|null
+	 */
+	protected static function get_keep_order_request_withdrawal( $is_submit = false ) {
+		$withdrawal_id = isset( $_REQUEST['order_id'] ) ? absint( wp_unslash( $_REQUEST['order_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$order_key     = ! empty( $_REQUEST['order_key'] ) && is_string( $_REQUEST['order_key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['order_key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$withdrawal    = $withdrawal_id ? eu_owb_get_withdrawal( $withdrawal_id ) : null;
+
+		if ( ! $withdrawal ) {
+			return null;
+		}
+
+		if ( ! empty( $order_key ) ) {
+			if ( ! empty( $withdrawal->get_order_key() ) && hash_equals( $withdrawal->get_order_key(), $order_key ) ) {
+				return $withdrawal;
+			}
+
+			return null;
+		}
+
+		if ( is_user_logged_in() && ( $order = $withdrawal->get_parent() ) && current_user_can( 'view_order', $order->get_id() ) ) {
+			if ( $is_submit ) {
+				$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+
+				if ( ! wp_verify_nonce( $nonce, 'eu_owb_keep_order_' . $withdrawal->get_id() ) ) {
+					return null;
+				}
+			}
+
+			return $withdrawal;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Retract the withdrawal request after the customer confirmed to keep the order.
+	 * Redirects back to the (keep order) page which shows the result based on the withdrawal status.
+	 *
+	 * @return void
+	 */
+	public static function maybe_retract_withdrawal_request() {
+		if ( ! isset( $_GET['keep_order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		/**
+		 * The page shows personal data (and depends on the withdrawal status) - prevent caching.
+		 */
+		wc_maybe_define_constant( 'DONOTCACHEPAGE', true );
+		nocache_headers();
+
+		if ( ! isset( $_POST['eu_owb_keep_order'] ) || 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return;
+		}
+
+		if ( $withdrawal = self::get_keep_order_request_withdrawal( true ) ) {
+			if ( eu_owb_withdrawal_request_is_retractable( $withdrawal ) ) {
+				eu_owb_order_retract_withdrawal_request( $withdrawal );
+			}
+		}
+
+		$redirect = remove_query_arg( array( '_wpnonce' ) );
+
+		wp_safe_redirect( esc_url_raw( $redirect ) );
+		exit();
+	}
+
+	/**
+	 * Confirmation page allowing the customer to keep the order instead of withdrawing.
+	 *
+	 * @return string
+	 */
+	protected static function keep_order_form() {
+		$withdrawal = self::get_keep_order_request_withdrawal();
+		$notices    = function_exists( 'wc_print_notices' ) ? wc_print_notices( true ) : '';
+		$html       = '';
+
+		if ( ! empty( $notices ) ) {
+			$html .= '<div class="woocommerce">' . $notices . '</div>';
+		}
+
+		$html .= wc_get_template_html(
+			'forms/order-withdrawal-keep-order.php',
+			array(
+				'withdrawal'     => $withdrawal,
+				'order'          => $withdrawal ? $withdrawal->get_parent() : null,
+				'is_retractable' => $withdrawal ? eu_owb_withdrawal_request_is_retractable( $withdrawal ) : false,
+			)
+		);
+
+		return $html;
+	}
+
+	/**
+	 * Add a keep order link to the customer account in case the order has an open withdrawal request.
+	 *
+	 * @param array $actions
+	 * @param \WC_Order $order
+	 *
+	 * @return array
+	 */
+	public static function register_keep_order_link( $actions, $order ) {
+		if ( $request = eu_owb_get_withdrawal_request( $order ) ) {
+			if ( eu_owb_withdrawal_request_is_retractable( $request ) && apply_filters( 'eu_owb_woocommerce_show_keep_order_link', true, $order, $request ) ) {
+				$url = eu_owb_get_keep_order_url( $request, false );
+
+				if ( ! empty( $url ) ) {
+					$actions['keep_order_link'] = array(
+						'url'  => $url,
+						'name' => _x( 'Keep order', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+					);
+				}
+			}
+		}
+
+		return $actions;
+	}
+
+	/**
+	 * Allow the customer to keep the order instead (retract the withdrawal request) via the withdrawal request received email.
+	 *
+	 * @param \WC_Order|WithdrawalOrder $order
+	 * @param $sent_to_admin
+	 * @param $plain_text
+	 * @param $email
+	 * @param WithdrawalOrder $withdrawal
+	 *
+	 * @return void
+	 */
+	public static function withdrawal_email_keep_order_link( $order, $sent_to_admin, $plain_text, $email, $withdrawal ) {
+		if ( ! is_a( $email, 'EU_OWB_Email_Customer_Withdrawal_Request_Received' ) || ! is_a( $withdrawal, '\Vendidero\OrderWithdrawalButton\WithdrawalOrder' ) ) {
+			return;
+		}
+
+		$is_preview     = $withdrawal->get_id() <= 0;
+		$keep_order_url = eu_owb_get_keep_order_url( $withdrawal );
+		$embed_link     = ( $is_preview || eu_owb_withdrawal_request_is_retractable( $withdrawal ) ) && ! empty( $keep_order_url );
+
+		if ( ! apply_filters( 'eu_owb_woocommerce_email_embed_keep_order_link', $embed_link, $withdrawal, $email ) ) {
+			return;
+		}
+
+		wc_get_template(
+			$plain_text ? 'emails/plain/email-withdrawal-keep-order-link.php' : 'emails/email-withdrawal-keep-order-link.php',
+			array(
+				'order'          => $withdrawal->get_parent(),
+				'sent_to_admin'  => $sent_to_admin,
+				'plain_text'     => $plain_text,
+				'withdrawal'     => $withdrawal,
+				'email'          => $email,
+				'keep_order_url' => $keep_order_url,
+			)
+		);
 	}
 
 	/**

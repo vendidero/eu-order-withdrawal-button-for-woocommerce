@@ -1806,3 +1806,154 @@ msgstr "vendidero"
 #. Author URI of the plugin/theme
 msgid "https://vendidero.com"
 msgstr "https://vendidero.de"
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:33
+msgctxt "owb"
+msgid "Withdrawal request retracted"
+msgstr "Widerrufsantrag zurückgenommen"
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:34
+msgctxt "owb"
+msgid ""
+"Withdrawal request retracted emails are sent to chosen recipient(s) when a "
+"customer retracts a withdrawal request to keep the order."
+msgstr ""
+"E-Mails zu zurückgenommenen Widerrufsanträgen werden an die gewählten "
+"Empfänger gesendet, wenn ein Kunde seinen Widerrufsantrag zurücknimmt, um "
+"die Bestellung zu behalten."
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:60
+msgctxt "owb"
+msgid "[{site_title}]: Withdrawal request to {order_number} retracted"
+msgstr "[{site_title}]: Widerrufsantrag zu {order_number} zurückgenommen"
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:69
+msgctxt "owb"
+msgid "Withdrawal request retracted: {order_number}"
+msgstr "Widerrufsantrag zurückgenommen: {order_number}"
+
+#: includes/eu-owb-core-functions.php:1568
+msgctxt "owb"
+msgid ""
+"The customer has retracted the withdrawal request and keeps the order."
+msgstr ""
+"Der Kunde hat den Widerrufsantrag zurückgenommen und behält die Bestellung."
+
+#: src/Admin/Admin.php:442
+msgctxt "owb"
+msgid "Retracted by the customer %1$s at %2$s"
+msgstr "Vom Kunden zurückgenommen am %1$s um %2$s"
+
+#: src/Admin/Admin.php:444
+msgctxt "owb"
+msgid "Retracted by the customer"
+msgstr "Vom Kunden zurückgenommen"
+
+#: src/Package.php:642 src/Package.php:1141
+msgctxt "owb"
+msgid "Retracted"
+msgstr "Zurückgenommen"
+
+#: src/Package.php:1146
+msgctxt "owb"
+msgid "Retracted (%s)"
+msgid_plural "Retracted (%s)"
+msgstr[0] "Zurückgenommen (%s)"
+msgstr[1] "Zurückgenommen (%s)"
+
+#: src/Package.php:1390
+msgctxt "owb"
+msgid "Keep order"
+msgstr "Bestellung behalten"
+
+#: templates/emails/admin-retracted-withdrawal-request.php:26
+#: templates/emails/plain/admin-retracted-withdrawal-request.php:24
+msgctxt "owb"
+msgid ""
+"The customer has retracted the withdrawal request and keeps the order:"
+msgstr ""
+"Der Kunde hat den Widerrufsantrag zurückgenommen und behält die Bestellung:"
+
+#: templates/emails/email-withdrawal-keep-order-link.php:20
+msgctxt "owb"
+msgid "Keep my order"
+msgstr "Bestellung behalten"
+
+#: templates/emails/email-withdrawal-keep-order-link.php:22
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:18
+msgctxt "owb"
+msgid "Changed your mind?"
+msgstr "Du hast es dir anders überlegt?"
+
+#: templates/emails/email-withdrawal-keep-order-link.php:25
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:19
+msgctxt "owb"
+msgid ""
+"As long as we have not processed your withdrawal request, you may retract "
+"it and keep your order instead."
+msgstr ""
+"Solange wir deinen Widerruf noch nicht bearbeitet haben, kannst du ihn "
+"zurücknehmen und deine Bestellung stattdessen behalten."
+
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:20
+msgctxt "owb"
+msgid "Keep my order: %s"
+msgstr "Bestellung behalten: %s"
+
+#: templates/forms/order-withdrawal-keep-order.php:27
+msgctxt "owb"
+msgid ""
+"Sorry, we were unable to find your withdrawal request. Please use the link "
+"from the email we have sent to you - if the issue persists, please <a "
+"href=\"%s\">contact support</a> for help."
+msgstr ""
+"Leider konnten wir deinen Widerruf nicht finden. Bitte nutze den Link aus "
+"der E-Mail, die wir dir gesendet haben. Falls du weiterhin Probleme hast, "
+"<a href=\"%s\">kontaktiere</a> bitte unseren Support."
+
+#: templates/forms/order-withdrawal-keep-order.php:32
+msgctxt "owb"
+msgid ""
+"You have retracted your withdrawal request on %1$s at %2$s. You keep your "
+"order %3$s."
+msgstr ""
+"Du hast deinen Widerruf am %1$s um %2$s zurückgenommen. Du behältst deine "
+"Bestellung %3$s."
+
+#: templates/forms/order-withdrawal-keep-order.php:34
+msgctxt "owb"
+msgid "You have retracted your withdrawal request and keep your order."
+msgstr ""
+"Du hast deinen Widerruf zurückgenommen und behältst deine Bestellung."
+
+#: templates/forms/order-withdrawal-keep-order.php:39
+msgctxt "owb"
+msgid ""
+"Your withdrawal request has already been processed and can no longer be "
+"retracted. Please <a href=\"%s\">contact us</a> in case you would like to "
+"keep your order."
+msgstr ""
+"Dein Widerruf wurde bereits bearbeitet und kann nicht mehr zurückgenommen "
+"werden. Bitte <a href=\"%s\">kontaktiere uns</a>, falls du deine "
+"Bestellung behalten möchtest."
+
+#: templates/forms/order-withdrawal-keep-order.php:41
+msgctxt "owb"
+msgid ""
+"You have submitted a withdrawal request for your order %1$s on %2$s at "
+"%3$s. Changed your mind? Retract your withdrawal request and keep your "
+"order instead."
+msgstr ""
+"Du hast am %2$s um %3$s den Widerruf deiner Bestellung %1$s erklärt. Du "
+"hast es dir anders überlegt? Nimm deinen Widerruf zurück und behalte deine "
+"Bestellung stattdessen."
+
+#: templates/forms/order-withdrawal-keep-order.php:44
+msgctxt "owb"
+msgid "Your withdrawal request"
+msgstr "Dein Widerruf"
+
+#: templates/forms/order-withdrawal-keep-order.php:58
+msgctxt "owb"
+msgid "Retract withdrawal and keep order"
+msgstr "Widerruf zurücknehmen und Bestellung behalten"

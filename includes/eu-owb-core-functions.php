@@ -948,7 +948,10 @@ function eu_owb_get_order_withdrawals( $order, $query = array() ) {
 }
 
 function eu_owb_order_has_withdrawals( $order ) {
-	$withdrawals = eu_owb_get_order_withdrawals( $order );
+	/**
+	 * Withdrawal requests retracted by the customer do not count as withdrawals.
+	 */
+	$withdrawals = eu_owb_get_order_withdrawals( $order, array( 'status' => array( 'requested', 'confirmed', 'rejected' ) ) );
 
 	return ! empty( $withdrawals ) ? true : false;
 }
@@ -1491,6 +1494,95 @@ function eu_owb_order_reject_withdrawal_request( $request_or_order, $reason = ''
 	do_action( 'eu_owb_woocommerce_withdrawal_request_rejected', $order, $request, $reason );
 
 	WC()->mailer()->emails['EU_OWB_Email_Customer_Withdrawal_Request_Rejected']->trigger( $request->get_id(), $request );
+
+	return true;
+}
+
+/**
+ * Whether the customer may retract the withdrawal request (and keep the order), e.g. because the customer changed its mind.
+ * Only requests which have not been processed (confirmed/rejected) yet may be retracted.
+ *
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder|integer $withdrawal
+ *
+ * @return bool
+ */
+function eu_owb_withdrawal_request_is_retractable( $withdrawal ) {
+	if ( ! is_a( $withdrawal, '\Vendidero\OrderWithdrawalButton\WithdrawalOrder' ) ) {
+		$withdrawal = eu_owb_get_withdrawal( $withdrawal );
+	}
+
+	$is_retractable = $withdrawal && $withdrawal->get_id() > 0 && $withdrawal->has_status( 'requested' );
+
+	return (bool) apply_filters( 'eu_owb_woocommerce_withdrawal_request_is_retractable', $is_retractable, $withdrawal );
+}
+
+/**
+ * URL to the page which allows the customer to retract the withdrawal request and keep the order.
+ *
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder $withdrawal
+ * @param bool $include_key Whether to include the withdrawal key (e.g. for links sent by email) which grants access without login.
+ *
+ * @return string
+ */
+function eu_owb_get_keep_order_url( $withdrawal, $include_key = true ) {
+	$url = eu_owb_get_withdrawal_page_permalink();
+
+	if ( ! empty( $url ) ) {
+		$args = array(
+			'order_id'   => $withdrawal->get_id(),
+			'keep_order' => 'yes',
+		);
+
+		if ( $include_key ) {
+			$args['order_key'] = $withdrawal->get_order_key();
+		}
+
+		$url = add_query_arg( $args, $url );
+	}
+
+	return apply_filters( 'eu_owb_woocommerce_keep_order_url', $url, $withdrawal, $include_key );
+}
+
+/**
+ * The customer retracts the withdrawal request and keeps the order. The request is kept (status retracted)
+ * as a proof, the order status is reset to the status before the request and the shop owner is notified.
+ *
+ * @param \Vendidero\OrderWithdrawalButton\WithdrawalOrder|WC_Order|integer $request_or_order
+ *
+ * @return bool
+ */
+function eu_owb_order_retract_withdrawal_request( $request_or_order ) {
+	$request = eu_owb_get_withdrawal_request( $request_or_order );
+
+	if ( ! $request || ! eu_owb_withdrawal_request_is_retractable( $request ) ) {
+		return false;
+	}
+
+	$last_known_status = $request->get_original_status();
+	$order             = $request->get_parent();
+
+	$request->update_meta_data( '_date_retracted', time() );
+
+	if ( $order ) {
+		$default_status = apply_filters( 'eu_owb_woocommerce_withdrawal_request_retracted_status', $last_known_status, $order, $request );
+		$order_note     = _x( 'The customer has retracted the withdrawal request and keeps the order.', 'owb', 'eu-order-withdrawal-button-for-woocommerce' );
+
+		if ( empty( $default_status ) || $order->has_status( $default_status ) ) {
+			$order->add_order_note( $order_note );
+			$order->save();
+		} else {
+			eu_owb_prevent_order_status_change_notifications( $order );
+			$order->update_status( $default_status, $order_note );
+		}
+	}
+
+	$request->update_status( 'retracted', '', true );
+
+	wc_get_logger()->info( sprintf( 'Withdrawal request #%d retracted by the customer.', $request->get_id() ), array( 'source' => 'eu-owb-woocommerce' ) );
+
+	do_action( 'eu_owb_woocommerce_withdrawal_request_retracted', $order, $request );
+
+	WC()->mailer()->emails['EU_OWB_Email_Retracted_Withdrawal_Request']->trigger( $request->get_id(), $request );
 
 	return true;
 }

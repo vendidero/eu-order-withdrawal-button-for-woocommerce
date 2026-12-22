@@ -65,7 +65,7 @@ msgid "Withdrawal request confirmed"
 msgstr ""
 
 #: includes/emails/class-eu-owb-email-customer-withdrawal-request-confirmed.php:45
-#: src/Admin/Admin.php:822
+#: src/Admin/Admin.php:832
 msgctxt "owb"
 msgid "Confirms the withdrawal request to the customer."
 msgstr ""
@@ -263,6 +263,28 @@ msgctxt "owb"
 msgid "Updated withdrawal email heading"
 msgstr ""
 
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:33
+msgctxt "owb"
+msgid "Withdrawal request retracted"
+msgstr ""
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:34
+msgctxt "owb"
+msgid ""
+"Withdrawal request retracted emails are sent to chosen recipient(s) when a "
+"customer retracts a withdrawal request to keep the order."
+msgstr ""
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:60
+msgctxt "owb"
+msgid "[{site_title}]: Withdrawal request to {order_number} retracted"
+msgstr ""
+
+#: includes/emails/class-eu-owb-email-retracted-withdrawal-request.php:69
+msgctxt "owb"
+msgid "Withdrawal request retracted: {order_number}"
+msgstr ""
+
 #: includes/eu-owb-core-functions.php:229
 #, php-format
 msgctxt "owb"
@@ -284,75 +306,81 @@ msgctxt "owb"
 msgid "Withdraw from contract"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1120
+#: includes/eu-owb-core-functions.php:1123
 #, php-format
 msgctxt "owb"
 msgid "Customer requested an update to the original withdrawal: %1$s"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1165
+#: includes/eu-owb-core-functions.php:1168
 msgctxt "owb"
 msgid "Error while saving the withdrawal request."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1175
+#: includes/eu-owb-core-functions.php:1178
 #, php-format
 msgctxt "owb"
 msgid "A new %1$s has been submitted to this order"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:813
+#: includes/eu-owb-core-functions.php:1178 src/Admin/Admin.php:823
 msgctxt "owb"
 msgid "Partial withdrawal request"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1175 src/Admin/Admin.php:813
+#: includes/eu-owb-core-functions.php:1178 src/Admin/Admin.php:823
 msgctxt "owb"
 msgid "Full withdrawal request"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1231
+#: includes/eu-owb-core-functions.php:1234
 msgctxt "owb"
 msgid "A withdrawal request has been confirmed."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1343
+#: includes/eu-owb-core-functions.php:1346
 msgctxt "owb"
 msgid "Withdrawal recorded manually."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1351
+#: includes/eu-owb-core-functions.php:1354
 #, php-format
 msgctxt "owb"
 msgid "A %1$s has been recorded manually: %2$s."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:414
+#: includes/eu-owb-core-functions.php:1354 src/Admin/Admin.php:414
 #: src/Admin/Admin.php:416
 msgctxt "owb"
 msgid "Partial withdrawal"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1351 src/Admin/Admin.php:414
+#: includes/eu-owb-core-functions.php:1354 src/Admin/Admin.php:414
 #: src/Admin/Admin.php:416
 msgctxt "owb"
 msgid "Full withdrawal"
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1429
+#: includes/eu-owb-core-functions.php:1432
 msgctxt "owb"
 msgid "A withdrawal request has been deleted."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1432
+#: includes/eu-owb-core-functions.php:1435
 msgctxt "owb"
 msgid "A withdrawal request has been deleted by the customer."
 msgstr ""
 
-#: includes/eu-owb-core-functions.php:1478
+#: includes/eu-owb-core-functions.php:1481
 #, php-format
 msgctxt "owb"
 msgid "A withdrawal request has been rejected: %1$s"
+msgstr ""
+
+#: includes/eu-owb-core-functions.php:1568
+msgctxt "owb"
+msgid ""
+"The customer has retracted the withdrawal request and keeps the order."
 msgstr ""
 
 #: src/Admin/Admin.php:67
@@ -398,19 +426,19 @@ msgctxt "owb"
 msgid "Outdated templates"
 msgstr ""
 
-#: src/Admin/Admin.php:198 src/Admin/Admin.php:827
+#: src/Admin/Admin.php:198 src/Admin/Admin.php:837
 #: src/Admin/WithdrawalTable.php:948
 msgctxt "owb"
 msgid "Reason"
 msgstr ""
 
-#: src/Admin/Admin.php:379 src/Admin/Admin.php:893 src/Admin/Privacy.php:172
-#: src/Package.php:717 src/Package.php:853 src/Settings.php:21
+#: src/Admin/Admin.php:379 src/Admin/Admin.php:903 src/Admin/Privacy.php:172
+#: src/Package.php:721 src/Package.php:857 src/Settings.php:21
 msgctxt "owb"
 msgid "Withdrawals"
 msgstr ""
 
-#: src/Admin/Admin.php:408
+#: src/Admin/Admin.php:408 templates/forms/order-withdrawal-keep-order.php:48
 #, php-format
 msgctxt "owb-item-quantity"
 msgid "%1$s x %2$s"
@@ -441,153 +469,164 @@ msgctxt "owb"
 msgid "Rejected %1$s at %2$s"
 msgstr ""
 
-#: src/Admin/Admin.php:440
+#: src/Admin/Admin.php:442
+#, php-format
+msgctxt "owb"
+msgid "Retracted by the customer %1$s at %2$s"
+msgstr ""
+
+#: src/Admin/Admin.php:444
+msgctxt "owb"
+msgid "Retracted by the customer"
+msgstr ""
+
+#: src/Admin/Admin.php:450
 msgctxt "owb"
 msgid "Delete withdrawal"
 msgstr ""
 
-#: src/Admin/Admin.php:530 src/Admin/Admin.php:563
+#: src/Admin/Admin.php:540 src/Admin/Admin.php:573
 msgctxt "owb"
 msgid "Record withdrawal"
 msgstr ""
 
-#: src/Admin/Admin.php:533
+#: src/Admin/Admin.php:543
 msgctxt "owb"
 msgid ""
 "Record a withdrawal the customer declared by other means, e.g. by phone or "
 "email. No emails are sent to the customer."
 msgstr ""
 
-#: src/Admin/Admin.php:548 templates/emails/email-withdrawal-details.php:43
+#: src/Admin/Admin.php:558 templates/emails/email-withdrawal-details.php:43
 #: templates/emails/plain/email-withdrawal-details.php:31
 msgctxt "owb"
 msgid "Received on"
 msgstr ""
 
-#: src/Admin/Admin.php:551
+#: src/Admin/Admin.php:561
 msgctxt "owb"
 msgid "Time"
 msgstr ""
 
-#: src/Admin/Admin.php:556
+#: src/Admin/Admin.php:566
 msgctxt "owb"
 msgid "Note"
 msgstr ""
 
-#: src/Admin/Admin.php:557
+#: src/Admin/Admin.php:567
 msgctxt "owb"
 msgid "e.g. Customer withdrew by phone."
 msgstr ""
 
-#: src/Admin/Admin.php:563
+#: src/Admin/Admin.php:573
 msgctxt "owb"
 msgid "Are you sure to record the withdrawal?"
 msgstr ""
 
-#: src/Admin/Admin.php:582
+#: src/Admin/Admin.php:592
 msgctxt "owb"
 msgid ""
 "This order does not contain any items left to withdraw or has a pending "
 "withdrawal request."
 msgstr ""
 
-#: src/Admin/Admin.php:598
+#: src/Admin/Admin.php:608
 msgctxt "owb"
 msgid "Please choose at least one item to record the withdrawal for."
 msgstr ""
 
-#: src/Admin/Admin.php:628
+#: src/Admin/Admin.php:638
 msgctxt "owb"
 msgid "The withdrawal could not be recorded."
 msgstr ""
 
-#: src/Admin/Admin.php:674 src/Package.php:183
+#: src/Admin/Admin.php:684 src/Package.php:185
 #, php-format
 msgctxt "owb"
 msgid "Withdrawn %1$sx"
 msgstr ""
 
-#: src/Admin/Admin.php:680
+#: src/Admin/Admin.php:690
 #, php-format
 msgctxt "owb"
 msgid "Requested %1$sx"
 msgstr ""
 
-#: src/Admin/Admin.php:705
+#: src/Admin/Admin.php:715
 msgctxt "owb"
 msgid "Email address matches"
 msgstr ""
 
-#: src/Admin/Admin.php:705
+#: src/Admin/Admin.php:715
 msgctxt "owb"
 msgid "E-mail address unknown"
 msgstr ""
 
-#: src/Admin/Admin.php:709
+#: src/Admin/Admin.php:719
 msgctxt "owb"
 msgid "Confirm withdrawal requests"
 msgstr ""
 
-#: src/Admin/Admin.php:710
+#: src/Admin/Admin.php:720
 msgctxt "owb"
 msgid "Reject withdrawal requests"
 msgstr ""
 
-#: src/Admin/Admin.php:711
+#: src/Admin/Admin.php:721
 msgctxt "owb"
 msgid "Delete withdrawal requests"
 msgstr ""
 
-#: src/Admin/Admin.php:779 src/Admin/Admin.php:822
+#: src/Admin/Admin.php:789 src/Admin/Admin.php:832
 #: src/Admin/WithdrawalTable.php:920
 msgctxt "owb"
 msgid "Confirm withdrawal request"
 msgstr ""
 
-#: src/Admin/Admin.php:785 src/Admin/Admin.php:835
+#: src/Admin/Admin.php:795 src/Admin/Admin.php:845
 #: src/Admin/WithdrawalTable.php:927
 msgctxt "owb"
 msgid "Reject withdrawal request"
 msgstr ""
 
-#: src/Admin/Admin.php:791 src/Admin/WithdrawalTable.php:933
+#: src/Admin/Admin.php:801 src/Admin/WithdrawalTable.php:933
 msgctxt "owb"
 msgid "Delete withdrawal request"
 msgstr ""
 
-#: src/Admin/Admin.php:815
+#: src/Admin/Admin.php:825
 #, php-format
 msgctxt "owb"
 msgid "Received on %1$s @ %2$s by <a href=\"mailto:%3$s\">%4$s</a> %5$s"
 msgstr ""
 
-#: src/Admin/Admin.php:822
+#: src/Admin/Admin.php:832
 msgctxt "owb"
 msgid "Are you sure to confirm the withdrawal request?"
 msgstr ""
 
-#: src/Admin/Admin.php:823
+#: src/Admin/Admin.php:833
 msgctxt "owb"
 msgid ""
 "Reject the withdrawal request by providing a reason for the rejection."
 msgstr ""
 
-#: src/Admin/Admin.php:823
+#: src/Admin/Admin.php:833
 msgctxt "owb"
 msgid "Reject request"
 msgstr ""
 
-#: src/Admin/Admin.php:828
+#: src/Admin/Admin.php:838
 msgctxt "owb"
 msgid "Describe why you've rejected the withdrawal request."
 msgstr ""
 
-#: src/Admin/Admin.php:835
+#: src/Admin/Admin.php:845
 msgctxt "owb"
 msgid "Are you sure to reject the withdrawal request?"
 msgstr ""
 
-#: src/Admin/Admin.php:852
+#: src/Admin/Admin.php:862
 msgctxt "owb-setting-section"
 msgid "Withdrawals"
 msgstr ""
@@ -989,7 +1028,7 @@ msgid ""
 msgstr ""
 
 #: src/DataStores/WithdrawalOrder.php:142
-#: src/DataStores/WithdrawalOrderCPT.php:95 src/WithdrawalOrder.php:1006
+#: src/DataStores/WithdrawalOrderCPT.php:95 src/WithdrawalOrder.php:1017
 #, php-format
 msgctxt "owb"
 msgid "Withdrawal status changed from %1$s to %2$s."
@@ -1019,7 +1058,7 @@ msgctxt "owb-page-title"
 msgid "Withdraw from contract"
 msgstr ""
 
-#: src/Package.php:124
+#: src/Package.php:126
 #, php-format
 msgctxt "owb"
 msgid ""
@@ -1027,58 +1066,63 @@ msgid ""
 "%1$s to %2$s."
 msgstr ""
 
-#: src/Package.php:140
+#: src/Package.php:142
 msgctxt "owb"
 msgid "Withdraw"
 msgstr ""
 
-#: src/Package.php:183 src/Package.php:1087 src/Package.php:1138
+#: src/Package.php:185 src/Package.php:1093 src/Package.php:1156
 msgctxt "owb"
 msgid "Withdrawn"
 msgstr ""
 
-#: src/Package.php:188
+#: src/Package.php:190
 msgctxt "owb"
 msgid "Withdrawal requested"
 msgstr ""
 
-#: src/Package.php:188
+#: src/Package.php:190
 #, php-format
 msgctxt "owb"
 msgid "Withdrawal requested %1$sx"
 msgstr ""
 
-#: src/Package.php:604
+#: src/Package.php:607
 msgctxt "owb-email-preview"
 msgid "John"
 msgstr ""
 
-#: src/Package.php:605
+#: src/Package.php:608
 msgctxt "owb-email-preview"
 msgid "Doe"
 msgstr ""
 
-#: src/Package.php:608
+#: src/Package.php:611
 msgctxt "owb-email-preview"
 msgid "An example rejection reason."
 msgstr ""
 
-#: src/Package.php:636 src/Package.php:1099
+#: src/Package.php:639 src/Package.php:1105
 msgctxt "owb"
 msgid "Requested"
 msgstr ""
 
-#: src/Package.php:637 src/Package.php:1111
+#: src/Package.php:640 src/Package.php:1117
 msgctxt "owb"
 msgid "Confirmed"
 msgstr ""
 
-#: src/Package.php:638 src/Package.php:1123
+#: src/Package.php:641 src/Package.php:1129
 msgctxt "owb"
 msgid "Rejected"
 msgstr ""
 
-#: src/Package.php:801
+#: src/Package.php:642 src/Package.php:1141
+msgctxt "owb"
+msgid "Retracted"
+msgstr ""
+
+#: src/Package.php:805
 #, php-format
 msgctxt "owb"
 msgid ""
@@ -1087,17 +1131,17 @@ msgid ""
 "support</a> for help."
 msgstr ""
 
-#: src/Package.php:852
+#: src/Package.php:856
 msgctxt "owb"
 msgid "Settings"
 msgstr ""
 
-#: src/Package.php:1075 src/Package.php:1137
+#: src/Package.php:1081 src/Package.php:1155
 msgctxt "owb"
 msgid "Pending withdrawal"
 msgstr ""
 
-#: src/Package.php:1080
+#: src/Package.php:1086
 #, php-format
 msgctxt "owb"
 msgid "Pending withdrawal (%s)"
@@ -1105,7 +1149,7 @@ msgid_plural "Pending withdrawals (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Package.php:1092
+#: src/Package.php:1098
 #, php-format
 msgctxt "owb"
 msgid "Withdrawn (%s)"
@@ -1113,7 +1157,7 @@ msgid_plural "Withdrawn (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Package.php:1104
+#: src/Package.php:1110
 #, php-format
 msgctxt "owb"
 msgid "Requested (%s)"
@@ -1121,7 +1165,7 @@ msgid_plural "Requested (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Package.php:1116
+#: src/Package.php:1122
 #, php-format
 msgctxt "owb"
 msgid "Confirmed (%s)"
@@ -1129,13 +1173,26 @@ msgid_plural "Confirmed (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Package.php:1128
+#: src/Package.php:1134
 #, php-format
 msgctxt "owb"
 msgid "Rejected (%s)"
 msgid_plural "Rejected (%s)"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/Package.php:1146
+#, php-format
+msgctxt "owb"
+msgid "Retracted (%s)"
+msgid_plural "Retracted (%s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Package.php:1390
+msgctxt "owb"
+msgid "Keep order"
+msgstr ""
 
 #: src/Settings.php:16
 msgctxt "owb"
@@ -1420,24 +1477,24 @@ msgctxt "owb-full-name"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/WithdrawalOrder.php:419
+#: src/WithdrawalOrder.php:430
 msgctxt "owb-order-number"
 msgid "Not specified"
 msgstr ""
 
-#: src/WithdrawalOrder.php:797 src/WithdrawalOrder.php:798
+#: src/WithdrawalOrder.php:808 src/WithdrawalOrder.php:809
 msgctxt "owb"
 msgid "WooCommerce"
 msgstr ""
 
-#: src/WithdrawalOrder.php:977
+#: src/WithdrawalOrder.php:988
 #, php-format
 msgctxt "owb"
 msgid "Parent order changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
-#: src/WithdrawalOrder.php:1009
+#: src/WithdrawalOrder.php:1020
 #, php-format
 msgctxt "owb"
 msgid "Withdrawal status set to %s."
@@ -1459,6 +1516,13 @@ msgstr ""
 #: templates/emails/plain/admin-new-withdrawal-request.php:27
 msgctxt "owb"
 msgid "You’ve received a new withdrawal request:"
+msgstr ""
+
+#: templates/emails/admin-retracted-withdrawal-request.php:26
+#: templates/emails/plain/admin-retracted-withdrawal-request.php:24
+msgctxt "owb"
+msgid ""
+"The customer has retracted the withdrawal request and keeps the order:"
 msgstr ""
 
 #. translators: %s: Customer full name
@@ -1602,6 +1666,25 @@ msgid ""
 "below to select one of the orders matching your email address."
 msgstr ""
 
+#: templates/emails/email-withdrawal-keep-order-link.php:20
+msgctxt "owb"
+msgid "Keep my order"
+msgstr ""
+
+#: templates/emails/email-withdrawal-keep-order-link.php:22
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:18
+msgctxt "owb"
+msgid "Changed your mind?"
+msgstr ""
+
+#: templates/emails/email-withdrawal-keep-order-link.php:25
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:19
+msgctxt "owb"
+msgid ""
+"As long as we have not processed your withdrawal request, you may retract "
+"it and keep your order instead."
+msgstr ""
+
 #. translators: %s: Order link.
 #: templates/emails/plain/email-withdrawal-details.php:88
 #, php-format
@@ -1619,6 +1702,62 @@ msgstr ""
 #, php-format
 msgctxt "owb"
 msgid "Choose items to withdraw now: %s"
+msgstr ""
+
+#: templates/emails/plain/email-withdrawal-keep-order-link.php:20
+#, php-format
+msgctxt "owb"
+msgid "Keep my order: %s"
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:27
+#, php-format
+msgctxt "owb"
+msgid ""
+"Sorry, we were unable to find your withdrawal request. Please use the link "
+"from the email we have sent to you - if the issue persists, please <a "
+"href=\"%s\">contact support</a> for help."
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:32
+#, php-format
+msgctxt "owb"
+msgid ""
+"You have retracted your withdrawal request on %1$s at %2$s. You keep your "
+"order %3$s."
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:34
+msgctxt "owb"
+msgid "You have retracted your withdrawal request and keep your order."
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:39
+#, php-format
+msgctxt "owb"
+msgid ""
+"Your withdrawal request has already been processed and can no longer be "
+"retracted. Please <a href=\"%s\">contact us</a> in case you would like to "
+"keep your order."
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:41
+#, php-format
+msgctxt "owb"
+msgid ""
+"You have submitted a withdrawal request for your order %1$s on %2$s at "
+"%3$s. Changed your mind? Retract your withdrawal request and keep your "
+"order instead."
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:44
+msgctxt "owb"
+msgid "Your withdrawal request"
+msgstr ""
+
+#: templates/forms/order-withdrawal-keep-order.php:58
+msgctxt "owb"
+msgid "Retract withdrawal and keep order"
 msgstr ""
 
 #. translators: 1: order number 2: order date

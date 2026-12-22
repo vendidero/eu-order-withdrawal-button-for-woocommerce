@@ -336,6 +336,17 @@ class WithdrawalOrder extends \WC_Abstract_Order implements \ArrayAccess {
 	}
 
 	/**
+	 * The date the customer retracted the withdrawal request (keeps the order).
+	 *
+	 * @return null|\WC_DateTime
+	 */
+	public function get_date_retracted() {
+		$timestamp = absint( $this->get_meta( '_date_retracted' ) );
+
+		return $timestamp ? eu_owb_timestamp_to_datetime( $timestamp ) : null;
+	}
+
+	/**
 	 * @param $context
 	 *
 	 * @return null|\WC_DateTime
