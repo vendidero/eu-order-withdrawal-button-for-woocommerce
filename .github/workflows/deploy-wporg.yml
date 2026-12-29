@@ -212,7 +212,7 @@ jobs:
               echo "No .wordpress-org directory found, skipping assets."
               return
             fi
-            rsync -rc --delete "${GITHUB_WORKSPACE}/.wordpress-org/" assets/
+            rsync -rc --delete --exclude=".DS_Store" "${GITHUB_WORKSPACE}/.wordpress-org/" assets/
             svn_sync assets
 
             set_mime() {

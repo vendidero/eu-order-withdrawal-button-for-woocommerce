@@ -1,6 +1,6 @@
 {
   "name": "vendidero/eu-order-withdrawal-button-for-woocommerce",
-  "description": "EU Order Withdrawal Button for WooCommerce",
+  "description": "EU Order Withdrawal & Contract Termination Button for WooCommerce",
   "homepage": "https://vendidero.de",
   "license": "GPL-3.0-or-later",
   "type": "wordpress-plugin",

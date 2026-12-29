@@ -1,4 +1,4 @@
-EU Order Withdrawal Button for WooCommerce
+EU Order Withdrawal & Contract Termination Button for WooCommerce
 
 Copyright 2026 by the contributors
 

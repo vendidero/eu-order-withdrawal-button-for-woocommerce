@@ -1,26 +1,31 @@
-=== EU Order Withdrawal Button for WooCommerce ===
+=== EU Order Withdrawal & Contract Termination Button for WooCommerce ===
 Contributors: vendidero, vdwoocommercesupport
-Tags: woocommerce, withdrawal, cancellation, EU, compliance
+Tags: woocommerce, withdrawal, termination, cancellation, EU
 Requires at least: 5.4
 Tested up to: 7.2
 WC requires at least: 3.9
-WC tested up to: 11.3
-Stable tag: 2.4.9
+WC tested up to: 11.4
+Stable tag: 2.5.0
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-This plugin helps to comply with the latest EU directive 2023/2673 by embedding a withdrawal button within your WooCommerce store.
+Comply with EU directive 2023/2673 (withdrawal button) and online contract termination rules (e.g. § 312k BGB) within your WooCommerce store.
 
 == Description ==
 
-EU Order Withdrawal Button for WooCommerce adds compliance with the [EU directive 2023/2673](https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng) to WooCommerce. With the help of this little plugin you may easily allow your customers to submit (partial) withdrawal requests to their orders.
+EU Order Withdrawal & Contract Termination Button for WooCommerce adds compliance with the [EU directive 2023/2673](https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng) to WooCommerce. With the help of this little plugin you may easily allow your customers to submit (partial) withdrawal requests to their orders. Optionally, offer an online contract termination button for contracts with continuing obligations, e.g. subscriptions, as required by § 312k BGB in Germany or similar national rules.
 
 * *Withdrawal request form* - Use a shortcode to embed a withdrawal request form which works both for guest orders and registered customers.
 * *Manage withdrawals* - Easily manage withdrawals from your WooCommerce order page by either confirming or rejecting requests.
+* *Record withdrawals manually* - Record (partial) withdrawals received by other means, e.g. by letter or phone, right from the order page.
+* *Keep order instead of withdrawing* - Customers may retract a withdrawal request as long as it has not been processed yet.
+* *Late withdrawals* - Optionally accept withdrawal requests for a number of days after the withdrawal period and mark them as possibly late.
 * *Send confirmation emails* - Automatically confirm receipt of the withdrawal by email including all required information.
 * *Partial withdrawals* - Optionally allow customers to submit partial withdrawal requests.
 * *Guest order validation* - Select the level of validation for guest withdrawal requests, e.g. none, order existence, order email match etc.
+* *Contract termination button* - Offer an online contract termination form (ordinary or extraordinary termination) which customers may use without logging in, including an immediate confirmation of receipt by email.
+* *WooCommerce Subscriptions* - Terminations of subscriptions are processed automatically for customers and email-confirmed guests at the end of the prepaid term (or the later date requested).
 * *Additional Spam protection* - Prevent spam via a built-in honeypot field and IP limits.
 * *GDPR ready* - Comes with privacy policy proposal, support for personal data export and erasure.
 * *WPML compatibility* - Comes with built-in compatibility for multilingual shops using WPML.
@@ -37,6 +42,18 @@ After installation, a new page (withdraw from contract) is created as a draft. T
 
 If you don't want the button to be injected automatically, disable the related setting and either use the shortcode [eu_owb_order_withdrawal_button] to output the button or manually create a link to your withdrawal page within your theme or pagebuilder.
 
+= Contract termination button =
+
+The contract termination button is disabled by default. Enable it under WooCommerce > Settings > Advanced > Contract termination (In case you are using Germanized find your settings under WooCommerce > Settings > Germanized > General). On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form.
+
+1. Review the page created and your settings
+2. Publish the page containing the contract termination form shortcode
+3. Make sure that the contract termination button is shown in your footer - by default the button is shown on every page as it needs to be permanently available
+4. Review the email templates provided to confirm the receipt, confirmation and rejection of terminations under WooCommerce > Settings > Emails
+5. Manage terminations under WooCommerce > Terminations
+
+If you don't want the button to be injected automatically, disable the related setting and either use the shortcode [eu_owb_contract_cancellation_button] to output the button or manually create a link to your contract termination page within your theme or pagebuilder.
+
 = Integrated with Shiptastic for WooCommerce =
 
 Use our plugin [Shiptastic for WooCommerce](https://wordpress.org/plugins/shiptastic-for-woocommerce/) to handle returns with ease. After confirming a withdrawal request, Shiptastic automatically adds a return shipment including all items of the original request. Provide your customer with all the information needed to return the goods to you. Use Shiptastic to exclude certain products from being returnable at all.
@@ -51,7 +68,7 @@ Use our plugin [Shiptastic for WooCommerce](https://wordpress.org/plugins/shipta
 
 = Automatic Installation =
 
-We recommend installing EU Order Withdrawal Button for WooCommerce through the WordPress backend. Please install WooCommerce before installing the plugin.
+We recommend installing EU Order Withdrawal & Contract Termination Button for WooCommerce through the WordPress backend. Please install WooCommerce before installing the plugin.
 
 Follow the [initial setup steps](https://wordpress.org/plugins/eu-order-withdrawal-button-for-woocommerce/) to configure the plugin.
 
@@ -64,8 +81,11 @@ Place the shortcode [eu_owb_order_withdrawal_request_form] anywhere on a page to
 Use the option to embed the button directly within your footer or your theme's options, e.g. a footer menu, to link the withdrawal page.
 You may furthermore use the shortcode [eu_owb_order_withdrawal_button] to place the button wherever you want.
 
+= How to render the contract termination form? =
+Enable the contract termination button within your settings and place the shortcode [eu_owb_contract_cancellation_form] anywhere on a page to render the form. Use the shortcode [eu_owb_contract_cancellation_button] to place the button wherever you want.
+
 = The embedded button does not show =
-Make sure that you've published your withdrawal page (which by default is created as a draft during installation). The embedded button does only show on shop-related pages.
+Make sure that you've published your withdrawal page or contract termination page (which by default are created as a draft). By default, the embedded withdrawal button does only show on shop-related pages while the contract termination button shows on every page.
 
 = Need help? =
 You may ask your questions within our free [WordPress support forum](https://wordpress.org/support/plugin/eu-order-withdrawal-button-for-woocommerce).
@@ -74,15 +94,30 @@ You may ask your questions within our free [WordPress support forum](https://wor
 Bug reports may be filed via our [GitHub repository](https://github.com/vendidero/eu-order-withdrawal-button-for-woocommerce).
 
 = Where do I report security bugs found in this plugin? =
-Please report security bugs found in the source code of the EU Order Withdrawal Button for WooCommerce plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/155b9a37-427c-4050-aaeb-0bd9ca1f74ab). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the EU Order Withdrawal & Contract Termination Button for WooCommerce plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/155b9a37-427c-4050-aaeb-0bd9ca1f74ab). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
 1. Withdrawal form
-2. Manage order
+2. Contract termination form
 3. Manage withdrawals
+4. Manage order
 
 == Changelog ==
+= 2.5.0 =
+* New: Online contract termination button, e.g. as required by § 312k BGB in Germany (disabled by default)
+* New: Contract termination form (ordinary/extraordinary termination incl. reason and requested point in time) via [eu_owb_contract_cancellation_form], button via [eu_owb_contract_cancellation_button] or embedded in the footer next to the withdrawal button
+* New: Manage terminations (confirm, reject, assign) incl. bulk actions, printable summary and emails for receipt, confirmation, rejection and admin notification
+* New: WooCommerce Subscriptions compatibility - process terminations of logged-in owners automatically, double opt-in for guests with a matching email address and an optional link within the customer account
+* New: Keep order instead of withdrawing - customers may retract a pending withdrawal request via email link or customer account
+* New: Record (partial) withdrawals manually from the order page, setting the order status to withdrawn creates a confirmed withdrawal
+* New: Optionally accept late withdrawal requests for a number of days after the withdrawal period
+* Improvement: Renamed plugin to EU Order Withdrawal & Contract Termination Button for WooCommerce
+* Improvement: Compare email addresses case-insensitively when matching withdrawal requests to orders
+* Improvement: Admin order search for manual assignment uses the WooCommerce order search incl. custom order numbers
+* Improvement: Require the Jetpack autoloader via a wide version range to not restrict the autoloader version of bundling plugins
+* Fix: Do not modify the order's completed date while calculating the withdrawal period
+
 = 2.4.9 =
 * Security: Do not attach guest withdrawal requests to an order (and do not add order notes) in case the email submitted does not match the order email. The suspected order is shown in the admin email and preselected for manual assignment instead.
 * Improvement: Prefer the order matching the submitted email in case multiple orders match the contract identification

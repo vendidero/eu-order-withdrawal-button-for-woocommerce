@@ -1,19 +1,19 @@
 <?php
 /**
- * Plugin Name: EU Order Withdrawal Button for WooCommerce
+ * Plugin Name: EU Order Withdrawal & Contract Termination Button for WooCommerce
  * Plugin URI: https://vendidero.com/
- * Description: EU-compliant order withdrawal button and form for WooCommerce.
+ * Description: EU-compliant order withdrawal and contract termination buttons for WooCommerce.
  * Author: vendidero
  * Author URI: https://vendidero.com
  * Text Domain: eu-order-withdrawal-button-for-woocommerce
  * Domain Path: /i18n/languages/
- * Version: 2.4.9
+ * Version: 2.5.0
  * Requires at least: 5.4
  * Requires PHP: 7.4
  * License: GPLv3
  * Requires Plugins: woocommerce
  * WC requires at least: 3.9
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
  */
 defined( 'ABSPATH' ) || exit;
 

@@ -1194,10 +1194,15 @@ class WithdrawalTable extends \WP_List_Table {
 	public function render_order_status_column( $order ) {
 		$status_name = Package::get_withdrawal_status_name( $order->get_status() );
 
-		printf( '<mark class="order-status %s"><span>%s</span></mark>', esc_attr( sanitize_html_class( 'status-' . $order->get_status() ) ), esc_html( $status_name ) );
+		$late_notice = eu_owb_get_withdrawal_late_notice( $order );
 
-		if ( $late_notice = eu_owb_get_withdrawal_late_notice( $order ) ) {
-			printf( ' <mark class="order-status withdrawal-late tips" data-tip="%1$s"><span>%2$s</span></mark>', esc_attr( $late_notice ), esc_html_x( 'Possibly late', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ) );
+		/**
+		 * Possibly late withdrawals are marked within the status badge itself.
+		 */
+		if ( $late_notice ) {
+			$status_name = sprintf( _x( '%s (possibly late)', 'owb-withdrawal-status', 'eu-order-withdrawal-button-for-woocommerce' ), $status_name );
 		}
+
+		printf( '<mark class="order-status %1$s"%2$s><span>%3$s</span></mark>', esc_attr( sanitize_html_class( 'status-' . $order->get_status() ) . ( $late_notice ? ' withdrawal-late tips' : '' ) ), $late_notice ? ' data-tip="' . esc_attr( $late_notice ) . '"' : '', esc_html( $status_name ) );
 	}
 }

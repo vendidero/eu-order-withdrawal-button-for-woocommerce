@@ -1,0 +1,9 @@
+{
+  "name": "eu-owb-wporg-screenshots",
+  "private": true,
+  "description": "Renders the wordpress.org icon, banner and screenshots (.wordpress-org/). See README.md.",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^25.18.1"
+  }
+}

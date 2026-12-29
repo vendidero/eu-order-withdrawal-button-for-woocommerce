@@ -1,0 +1,145 @@
+# German (informal) translations for the eu-order-withdrawal-button-for-woocommerce Stable Readme, see bin/readme-i18n.py.
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: de\n"
+"Project-Id-Version: Plugins - EU Order Withdrawal & Contract Termination Button for WooCommerce - Stable Readme (latest release)\n"
+
+#. Plugin name.
+msgid "EU Order Withdrawal & Contract Termination Button for WooCommerce"
+msgstr "EU Widerrufs- & Kündigungsbutton für WooCommerce"
+
+#. Short description.
+msgid "Comply with EU directive 2023/2673 (withdrawal button) and online contract termination rules (e.g. § 312k BGB) within your WooCommerce store."
+msgstr "Erfülle die EU-Richtlinie 2023/2673 (Widerrufsbutton) und die Vorgaben zur Online-Kündigung von Verträgen (z. B. § 312k BGB) in deinem WooCommerce-Shop."
+
+#. Found in description paragraph.
+msgid "EU Order Withdrawal &amp; Contract Termination Button for WooCommerce adds compliance with the <a href=\"https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng\">EU directive 2023/2673</a> to WooCommerce. With the help of this little plugin you may easily allow your customers to submit (partial) withdrawal requests to their orders. Optionally, offer an online contract termination button for contracts with continuing obligations, e.g. subscriptions, as required by § 312k BGB in Germany or similar national rules."
+msgstr "EU Widerrufs- &amp; Kündigungsbutton für WooCommerce ergänzt WooCommerce um die Vorgaben der <a href=\"https://eur-lex.europa.eu/eli/dir/2023/2673/oj/deu\">EU-Richtlinie 2023/2673</a>. Mit Hilfe dieses kleinen Plugins kannst du deinen Kunden ganz einfach ermöglichen, (Teil-)Widerrufe zu ihren Bestellungen einzureichen. Optional bietest du einen Kündigungsbutton zur Online-Kündigung von Dauerschuldverhältnissen, z. B. Abonnements, an, wie ihn § 312k BGB in Deutschland oder vergleichbare nationale Regelungen vorschreiben."
+
+#. Found in description list item.
+msgid "<em>Record withdrawals manually</em> - Record (partial) withdrawals received by other means, e.g. by letter or phone, right from the order page."
+msgstr "<em>Widerrufe manuell erfassen</em> - Erfasse (Teil-)Widerrufe, die dich auf anderem Weg erreichen, z. B. per Brief oder Telefon, direkt in der Bestellung."
+
+#. Found in description list item.
+msgid "<em>Keep order instead of withdrawing</em> - Customers may retract a withdrawal request as long as it has not been processed yet."
+msgstr "<em>Bestellung behalten statt widerrufen</em> - Kunden können einen Widerrufsantrag zurückziehen, solange dieser noch nicht bearbeitet wurde."
+
+#. Found in description list item.
+msgid "<em>Late withdrawals</em> - Optionally accept withdrawal requests for a number of days after the withdrawal period and mark them as possibly late."
+msgstr "<em>Verspätete Widerrufe</em> - Akzeptiere Widerrufsanträge optional noch einige Tage nach Ablauf der Widerrufsfrist und kennzeichne diese als möglicherweise verspätet."
+
+#. Found in description list item.
+msgid "<em>Contract termination button</em> - Offer an online contract termination form (ordinary or extraordinary termination) which customers may use without logging in, including an immediate confirmation of receipt by email."
+msgstr "<em>Kündigungsbutton</em> - Biete ein Formular zur Online-Kündigung von Verträgen (ordentliche oder außerordentliche Kündigung) an, das Kunden ohne Anmeldung nutzen können, inkl. sofortiger Eingangsbestätigung per E-Mail."
+
+#. Found in description list item.
+msgid "<em>WooCommerce Subscriptions</em> - Terminations of subscriptions are processed automatically for customers and email-confirmed guests at the end of the prepaid term (or the later date requested)."
+msgstr "<em>WooCommerce Subscriptions</em> - Kündigungen von Abonnements werden für Kunden und Gäste mit bestätigter E-Mail-Adresse automatisch zum Ende des bezahlten Zeitraums (oder zum gewünschten späteren Zeitpunkt) verarbeitet."
+
+#. Found in description header.
+msgid "Contract termination button"
+msgstr "Kündigungsbutton"
+
+#. Found in description paragraph.
+msgid "The contract termination button is disabled by default. Enable it under WooCommerce &gt; Settings &gt; Advanced &gt; Contract termination (In case you are using Germanized find your settings under WooCommerce &gt; Settings &gt; Germanized &gt; General). On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form."
+msgstr "Der Kündigungsbutton ist standardmäßig deaktiviert. Aktiviere ihn unter WooCommerce &gt; Einstellungen &gt; Erweitert &gt; Kündigungen (falls du Germanized verwendest, findest du die Einstellungen unter WooCommerce &gt; Einstellungen &gt; Germanized &gt; Allgemein). Mit der Aktivierung wird eine neue Seite (Verträge kündigen) als Entwurf angelegt. Diese Seite enthält den Shortcode [eu_owb_contract_cancellation_form] um das Kündigungsformular auszugeben."
+
+#. Found in description list item.
+msgid "Review the page created and your settings"
+msgstr "Überprüfe die erstellte Seite und deine Einstellungen"
+
+#. Found in description list item.
+msgid "Publish the page containing the contract termination form shortcode"
+msgstr "Veröffentliche die Seite, die den Shortcode des Kündigungsformulars enthält"
+
+#. Found in description list item.
+msgid "Make sure that the contract termination button is shown in your footer - by default the button is shown on every page as it needs to be permanently available"
+msgstr "Stelle sicher, dass der Kündigungsbutton im Footer angezeigt wird - standardmäßig erscheint der Button auf jeder Seite, da er ständig verfügbar sein muss"
+
+#. Found in description list item.
+msgid "Review the email templates provided to confirm the receipt, confirmation and rejection of terminations under WooCommerce &gt; Settings &gt; Emails"
+msgstr "Überprüfe die E-Mail-Vorlagen zur Bestätigung des Eingangs, Bestätigung bzw. Ablehnung von Kündigungen unter WooCommerce &gt; Einstellungen &gt; E-Mails"
+
+#. Found in description list item.
+msgid "Manage terminations under WooCommerce &gt; Terminations"
+msgstr "Verwalte Kündigungen unter WooCommerce &gt; Kündigungen"
+
+#. Found in description paragraph.
+msgid "If you don't want the button to be injected automatically, disable the related setting and either use the shortcode [eu_owb_contract_cancellation_button] to output the button or manually create a link to your contract termination page within your theme or pagebuilder."
+msgstr "Wenn du nicht möchtest, dass der Kündigungsbutton automatisch eingebettet wird, deaktiviere die entsprechende Einstellung und nutze entweder den Shortcode [eu_owb_contract_cancellation_button] um den Button zu platzieren oder erzeuge in deinem Theme bzw. Pagebuilder manuell einen Link zur Kündigungsseite."
+
+#. Found in installation paragraph.
+msgid "We recommend installing EU Order Withdrawal &amp; Contract Termination Button for WooCommerce through the WordPress backend. Please install WooCommerce before installing the plugin."
+msgstr "Wir empfehlen die Installation und Aktivierung des EU Widerrufs- &amp; Kündigungsbutton für WooCommerce über deine WordPress Adminoberfläche. Bitte installiere WooCommerce, bevor du unser Plugin installierst."
+
+#. Found in faq header.
+msgid "How to render the contract termination form?"
+msgstr "Wie gebe ich das Kündigungsformular aus?"
+
+#. Found in faq paragraph.
+msgid "Enable the contract termination button within your settings and place the shortcode [eu_owb_contract_cancellation_form] anywhere on a page to render the form. Use the shortcode [eu_owb_contract_cancellation_button] to place the button wherever you want."
+msgstr "Aktiviere den Kündigungsbutton in deinen Einstellungen und platziere den Shortcode [eu_owb_contract_cancellation_form] auf einer beliebigen Seite, um das Formular auszugeben. Nutze den Shortcode [eu_owb_contract_cancellation_button], um den Button an beliebiger Stelle zu platzieren."
+
+#. Found in faq paragraph.
+msgid "Make sure that you've published your withdrawal page or contract termination page (which by default are created as a draft). By default, the embedded withdrawal button does only show on shop-related pages while the contract termination button shows on every page."
+msgstr "Stelle sicher, dass du deine Widerrufs- bzw. Kündigungsseite veröffentlicht hast (diese werden standardmäßig als Entwurf angelegt). Standardmäßig erscheint der eingebettete Widerrufsbutton nur auf Shop-Seiten, der Kündigungsbutton hingegen auf jeder Seite."
+
+#. Found in faq paragraph.
+msgid "Please report security bugs found in the source code of the EU Order Withdrawal &amp; Contract Termination Button for WooCommerce plugin through the <a href=\"https://patchstack.com/database/vdp/155b9a37-427c-4050-aaeb-0bd9ca1f74ab\">Patchstack Vulnerability Disclosure Program</a>. The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin."
+msgstr "Bitte melde Sicherheitslücken, die im Quellcode des Plugins EU Order Withdrawal &amp; Contract Termination Button for WooCommerce gefunden wurden, über das <a href=\"https://patchstack.com/database/vdp/155b9a37-427c-4050-aaeb-0bd9ca1f74ab\">Patchstack Vulnerability Disclosure Program</a>. Das Patchstack-Team unterstützt dich bei der Verifizierung, der CVE-Zuweisung und benachrichtigt die Entwickler dieses Plugins."
+
+#. Screenshot description.
+msgid "Contract termination form"
+msgstr "Kündigungsformular"
+
+#. Found in changelog list item.
+msgid "New: Online contract termination button, e.g. as required by § 312k BGB in Germany (disabled by default)"
+msgstr "Neu: Kündigungsbutton zur Online-Kündigung von Verträgen, z. B. wie von § 312k BGB in Deutschland gefordert (standardmäßig deaktiviert)"
+
+#. Found in changelog list item.
+msgid "New: Contract termination form (ordinary/extraordinary termination incl. reason and requested point in time) via [eu_owb_contract_cancellation_form], button via [eu_owb_contract_cancellation_button] or embedded in the footer next to the withdrawal button"
+msgstr "Neu: Kündigungsformular (ordentliche/außerordentliche Kündigung inkl. Grund und gewünschtem Zeitpunkt) per [eu_owb_contract_cancellation_form], Button per [eu_owb_contract_cancellation_button] oder eingebettet im Footer neben dem Widerrufsbutton"
+
+#. Found in changelog list item.
+msgid "New: Manage terminations (confirm, reject, assign) incl. bulk actions, printable summary and emails for receipt, confirmation, rejection and admin notification"
+msgstr "Neu: Kündigungen verwalten (bestätigen, ablehnen, zuordnen) inkl. Massenaktionen, druckbarer Zusammenfassung und E-Mails für Eingang, Bestätigung, Ablehnung und Admin-Benachrichtigung"
+
+#. Found in changelog list item.
+msgid "New: WooCommerce Subscriptions compatibility - process terminations of logged-in owners automatically, double opt-in for guests with a matching email address and an optional link within the customer account"
+msgstr "Neu: Kompatibilität mit WooCommerce Subscriptions - Kündigungen angemeldeter Inhaber werden automatisch verarbeitet, Double-Opt-in für Gäste mit übereinstimmender E-Mail-Adresse und optionaler Link im Kundenkonto"
+
+#. Found in changelog list item.
+msgid "New: Keep order instead of withdrawing - customers may retract a pending withdrawal request via email link or customer account"
+msgstr "Neu: Bestellung behalten statt widerrufen - Kunden können einen offenen Widerrufsantrag per E-Mail-Link oder im Kundenkonto zurückziehen"
+
+#. Found in changelog list item.
+msgid "New: Record (partial) withdrawals manually from the order page, setting the order status to withdrawn creates a confirmed withdrawal"
+msgstr "Neu: (Teil-)Widerrufe manuell in der Bestellung erfassen, das Setzen des Bestellstatus auf widerrufen erzeugt einen bestätigten Widerruf"
+
+#. Found in changelog list item.
+msgid "New: Optionally accept late withdrawal requests for a number of days after the withdrawal period"
+msgstr "Neu: Verspätete Widerrufsanträge optional noch einige Tage nach Ablauf der Widerrufsfrist akzeptieren"
+
+#. Found in changelog list item.
+msgid "Improvement: Renamed plugin to EU Order Withdrawal &amp; Contract Termination Button for WooCommerce"
+msgstr "Verbesserung: Plugin umbenannt in EU Widerrufs- &amp; Kündigungsbutton für WooCommerce"
+
+#. Found in changelog list item.
+msgid "Improvement: Compare email addresses case-insensitively when matching withdrawal requests to orders"
+msgstr "Verbesserung: E-Mail-Adressen beim Zuordnen von Widerrufsanträgen zu Bestellungen ohne Berücksichtigung der Groß-/Kleinschreibung vergleichen"
+
+#. Found in changelog list item.
+msgid "Improvement: Admin order search for manual assignment uses the WooCommerce order search incl. custom order numbers"
+msgstr "Verbesserung: Die Bestellsuche zur manuellen Zuordnung nutzt die WooCommerce-Bestellsuche inkl. individueller Bestellnummern"
+
+#. Found in changelog list item.
+msgid "Improvement: Require the Jetpack autoloader via a wide version range to not restrict the autoloader version of bundling plugins"
+msgstr "Verbesserung: Jetpack Autoloader über einen breiten Versionsbereich einbinden, um die Autoloader-Version einbindender Plugins nicht einzuschränken"
+
+#. Found in changelog list item.
+msgid "Fix: Do not modify the order's completed date while calculating the withdrawal period"
+msgstr "Fix: Abschlussdatum der Bestellung bei der Berechnung der Widerrufsfrist nicht verändern"
