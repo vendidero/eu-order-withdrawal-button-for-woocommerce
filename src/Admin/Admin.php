@@ -378,6 +378,42 @@ class Admin {
 		return $page_name;
 	}
 
+	/**
+	 * Switch between the withdrawals and terminations list, shown next to the list headings. Terminations are only
+	 * linked while the termination feature is active (enabled or terminations exist), just like the orders list view.
+	 *
+	 * @param string $current Either withdrawals or cancellations.
+	 *
+	 * @return string
+	 */
+	public static function get_list_switcher( $current ) {
+		if ( ! \Vendidero\OrderWithdrawalButton\Cancellation::is_active() ) {
+			return '';
+		}
+
+		$lists = array(
+			'withdrawals'   => array(
+				'label' => _x( 'Withdrawals', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'url'   => Package::get_withdrawals_url(),
+				'count' => self::get_withdrawal_count( 'requested' ),
+			),
+			'cancellations' => array(
+				'label' => _x( 'Terminations', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ),
+				'url'   => \Vendidero\OrderWithdrawalButton\Cancellation::get_admin_url(),
+				'count' => CancellationAdmin::get_count( 'received' ),
+			),
+		);
+
+		$links = array();
+
+		foreach ( $lists as $key => $list ) {
+			$is_current = $current === $key;
+			$links[]    = '<a href="' . esc_url( $list['url'] ) . '" class="page-title-action' . ( $is_current ? ' current' : '' ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $list['label'] ) . ' <span class="count">(' . esc_html( number_format_i18n( $list['count'] ) ) . ')</span></a>';
+		}
+
+		return '<span class="eu-owb-list-switcher">' . implode( '', $links ) . '</span>';
+	}
+
 	public static function output_table_view() {
 		global $wp_list_table;
 

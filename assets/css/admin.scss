@@ -620,3 +620,28 @@ a.wc-action-button.wc-action-button-delete:after {
 
   }
 }
+
+.eu-owb-list-switcher {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: baseline;
+
+  .page-title-action {
+    margin-left: 0;
+
+    .count {
+      opacity: .8;
+    }
+
+    &.current {
+      background: #2271b1;
+      border-color: #2271b1;
+      color: #fff;
+    }
+  }
+
+  & + .page-title-action,
+  .wp-heading-inline + & {
+    margin-left: 8px;
+  }
+}

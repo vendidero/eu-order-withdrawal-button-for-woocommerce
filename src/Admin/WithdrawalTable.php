@@ -250,6 +250,7 @@ class WithdrawalTable extends \WP_List_Table {
 			"
 			<div class='wrap woocommerce_page_wc-orders'>
 				<h1 class='wp-heading-inline'>{$title}</h1>
+				" . Admin::get_list_switcher( 'withdrawals' ) . "
 				{$search_label}
 				<hr class='wp-header-end'>"
 		);

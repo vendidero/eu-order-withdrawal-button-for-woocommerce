@@ -50,7 +50,7 @@ The contract termination button is disabled by default. Enable it under WooComme
 2. Publish the page containing the contract termination form shortcode
 3. Make sure that the contract termination button is shown in your footer - by default the button is shown on every page as it needs to be permanently available
 4. Review the email templates provided to confirm the receipt, confirmation and rejection of terminations under WooCommerce > Settings > Emails
-5. Manage terminations under WooCommerce > Terminations
+5. Manage terminations via the Terminations link above the WooCommerce orders list
 
 If you don't want the button to be injected automatically, disable the related setting and either use the shortcode [eu_owb_contract_cancellation_button] to output the button or manually create a link to your contract termination page within your theme or pagebuilder.
 

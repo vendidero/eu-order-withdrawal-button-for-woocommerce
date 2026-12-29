@@ -417,6 +417,7 @@ class CancellationAdmin {
 		?>
 		<div class="wrap woocommerce_page_wc-orders eu-owb-cancellations">
 			<h1 class="wp-heading-inline"><?php echo esc_html_x( 'Terminations', 'owb', 'eu-order-withdrawal-button-for-woocommerce' ); ?></h1>
+			<?php echo wp_kses_post( Admin::get_list_switcher( 'cancellations' ) ); ?>
 			<hr class="wp-header-end" />
 			<?php $table->views(); ?>
 			<form method="get">

@@ -65,8 +65,8 @@ msgid "Review the email templates provided to confirm the receipt, confirmation 
 msgstr "Überprüfen Sie die E-Mail-Vorlagen zur Bestätigung des Eingangs, Bestätigung bzw. Ablehnung von Kündigungen unter WooCommerce &gt; Einstellungen &gt; E-Mails"
 
 #. Found in description list item.
-msgid "Manage terminations under WooCommerce &gt; Terminations"
-msgstr "Verwalten Sie Kündigungen unter WooCommerce &gt; Kündigungen"
+msgid "Manage terminations via the Terminations link above the WooCommerce orders list"
+msgstr "Verwalten Sie Kündigungen über den Link „Kündigungen“ oberhalb der WooCommerce-Bestellübersicht"
 
 #. Found in description paragraph.
 msgid "If you don't want the button to be injected automatically, disable the related setting and either use the shortcode [eu_owb_contract_cancellation_button] to output the button or manually create a link to your contract termination page within your theme or pagebuilder."
