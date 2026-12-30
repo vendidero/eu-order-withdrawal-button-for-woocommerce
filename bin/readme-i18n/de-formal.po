@@ -45,8 +45,8 @@ msgid "Contract termination button"
 msgstr "Kündigungsbutton"
 
 #. Found in description paragraph.
-msgid "The contract termination button is disabled by default. Enable it under WooCommerce &gt; Settings &gt; Advanced &gt; Contract termination (In case you are using Germanized find your settings under WooCommerce &gt; Settings &gt; Germanized &gt; General). On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form."
-msgstr "Der Kündigungsbutton ist standardmäßig deaktiviert. Aktivieren Sie ihn unter WooCommerce &gt; Einstellungen &gt; Erweitert &gt; Kündigungen (falls Sie Germanized verwenden, finden Sie die Einstellungen unter WooCommerce &gt; Einstellungen &gt; Germanized &gt; Allgemein). Mit der Aktivierung wird eine neue Seite (Verträge kündigen) als Entwurf angelegt. Diese Seite enthält den Shortcode [eu_owb_contract_cancellation_form] um das Kündigungsformular auszugeben."
+msgid "The contract termination button is disabled by default. Enable it under WooCommerce &gt; Settings &gt; Advanced &gt; Contract termination. On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form."
+msgstr "Der Kündigungsbutton ist standardmäßig deaktiviert. Aktivieren Sie ihn unter WooCommerce &gt; Einstellungen &gt; Erweitert &gt; Kündigungen. Mit der Aktivierung wird eine neue Seite (Verträge kündigen) als Entwurf angelegt. Diese Seite enthält den Shortcode [eu_owb_contract_cancellation_form] um das Kündigungsformular auszugeben."
 
 #. Found in description list item.
 msgid "Review the page created and your settings"

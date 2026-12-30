@@ -44,7 +44,7 @@ If you don't want the button to be injected automatically, disable the related s
 
 = Contract termination button =
 
-The contract termination button is disabled by default. Enable it under WooCommerce > Settings > Advanced > Contract termination (In case you are using Germanized find your settings under WooCommerce > Settings > Germanized > General). On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form.
+The contract termination button is disabled by default. Enable it under WooCommerce > Settings > Advanced > Contract termination. On activation, a new page (terminate contracts) is created as a draft. This page includes the [eu_owb_contract_cancellation_form] shortcode to output the termination form.
 
 1. Review the page created and your settings
 2. Publish the page containing the contract termination form shortcode
