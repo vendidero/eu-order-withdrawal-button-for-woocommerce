@@ -129,6 +129,19 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      # main keeps "version": "dev-main" in composer.json. Set the release version before composer install, because the
+      # Jetpack autoloader stores this version in vendor/composer/jetpack_autoload_classmap.php and prefers the highest
+      # version of a class across all plugins: with dev-main, an older copy bundled within another plugin (e.g.
+      # Germanized) would win over this release and the new classes would load next to the old ones.
+      - name: Set composer version
+        run: |
+          bin/bump-version.sh -s -c -v "${VERSION}"
+          COMPOSER_VERSION=$(php -r 'echo json_decode(file_get_contents("composer.json"), true)["version"] ?? "";')
+          if [ "$COMPOSER_VERSION" != "$VERSION" ]; then
+            echo "::error::Version in composer.json is \"${COMPOSER_VERSION}\" but \"${VERSION}\" was requested."
+            exit 1
+          fi
+
       - name: Composer install
         run: |
           # The jetpack autoloader version depends on the minimum PHP/WordPress versions (plugin headers or readme.txt), see
@@ -180,8 +193,8 @@ jobs:
 
           git checkout -b "build/${VERSION}"
 
-          # Composer skips tags whose composer.json version (dev-main on main) does not match the tag.
-          bin/bump-version.sh -s -c -v "${VERSION}"
+          # Composer skips tags whose composer.json version (dev-main on main) does not match the tag - already set
+          # before composer install (see "Set composer version"), make sure it is still in place.
           COMPOSER_VERSION=$(php -r 'echo json_decode(file_get_contents("composer.json"), true)["version"] ?? "";')
           if [ -n "$COMPOSER_VERSION" ] && [ "$COMPOSER_VERSION" != "$VERSION" ]; then
             echo "::error::Version in composer.json is \"${COMPOSER_VERSION}\" but \"${VERSION}\" was requested."
