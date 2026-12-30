@@ -82,6 +82,14 @@ if want 4; then
 	compose order "Manage order" 4
 fi
 
+if want 5; then
+	# Open the form to record a withdrawal and enter a partial withdrawal (first item only) incl. a note.
+	CSS='#woocommerce-order-notes, #woocommerce-order-downloads, #postcustom, #order_custom, #woocommerce-order-actions, #woocommerce-order-source-data, #woocommerce-customer-history { display:none !important; }' \
+	JS='document.querySelector(".eu-owb-manual-withdrawal-start").click(); document.querySelectorAll(".eu-owb-manual-withdrawal-items input[type=number]").forEach((e,i)=>{ e.value = i ? 0 : 1; e.dispatchEvent(new Event("change",{bubbles:true})); }); const n=document.getElementById("eu_owb_manual_withdrawal_note"); n.value="Customer withdrew the sweater by phone."; n.dispatchEvent(new Event("input",{bubbles:true})); 1' \
+		node "$S/admin.mjs" "$RAW/manual-withdrawal.png" "/wp-admin/admin.php?page=wc-orders&action=edit&id=$(demo manual_order)"
+	compose manual-withdrawal "Record a withdrawal" 5
+fi
+
 (cd "$OUT" && ls screenshot-*.png >/dev/null 2>&1 && magick montage screenshot-*.png -tile 2x3 -geometry 800x440+6+6 -background '#888' montage.png 2>/dev/null || true)
 
 if [ "${COPY:-0}" = "1" ]; then

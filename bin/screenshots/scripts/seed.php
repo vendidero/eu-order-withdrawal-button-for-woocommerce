@@ -174,7 +174,11 @@ foreach ( $cancellations as $c ) {
 	$demo['cancellations'][] = $cancellation->get_id();
 }
 
-$demo['order']       = $o1->get_id();
+// Completed order without any withdrawal yet, used to show the form to record a withdrawal manually.
+$o6 = $create_order( 'max', array( 42 => 1, 36 => 2 ), 3 );
+
+$demo['order']        = $o1->get_id();
+$demo['manual_order'] = $o6->get_id();
 $demo['withdrawals'] = array_map( function ( $w ) { return $w ? $w->get_id() : 0; }, array( $w1, $w2, $w3, $w4, $w5 ) );
 update_option( 'eu_owb_shots_demo', $demo, false );
 echo wp_json_encode( $demo ) . "\n";

@@ -96,6 +96,10 @@ msgstr "Bitte melde Sicherheitslücken, die im Quellcode des Plugins EU Order Wi
 msgid "Contract termination form"
 msgstr "Kündigungsformular"
 
+#. Screenshot description.
+msgid "Record a withdrawal"
+msgstr "Widerruf erfassen"
+
 #. Found in changelog list item.
 msgid "New: Online contract termination button, e.g. as required by § 312k BGB in Germany (disabled by default)"
 msgstr "Neu: Kündigungsbutton zur Online-Kündigung von Verträgen, z. B. wie von § 312k BGB in Deutschland gefordert (standardmäßig deaktiviert)"

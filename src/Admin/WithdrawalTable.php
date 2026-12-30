@@ -249,11 +249,13 @@ class WithdrawalTable extends \WP_List_Table {
 		echo wp_kses_post(
 			"
 			<div class='wrap woocommerce_page_wc-orders'>
-				<h1 class='wp-heading-inline'>{$title}</h1>
-				" . Admin::get_list_switcher( 'withdrawals' ) . "
-				{$search_label}
-				<hr class='wp-header-end'>"
+				<h1 class='wp-heading-inline'>{$title}</h1>"
 		);
+
+		// Title actions go between the heading and the header end, so that admin notices are placed below them.
+		echo wp_kses_post( Admin::get_list_switcher( 'withdrawals' ) );
+
+		echo wp_kses_post( "{$search_label}<hr class='wp-header-end'>" );
 
 		if ( $this->should_render_blank_state() ) {
 			$this->render_blank_state();

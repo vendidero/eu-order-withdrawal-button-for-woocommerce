@@ -37,6 +37,7 @@ Colors: blue `#2a4ea3` (badge on blue `#1d3a82`), stars `#ffcf33`. Type: Public 
 | 2 | Contract termination form | demo page with `[eu_owb_contract_cancellation_form]` as customer `max.mustermann`, picking one of three demo contracts (mu-plugin filter, no WooCommerce Subscriptions needed) |
 | 3 | Manage withdrawals | WooCommerce > Withdrawals |
 | 4 | Manage order | order with a pending full withdrawal request |
+| 5 | Record a withdrawal | completed demo order without withdrawals, the form in the Withdrawals box opened and filled in (partial withdrawal + note) |
 
 Captions live in `readme.txt` (`== Screenshots ==`); add their translations via `bin/readme-i18n.py`.
 

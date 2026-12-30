@@ -379,7 +379,8 @@ class Admin {
 	}
 
 	/**
-	 * Switch between the withdrawals and terminations list, shown next to the list headings. Terminations are only
+	 * Switch between the withdrawals and terminations list as page title actions next to the list headings (between
+	 * the heading and hr.wp-header-end, like core title actions, so admin notices stay below). Terminations are only
 	 * linked while the termination feature is active (enabled or terminations exist), just like the orders list view.
 	 *
 	 * @param string $current Either withdrawals or cancellations.
@@ -408,10 +409,10 @@ class Admin {
 
 		foreach ( $lists as $key => $list ) {
 			$is_current = $current === $key;
-			$links[]    = '<a href="' . esc_url( $list['url'] ) . '" class="page-title-action' . ( $is_current ? ' current' : '' ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $list['label'] ) . ' <span class="count">(' . esc_html( number_format_i18n( $list['count'] ) ) . ')</span></a>';
+			$links[]    = '<a href="' . esc_url( $list['url'] ) . '" class="page-title-action eu-owb-list-switcher' . ( $is_current ? ' current' : '' ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $list['label'] ) . ' <span class="count">(' . esc_html( number_format_i18n( $list['count'] ) ) . ')</span></a>';
 		}
 
-		return '<span class="eu-owb-list-switcher">' . implode( '', $links ) . '</span>';
+		return implode( ' ', $links );
 	}
 
 	public static function output_table_view() {

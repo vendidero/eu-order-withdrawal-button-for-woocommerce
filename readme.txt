@@ -102,6 +102,7 @@ Please report security bugs found in the source code of the EU Order Withdrawal 
 2. Contract termination form
 3. Manage withdrawals
 4. Manage order
+5. Record a withdrawal
 
 == Changelog ==
 = 2.5.0 =

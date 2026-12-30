@@ -621,27 +621,26 @@ a.wc-action-button.wc-action-button-delete:after {
   }
 }
 
-.eu-owb-list-switcher {
-  display: inline-flex;
-  gap: 4px;
-  vertical-align: baseline;
-
-  .page-title-action {
-    margin-left: 0;
-
-    .count {
-      opacity: .8;
-    }
-
-    &.current {
-      background: #2271b1;
-      border-color: #2271b1;
-      color: #fff;
-    }
+.page-title-action.eu-owb-list-switcher {
+  .count {
+    opacity: .8;
   }
 
-  & + .page-title-action,
-  .wp-heading-inline + & {
-    margin-left: 8px;
+  // The current list uses the colors of the WordPress primary button, following the admin color scheme of the user.
+  &.current {
+    background: var(--wp-admin-theme-color, #2271b1);
+    border-color: var(--wp-admin-theme-color, #2271b1);
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background: var(--wp-admin-theme-color-darker-10, #135e96);
+      border-color: var(--wp-admin-theme-color-darker-10, #135e96);
+      color: #fff;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-theme-color, #2271b1);
+    }
   }
 }
